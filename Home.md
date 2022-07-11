@@ -8,10 +8,10 @@ This includes patches for the game (custom `SeriousSam.exe`), dedicated servers 
 - [List of features](https://github.com/SamClassicPatch/SuperProject/wiki/List-of-features)
 - [User plugins & modding](https://github.com/SamClassicPatch/SuperProject/wiki/User-plugins-&-modding)
 
-### Supported games
-- Serious Sam: The First Encounter v1.05
-- Serious Sam: The Second Encounter v1.05
-- Serious Sam: The Second Encounter v1.07
+## Supported games
+- **Serious Sam: The First Encounter v1.05** (including Steam version)
+- **Serious Sam: The Second Encounter v1.05**
+- **Serious Sam: The Second Encounter v1.07** (including Steam version)
 
 ## Notes
 - This project is based on Serious Engine 1 SDK, meaning that it's perfectly compatible with vanilla Serious Sam Classics.
