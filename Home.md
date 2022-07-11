@@ -4,8 +4,9 @@ This custom Serious Sam Classic patch includes a lot of modern enhancements that
 
 This includes patches for the game (custom `SeriousSam.exe`), dedicated servers (custom `DedicatedServer.exe`) and tool applications (`EngineGUI.dll` replacement).
 
-- [List of features](https://github.com/SamClassicPatch/SuperProject/wiki/List-of-features)
 - [Download latest release](https://github.com/SamClassicPatch/SuperProject/releases/latest)
+- [List of features](https://github.com/SamClassicPatch/SuperProject/wiki/List-of-features)
+- [User plugins & modding](https://github.com/SamClassicPatch/SuperProject/wiki/User-plugins-&-modding)
 
 ### Supported games
 - Serious Sam: The First Encounter v1.05
