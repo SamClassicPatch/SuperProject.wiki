@@ -5,7 +5,7 @@ The API includes features that can be utilized either through traditional mods (
 See [`ExamplePlugin`](https://github.com/SamClassicPatch/ExamplePlugin) repository for the example of a plugin library.
 
 ## API utilization
-You can utilize the API in your own mod or user plugins by including the [API folder](https://github.com/SamClassicPatch/CoreLib/API/CoreAPI.h) with all of the header files into your mod and try to hook the API pointer like this:
+You can utilize the API in your own mod or user plugins by including the entirety of the [API folder](https://github.com/SamClassicPatch/CoreLib/tree/master/API) with all of the header files into your mod and try to hook the API pointer like this:
 
 ```cpp
 // Main API file
