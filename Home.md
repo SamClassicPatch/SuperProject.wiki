@@ -6,6 +6,7 @@ This includes patches for the game (custom `SeriousSam.exe`), dedicated servers 
 
 - [Download latest release](https://github.com/SamClassicPatch/SuperProject/releases/latest)
 - [List of features](https://github.com/SamClassicPatch/SuperProject/wiki/List-of-features)
+- [Console commands](https://github.com/SamClassicPatch/SuperProject/wiki/Console-commands)
 - [User plugins & modding](https://github.com/SamClassicPatch/SuperProject/wiki/User-plugins-&-modding)
 
 ## Supported games
