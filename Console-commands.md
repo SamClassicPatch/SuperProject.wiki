@@ -34,7 +34,7 @@ These commands are accessible across almost every patch module, if supported.
 # Plugin commands
 List of commands introduced by specific plugins included with the Serious Sam Classics patch.
 
-## Local cheats
+## Local Cheats
 - `cht_WallWalking()` - Toggle wall walking for all local players **(not multiplayer synchronized!)**.
 - `cht_Noclip()` - Toggle noclip mode for all local players **(not multiplayer synchronized!)**.
 - `cht_SetHealth(INDEX)` - Set some health for all local players **(not multiplayer synchronized!)**.
