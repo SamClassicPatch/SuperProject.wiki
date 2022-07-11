@@ -1,8 +1,11 @@
+# This wiki is currently under development for the upcoming update. Visit [old wiki](https://github.com/SamClassicPatch/GameExecutable/wiki) for the latest actual release.
+
 This custom Serious Sam Classic patch includes a lot of modern enhancements that aren't present in the original code, nor the official Steam patches.
 
-- [List of features](https://github.com/SamClassicPatch/GameExecutable/wiki/List-of-features)
-- [Console commands](https://github.com/SamClassicPatch/GameExecutable/wiki/Console-commands)
-- [Download latest release](https://github.com/SamClassicPatch/GameExecutable/releases/latest)
+This includes patches for the game (custom `SeriousSam.exe`), dedicated servers (custom `DedicatedServer.exe`) and tool applications (`EngineGUI.dll` replacement).
+
+- [List of features](https://github.com/SamClassicPatch/SuperProject/wiki/List-of-features)
+- [Download latest release](https://github.com/SamClassicPatch/SuperProject/releases/latest)
 
 ### Supported games
 - Serious Sam: The First Encounter v1.05
@@ -10,7 +13,7 @@ This custom Serious Sam Classic patch includes a lot of modern enhancements that
 - Serious Sam: The Second Encounter v1.07
 
 ## Notes
-- This project is based on Serious Engine 1 SDK, meaning that it's perfectly compatible with vanilla classic games.
+- This project is based on Serious Engine 1 SDK, meaning that it's perfectly compatible with vanilla Serious Sam Classics.
 
 - If you want Steam to start the patched EXE file, backup Steam's `SeriousSam.exe` and rename `SeriousSam_Custom.exe` to it.
 
