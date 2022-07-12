@@ -25,7 +25,7 @@ This includes patches for the game (custom `SeriousSam.exe`), dedicated servers 
 - If HUD seems too big and overlaps with other elements (especially with `sam_bAdjustForAspectRatio` on), consider scaling the HUD down using `hud_fScaling`. The value of `0.75` seems good enough even for 21:9 resolutions.
 
 - If you get an error *"Cannot set function patch..."* upon game start, make sure that you've installed the executable for the right game version. Otherwise try restarting your PC.
-  - If you keep getting the error, create `PatcherOutput` file (without extension) in the same directory as the executable file to see where exactly it fails. You can see the same output in the `SeriousSam_Custom.log` file in the root directory afterwards.
+  - If you keep getting the error, create `PatcherOutput` file (without extension) in the same directory as the executable file to see exactly where it fails. You can see the same output in the `SeriousSam_Custom.log` file in the root directory afterwards.
 
 ## Special thanks
 - [**ZCaliptium**](https://github.com/zcaliptium) - tips and ideas 
