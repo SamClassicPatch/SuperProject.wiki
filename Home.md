@@ -1,5 +1,3 @@
-# This wiki is currently under development for the upcoming update. Visit [old wiki](https://github.com/SamClassicPatch/GameExecutable/wiki) for the latest actual release.
-
 This custom Serious Sam Classic patch includes a lot of modern enhancements that aren't present in the original code, nor the official Steam patches.
 
 This includes patches for the game (custom `SeriousSam.exe`), dedicated servers (custom `DedicatedServer.exe`) and tool applications (`EngineGUI.dll` replacement).
