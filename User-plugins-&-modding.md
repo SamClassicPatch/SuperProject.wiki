@@ -107,3 +107,24 @@ The `CPluginAPI::RegisterSymbol()` method arguments are as follows:
 5. **Pre-function:** Shell function to call before modifying the symbol (the only argument the C++ function under that shell symbol has is a pointer to the registered symbol value). Can be left empty (`""`).
 6. **Post-function:** Shell function to call after modifying the symbol (the only argument the C++ function under that shell symbol has is a pointer to the registered symbol value). Can be left empty (`""`).
 7. **Pointer to the value:** Here you specify a pointer variable that will eventually point to the symbol value. It may only be `INDEX *`, `FLOAT *` or `CTString *`, depending on which **symbol type** has been specified.
+
+### Function symbols
+
+Instead of declaring function symbols using shell methods like this:
+```cpp
+_pShell->DeclareSymbol("user void cht_CreateWeapon(INDEX);", &CreateWeapon);
+```
+
+You're supposed to register them like this:
+```cpp
+GetPluginAPI()->RegisterMethod(TRUE, "void", "cht_CreateWeapon", "INDEX", &CreateWeapon);
+```
+
+Right now it's not a strict requirement to register functions via the plugin API but it's encouraged for consistency! Also these methods might be changed in the future for better plugin support, making traditional symbol declaration obsolete.
+
+The `CPluginAPI::RegisterMethod()` method arguments are as follows:
+1. **User visibility:** Marks the symbol function as "user", making it visible in the symbol list in the console upon typing a part of its name and pressing `Tab`. Can either be `TRUE` or `FALSE`.
+2. **Function return type:** Self-explanatory. It may only be `"void"`, `"INDEX"`, `"FLOAT"` or `"CTString"` (matching the C++ types).
+3. **Symbol name:** This is the name that will be used to call the function, i.e. console command name.
+4. **Function arguments:** Argument types that should be passed into the C++ function upon call. It can either be `"void"` for no arguments or a sequence of `INDEX`, `FLOAT` and `CTString`. For example: `"FLOAT"`, `"INDEX, INDEX"`, `"CTString, INDEX, FLOAT, FLOAT"` etc.
+5. **Pointer to the function:** Here you specify a pointer to the function that will be called upon executing the shell command. It should have matching return type and argument types!
