@@ -101,7 +101,8 @@ The `CPluginAPI::RegisterSymbol()` method arguments are as follows:
 ```
   Integer (INDEX) values may be specified as "0", "0xFF", "-1" etc.
   Float (FLOAT) values may be specified as "0.0", "1e6", "-1.5" etc.
-  Strings (CTString) may be specified as "\"\"", "\"Hello, world!\"", "\\\\" (inserts two slashes, which then turn into a singular one upon registering) etc.
+  Strings (CTString) may be specified as "\"\"", "\"Hello, world!\"", "\"\\\\\"" (inserts two slashes, which then turn into a singular one upon registering) etc.
+    Strings should always have extra quotation marks around the value!
 ```
 5. **Pre-function:** Shell function to call before modifying the symbol (the only argument the C++ function under that shell symbol has is a pointer to the registered symbol value). Can be left empty (`""`).
 6. **Post-function:** Shell function to call after modifying the symbol (the only argument the C++ function under that shell symbol has is a pointer to the registered symbol value). Can be left empty (`""`).
