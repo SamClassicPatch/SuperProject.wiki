@@ -84,9 +84,9 @@ You're supposed to register them like this:
 GetPluginAPI()->RegisterSymbol(SSF_PERSISTENT | SSF_USER, "INDEX", "sam_bRedScreenOnDamage", "1", "", "", _bRedScreen);
 ```
 
-In the first example the symbol is directly being declared in the shell with the pointer to the variable (`&_bRedScreen`) being passed to be used as a reference of where the value is stored, which would be within plugin's memory space.
+- In the first example the symbol is directly being declared in the shell with the pointer to the variable (`&_bRedScreen`) being passed to be used as a reference of where the value is stored, which would be within plugin's memory space.
 
-In the second example a special plugin API method is being used, which takes specific arguments instead of a declaration command.
+- In the second example a special plugin API method is being used, which takes specific arguments instead of a declaration command.
 
 The `CPluginAPI::RegisterSymbol()` method arguments are as follows:
 1. **Symbol flags:** These are the flags used by the shell itself to see what this symbol is supposed to be. You're only able to use 3 flags:
@@ -120,7 +120,7 @@ You're supposed to register them like this:
 GetPluginAPI()->RegisterMethod(TRUE, "void", "cht_CreateWeapon", "INDEX", &CreateWeapon);
 ```
 
-Right now it's not a strict requirement to register functions via the plugin API but it's encouraged for consistency! Also these methods might be changed in the future for better plugin support, making traditional symbol declaration obsolete.
+- Right now it's not a strict requirement to register functions via the plugin API but it's encouraged for consistency! Also these methods might be changed in the future for better plugin support, making traditional symbol declaration obsolete.
 
 The `CPluginAPI::RegisterMethod()` method arguments are as follows:
 1. **User visibility:** Marks the symbol function as "user", making it visible in the symbol list in the console upon typing a part of its name and pressing `Tab`. Can either be `TRUE` or `FALSE`.
