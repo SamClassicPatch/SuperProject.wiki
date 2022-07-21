@@ -28,3 +28,4 @@ This includes patches for the game (custom `SeriousSam.exe`), dedicated servers 
 ## Special thanks
 - [**ZCaliptium**](https://github.com/zcaliptium) - tips and ideas 
 - **Supersniper98** - testing
+- **M@x512** - testing
