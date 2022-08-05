@@ -17,7 +17,7 @@ These commands are accessible across almost every patch module, if supported.
 - `sam_bAdjustForAspectRatio` - Set screen's wide adjustment according to the aspect ratio of the game window; fixes HUD display on wide resolutions (enabled by default; replaces `sam_bWideScreen`).
 - `sam_bOptionTabs` - Toggle config option separation by tabs on the left (enabled by default).
 - `sam_bUseVerticalFOV` - Adjust player view FOV according to the aspect ratio of the game window (enabled by default).
-- `sam_fCustomFOV` - Set custom FOV for the player view regarding of gamemode in the 60-110 range (set to `-1` by default).
+- `sam_fCustomFOV` - Set custom FOV for the player view regardless of gamemode in the 60-110 range (set to `-1` by default).
 - `sam_fThirdPersonFOV` - Set custom FOV specifically for the player's third person view in the 60-110 range (set to `-1` by default).
 - `sam_bFixMipDistance` - Adjust mip distances according to the aspect ratio of the game window (enabled by default).
 - `sam_bFixViewmodelFOV` - Adjust FOV of weapon viewmodels according to the aspect ratio of the game window (enabled by default).
