@@ -37,5 +37,4 @@ A list of features included in this Serious Sam Classics patch. Features marked 
 - Lack of 21:9 and other resolutions.
 - Only one master server protocol.
 - Mip distance adjustments are broken.
-- Weapon viewmodel positions are being changed instead of the FOV.
 - All of the new features are always on and cannot be toggled.
