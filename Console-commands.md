@@ -19,17 +19,21 @@ These commands are accessible across almost every patch module, if supported.
 - `sam_bUseVerticalFOV` - Adjust player view FOV according to the aspect ratio of the game window (enabled by default).
   - Also adjusts mip distances.
   - Also adjusts FOV of weapon viewmodels.
-- `sam_fCustomFOV` - Set custom FOV for the player view regardless of gamemode in the 60-110 range (set to `-1` by default).
-- `sam_fThirdPersonFOV` - Set custom FOV specifically for the player's third person view in the 60-110 range (set to `-1` by default).
+- `sam_fCustomFOV` - Set custom FOV for the player view regardless of gamemode in the 60-110 range (`-1` by default).
+- `sam_fThirdPersonFOV` - Set custom FOV specifically for the player's third person view in the 60-110 range (`-1` by default).
 - `sam_bCheckFOV` - Display currently set horizontal and vertical FOV.
 - `ms_strGameAgentMS` - Master server IP to use for GameAgent (`master.333network.com` by default).
 - `ms_strMSLegacy` - Master server IP to use for Legacy master server (`master.333network.com` by default).
 - `ms_strDarkPlacesMS` - Master server IP to use for DarkPlaces (`192.168.1.4` by default).
 - `ms_bDebugOutput` - Display debug information while interacting with the master server (disabled by default).
-- `ms_iProtocol` - Which master server protocol to use (set to `MS_LEGACY` by default).
+- `ms_iProtocol` - Which master server protocol to use (`MS_LEGACY` by default).
   - `0` / `MS_LEGACY` - Legacy master server protocol (GameSpy replacement).
   - `1` / `MS_DARKPLACES` - DarkPlaces protocol.
   - `2` / `MS_GAMEAGENT` - GameAgent protocol (from SE1.10).
+- `ser_bEnableAntiFlood` - Kick clients from the server that try to flood it with character change or chat message packets (enabled by default).
+- `ser_iPacketFloodThreshold` - Maximum amount of packets a client may send per second before considering it a packet flood (`10` by default).
+- `ser_iMaxMessagesPerSecond` - Maximum amount of chat messages a client may send per second. If this amount is exceeded, the server issues a warning to the client (`2` by default).
+- `ser_iMaxPlayersPerClient` - Forbid clients from joining the server if they exceed this amount of local players (`4` by default).
 
 # Plugin commands
 List of commands introduced by specific plugins included with the Serious Sam Classics patch.
