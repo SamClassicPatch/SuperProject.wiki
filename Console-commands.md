@@ -44,36 +44,36 @@ List of commands introduced by specific plugins included with the Serious Sam Cl
 
 ## Server Utilities
 
-- World settings
-  - `sutl_fStartHealth` - Set new starting health on all `PlayerStart` markers (`100.0` by default).
-  - `sutl_fStartArmor` - Set new starting armor on all `PlayerStart` markers (`0.0` by default).
-  - `sutl_fEnemyMultiplier` - Multiply amount of enemies from enemy spawners (`1.0` by default).
-  - `sutl_bMaxAmmo` - Give maximum amount of ammo on start (disabled by default).
-  - `sutl_iGiveWeapon<0 - 30>` - Give out (`1`) or take away (`0`) a specific weapon on start (`-1` - ignored by default).
-  - `sutl_iWeaponType<0 - 30>` - Replace specific weapon item type with another type or remove it using `-1` (`-100` - ignored by default).
-  - `sutl_iHealthType<0 - 14>` - Replace specific health item type with another type or remove it using `-1` (`-100` - ignored by default).
-  - `sutl_iArmorType<0 - 14>` - Replace specific armor item type with another type or remove it using `-1` (`-100` - ignored by default).
-  - `sutl_iPowerUpType<0 - 14>` - Replace specific power up item type with another type or remove it using `-1` (`-100` - ignored by default).
-  - `sutl_iReplaceWeapons` - Replace all weapon items (that haven't been specifically replaced) with a certain type (`-1` - ignored by default).
-  - `sutl_iReplaceHealth` - Replace all health items (that haven't been specifically replaced) with a certain type (`-1` - ignored by default).
-  - `sutl_iReplaceArmor` - Replace all armor items (that haven't been specifically replaced) with a certain type (`-1` - ignored by default).
+### World settings
+- `sutl_fStartHealth` - Set new starting health on all `PlayerStart` markers (`100.0` by default).
+- `sutl_fStartArmor` - Set new starting armor on all `PlayerStart` markers (`0.0` by default).
+- `sutl_fEnemyMultiplier` - Multiply amount of enemies from enemy spawners (`1.0` by default).
+- `sutl_bMaxAmmo` - Give maximum amount of ammo on start (disabled by default).
+- `sutl_iGiveWeapon<0 - 30>` - Give out (`1`) or take away (`0`) a specific weapon on start (`-1` - ignored by default).
+- `sutl_iWeaponType<0 - 30>` - Replace specific weapon item type with another type or remove it using `-1` (`-100` - ignored by default).
+- `sutl_iHealthType<0 - 14>` - Replace specific health item type with another type or remove it using `-1` (`-100` - ignored by default).
+- `sutl_iArmorType<0 - 14>` - Replace specific armor item type with another type or remove it using `-1` (`-100` - ignored by default).
+- `sutl_iPowerUpType<0 - 14>` - Replace specific power up item type with another type or remove it using `-1` (`-100` - ignored by default).
+- `sutl_iReplaceWeapons` - Replace all weapon items (that haven't been specifically replaced) with a certain type (`-1` - ignored by default).
+- `sutl_iReplaceHealth` - Replace all health items (that haven't been specifically replaced) with a certain type (`-1` - ignored by default).
+- `sutl_iReplaceArmor` - Replace all armor items (that haven't been specifically replaced) with a certain type (`-1` - ignored by default).
 
-- Sandbox commands that can be scheduled or executed during the game by the server (not multiplayer-synchronized!)
-  - `sutl_DeleteEntity(EntityID)` - Delete an entity under a specific ID.
-  - `sutl_InitEntity(EntityID)` - Inititalize/reinitialize an entity under a specific ID.
-  - `sutl_SetEntityPosition(EntityID, X, Y, Z)` - Move entity under a specific ID to a new position.
-  - `sutl_SetEntityRotation(EntityID, H, P, B)` - Rotate entity under a specific ID on its position (Heading, Pitch, Banking).
-  - `sutl_SetEntityProperty(EntityID, PropertyName, ValueAsString)` - Change property of an entity under a specific ID by its name.
-    - Integer, boolean or type. For example: `"0"`.
-    - Float number or range. For example: `"1.0"`.
-    - String or path to a file. For example: `"Sounds\\Default.wav"`.
-    - Entity ID for an entity pointer. For example: `"100"`.
-    - 3D vector or angle. For example: `"180.0, 45.0, 0.0"`.
-  - `sutl_ParentEntity(EntityID, ParentID)` - Parent an entity under a specific ID to another entity by ID.
+### Sandbox commands that can be scheduled or executed during the game by the server (not multiplayer-synchronized!)
+- `sutl_DeleteEntity(EntityID)` - Delete an entity under a specific ID.
+- `sutl_InitEntity(EntityID)` - Inititalize/reinitialize an entity under a specific ID.
+- `sutl_SetEntityPosition(EntityID, X, Y, Z)` - Move entity under a specific ID to a new position.
+- `sutl_SetEntityRotation(EntityID, H, P, B)` - Rotate entity under a specific ID on its position (Heading, Pitch, Banking).
+- `sutl_SetEntityProperty(EntityID, PropertyName, ValueAsString)` - Change property of an entity under a specific ID by its name.
+  - Integer, boolean or type. For example: `"0"`.
+  - Float number or range. For example: `"1.0"`.
+  - String or path to a file. For example: `"Sounds\\Default.wav"`.
+  - Entity ID for an entity pointer. For example: `"100"`.
+  - 3D vector or angle. For example: `"180.0, 45.0, 0.0"`.
+- `sutl_ParentEntity(EntityID, ParentID)` - Parent an entity under a specific ID to another entity by ID.
 
-- Command scheduling
-  - `sutl_ListScheduledCommands()` - Show all sandbox commands that have been scheduled for the next server start.
-  - `sutl_ClearScheduledCommands()` - Clear all sandbox commands that have been scheduled for the next server start.
+### Command scheduling
+- `sutl_ListScheduledCommands()` - Show all sandbox commands that have been scheduled for the next server start.
+- `sutl_ClearScheduledCommands()` - Clear all sandbox commands that have been scheduled for the next server start.
 
 ## Toggleable Red Screen
 - `sam_bRedScreenOnDamage` - Toggle screen reddening upon taking damage (enabled by default).
