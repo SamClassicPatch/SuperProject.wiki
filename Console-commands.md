@@ -17,10 +17,10 @@ These commands are accessible across almost every patch module, if supported.
 - `sam_bAdjustForAspectRatio` - Set screen's wide adjustment according to the aspect ratio of the game window; fixes HUD display on wide resolutions (enabled by default; replaces `sam_bWideScreen`).
 - `sam_bOptionTabs` - Toggle config option separation by tabs on the left (enabled by default).
 - `sam_bUseVerticalFOV` - Adjust player view FOV according to the aspect ratio of the game window (enabled by default).
+  - Also adjusts mip distances.
+  - Also adjusts FOV of weapon viewmodels.
 - `sam_fCustomFOV` - Set custom FOV for the player view regardless of gamemode in the 60-110 range (set to `-1` by default).
 - `sam_fThirdPersonFOV` - Set custom FOV specifically for the player's third person view in the 60-110 range (set to `-1` by default).
-- `sam_bFixMipDistance` - Adjust mip distances according to the aspect ratio of the game window (enabled by default).
-- `sam_bFixViewmodelFOV` - Adjust FOV of weapon viewmodels according to the aspect ratio of the game window (enabled by default).
 - `sam_bCheckFOV` - Display currently set horizontal and vertical FOV.
 - `ms_strGameAgentMS` - Master server IP to use for GameAgent (`master.333network.com` by default).
 - `ms_strMSLegacy` - Master server IP to use for Legacy master server (`master.333network.com` by default).
@@ -41,6 +41,39 @@ List of commands introduced by specific plugins included with the Serious Sam Cl
   - Example: `cht_SetHealth(1000)` - Sets 1000 health for all players.
 - `cht_CreateWeapon(INDEX)` - Create `WeaponItem` of a specific type at all local players **(not multiplayer synchronized!)**.
   - Example: `cht_CreateWeapon(4)` - Creates Tommygun item.
+
+## Server Utilities
+
+- World settings
+  - `sutl_fStartHealth` - Set new starting health on all `PlayerStart` markers (`100.0` by default).
+  - `sutl_fStartArmor` - Set new starting armor on all `PlayerStart` markers (`0.0` by default).
+  - `sutl_fEnemyMultiplier` - Multiply amount of enemies from enemy spawners (`1.0` by default).
+  - `sutl_bMaxAmmo` - Give maximum amount of ammo on start (disabled by default).
+  - `sutl_iGiveWeapon<0 - 30>` - Give out (`1`) or take away (`0`) a specific weapon on start (`-1` - ignored by default).
+  - `sutl_iWeaponType<0 - 30>` - Replace specific weapon item type with another type or remove it using `-1` (`-100` - ignored by default).
+  - `sutl_iHealthType<0 - 14>` - Replace specific health item type with another type or remove it using `-1` (`-100` - ignored by default).
+  - `sutl_iArmorType<0 - 14>` - Replace specific armor item type with another type or remove it using `-1` (`-100` - ignored by default).
+  - `sutl_iPowerUpType<0 - 14>` - Replace specific power up item type with another type or remove it using `-1` (`-100` - ignored by default).
+  - `sutl_iReplaceWeapons` - Replace all weapon items (that haven't been specifically replaced) with a certain type (`-1` - ignored by default).
+  - `sutl_iReplaceHealth` - Replace all health items (that haven't been specifically replaced) with a certain type (`-1` - ignored by default).
+  - `sutl_iReplaceArmor` - Replace all armor items (that haven't been specifically replaced) with a certain type (`-1` - ignored by default).
+
+- Sandbox commands that can be scheduled or executed during the game by the server (not multiplayer-synchronized!)
+  - `sutl_DeleteEntity(EntityID)` - Delete an entity under a specific ID.
+  - `sutl_InitEntity(EntityID)` - Inititalize/reinitialize an entity under a specific ID.
+  - `sutl_SetEntityPosition(EntityID, X, Y, Z)` - Move entity under a specific ID to a new position.
+  - `sutl_SetEntityRotation(EntityID, H, P, B)` - Rotate entity under a specific ID on its position (Heading, Pitch, Banking).
+  - `sutl_SetEntityProperty(EntityID, PropertyName, ValueAsString)` - Change property of an entity under a specific ID by its name.
+    - Integer, boolean or type. For example: `"0"`.
+    - Float number or range. For example: `"1.0"`.
+    - String or path to a file. For example: `"Sounds\\Default.wav"`.
+    - Entity ID for an entity pointer. For example: `"100"`.
+    - 3D vector or angle. For example: `"180.0, 45.0, 0.0"`.
+  - `sutl_ParentEntity(EntityID, ParentID)` - Parent an entity under a specific ID to another entity by ID.
+
+- Command scheduling
+  - `sutl_ListScheduledCommands()` - Show all sandbox commands that have been scheduled for the next server start.
+  - `sutl_ClearScheduledCommands()` - Clear all sandbox commands that have been scheduled for the next server start.
 
 ## Toggleable Red Screen
 - `sam_bRedScreenOnDamage` - Toggle screen reddening upon taking damage (enabled by default).
