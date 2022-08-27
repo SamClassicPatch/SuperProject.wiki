@@ -11,8 +11,8 @@ A list of features included in this Serious Sam Classics patch. Features marked 
   - `Steam` Aspect ratio button, separating resolutions into different lists.
 - Borderless window mode. "Fullscreen" switch has been replaced with the "Window Mode" that includes "Window", "Borderless" and "Fullscreen" options.
 - `Steam` FOV patching based on aspect ratio.
-  - Custom FOV command that works in all gamemodes. Limited to the 60-110 range.
-  - Command for checking what FOV is currently set.
+  - Custom FOV commands (for first person & third person view) that work across all gamemodes. Limited to the 60-110 range.
+  - Command for checking what FOV is currently set (`sam_bCheckFOV = 1;` while in-game).
 - `Steam` Fixed mip distances on wider resolutions that caused things to disappear sooner on the same vertical FOV.
 - `Steam` Weapon viewmodel FOV is now adjusted according to the aspect ratio.
 - Reworked "Wide screen" functionality that fixes HUD display on wider resolutions (enabled by default).
