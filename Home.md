@@ -1,6 +1,6 @@
 This custom Serious Sam Classic patch includes a lot of modern enhancements that aren't present in the original code, nor the official Steam patches.
 
-This includes patches for the game (custom `SeriousSam.exe`), dedicated servers (custom `DedicatedServer.exe`) and tool applications (`EngineGUI.dll` replacement).
+This includes patches for the game (custom `SeriousSam.exe`), dedicated servers (custom `DedicatedServer.exe`) and tool applications (custom `SeriousEditor.exe` and `EngineGUI.dll` replacement).
 
 - [Download latest release](https://github.com/SamClassicPatch/SuperProject/releases/latest)
 - [List of features](https://github.com/SamClassicPatch/SuperProject/wiki/List-of-features)
