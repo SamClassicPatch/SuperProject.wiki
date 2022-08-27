@@ -115,9 +115,11 @@ The `CPluginSymbol::Register()` method arguments are as follows:
 2. **Pre-function:** Shell function to call before modifying the symbol (the only argument the C++ function under that shell symbol has is a pointer to the registered symbol value). Can be left empty (`""`) or unspecified altogether (only if **post-function** isn't specified).
 3. **Post-function:** Shell function to call after modifying the symbol (the only argument the C++ function under that shell symbol has is a pointer to the registered symbol value). Can be left empty (`""`) or unspecified altogether.
 
+To retrieve a value from the symbol, use `GetIndex()`, `GetFloat()` or `GetString()` of `CPluginSymbol`, depending on which type the default value is. Calling the wrong method will cause undefined behavior!
+
 ### Function symbols
 
-Instead of declaring function symbols using shell methods like this:
+Instead of declaring function symbols using Serious Engine methods like this:
 ```cpp
 _pShell->DeclareSymbol("user void cht_CreateWeapon(INDEX);", &CreateWeapon);
 ```
