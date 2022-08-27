@@ -22,6 +22,7 @@ A list of features included in this Serious Sam Classics patch. Features marked 
 - Levels from other games on Serious Engine 1 (such as Nitro Family or Serious Sam Revolution) can now be safely stored in the game folder without crashing the game on start but they cannot be played.
 - Separation of config options (such as `Game Options` or configs in `Advanced Options`) into groups under different option tabs for easier navigation.
 - Game render in the menu background.
+- `Steam` Serious Editor with support of 64-bit operating systems.
 
 ### ----- Other changes -----
 - Removed "Waiting for server to continue" message from demos after changing levels.
@@ -38,3 +39,4 @@ A list of features included in this Serious Sam Classics patch. Features marked 
 - Only one master server protocol.
 - Mip distance adjustments are broken.
 - All of the new features are always on and cannot be toggled.
+- No patched Serious Editor for The Second Encounter v1.05.
