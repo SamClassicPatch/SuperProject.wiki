@@ -30,10 +30,15 @@ These commands are accessible across almost every patch module, if supported.
   - `0` / `MS_LEGACY` - Legacy master server protocol (GameSpy replacement).
   - `1` / `MS_DARKPLACES` - DarkPlaces protocol.
   - `2` / `MS_GAMEAGENT` - GameAgent protocol (from SE1.10).
-- `ser_bEnableAntiFlood` - Kick clients from the server that try to flood it with character change or chat message packets (enabled by default).
-- `ser_iPacketFloodThreshold` - Maximum amount of packets a client may send per second before considering it a packet flood (`10` by default).
+- `ser_bEnableAntiFlood` - Forbid clients from flooding the server with character change or chat message packets (enabled by default).
+- `ser_iPacketFloodThreshold` - Maximum amount of packets a client may send per second before kicking them (`10` by default).
+  - `0` - Client is kicked immediately after trying to send a chat message or change the character.
+  - Below `0` - Don't check for packet flood.
 - `ser_iMaxMessagesPerSecond` - Maximum amount of chat messages a client may send per second. If this amount is exceeded, the server issues a warning to the client (`2` by default).
+  - `0` - Chat messages are disabled altogether.
+  - Below `0` - No chat message limit per second.
 - `ser_iMaxPlayersPerClient` - Forbid clients from joining the server if they exceed this amount of local players (`4` by default).
+  - `1` - Clients cannot join in split-screen mode at all.
 
 # Plugin commands
 List of commands introduced by specific plugins included with the Serious Sam Classics patch.
