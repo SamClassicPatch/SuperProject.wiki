@@ -25,7 +25,7 @@ These commands are accessible across almost every patch module, if supported.
   - Also adjusts FOV of weapon viewmodels.
 - `sam_fCustomFOV` - Set custom FOV for the player view regardless of gamemode in the 60-110 range (`-1` by default).
 - `sam_fThirdPersonFOV` - Set custom FOV specifically for the player's third person view in the 60-110 range (`-1` by default).
-- `sam_bCheckFOV` - Display currently set horizontal and vertical FOV.
+- `sam_bCheckFOV` - Display currently set horizontal and vertical FOV of the view (in-game).
 
 ### Query manager
 - `ms_strGameAgentMS` - Master server IP to use for GameAgent (`master.333network.com` by default).
