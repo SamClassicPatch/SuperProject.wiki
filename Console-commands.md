@@ -5,7 +5,7 @@ These commands are accessible across almost every patch module, if supported.
 
 ## Functions
 - `PatchInfo()` - Display information about the patched executable. Includes release version number.
-- `ListPatches()` - Display all available function patches under their respective index.
+- `ListPatches()` - Display all available function patches under their respective indices.
 - `EnablePatch(INDEX)` - Set function patch under some index.
   - Example: `EnablePatch(0)` - Sets patch under the first index.
 - `DisablePatch(INDEX)` - Remove function patch under some index.
