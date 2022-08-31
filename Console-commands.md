@@ -13,15 +13,21 @@ These commands are accessible across almost every patch module, if supported.
 - `ListPlugins()` - Display all currently loaded plugin modules.
 
 ## Commands
+
+### Common options
 - `sam_bBackgroundGameRender` - Keep rendering the game while in menu instead of the menu background (enabled by default).
 - `sam_bAdjustForAspectRatio` - Set screen's wide adjustment according to the aspect ratio of the game window; fixes HUD display on wide resolutions (enabled by default; replaces `sam_bWideScreen`).
 - `sam_bOptionTabs` - Toggle config option separation by tabs on the left (enabled by default).
+
+### FOV options
 - `sam_bUseVerticalFOV` - Adjust player view FOV according to the aspect ratio of the game window (enabled by default).
   - Also adjusts mip distances.
   - Also adjusts FOV of weapon viewmodels.
 - `sam_fCustomFOV` - Set custom FOV for the player view regardless of gamemode in the 60-110 range (`-1` by default).
 - `sam_fThirdPersonFOV` - Set custom FOV specifically for the player's third person view in the 60-110 range (`-1` by default).
 - `sam_bCheckFOV` - Display currently set horizontal and vertical FOV.
+
+### Query manager
 - `ms_strGameAgentMS` - Master server IP to use for GameAgent (`master.333network.com` by default).
 - `ms_strMSLegacy` - Master server IP to use for Legacy master server (`master.333network.com` by default).
 - `ms_strDarkPlacesMS` - Master server IP to use for DarkPlaces (`192.168.1.4` by default).
@@ -30,6 +36,8 @@ These commands are accessible across almost every patch module, if supported.
   - `0` / `MS_LEGACY` - Legacy master server protocol (GameSpy replacement).
   - `1` / `MS_DARKPLACES` - DarkPlaces protocol.
   - `2` / `MS_GAMEAGENT` - GameAgent protocol (from SE1.10).
+
+### Anti-flood system
 - `ser_bEnableAntiFlood` - Forbid clients from flooding the server with character change or chat message packets (enabled by default).
 - `ser_iPacketFloodThreshold` - Maximum amount of packets a client may send per second before kicking them (`10` by default).
   - `0` - Client is kicked immediately after trying to send a chat message or change the character.
