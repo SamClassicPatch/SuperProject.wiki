@@ -29,12 +29,7 @@ A list of features included in this Serious Sam Classics patch. Features marked 
 - Menu elements now scale according to the window height instead of width (which previously made everything look too big with very little gaps).
 - Up to 255 characters for editing player names and teams in-game.
 
-# Differences with the Steam patch
-
-**Advantages of the Steam patch:**
-- QEffectsGL support
-
-**Disadvantages of the Steam patch:**
+# Disadvantages of the Steam patch
 - Lack of 21:9 and other resolutions.
 - Only one master server protocol.
 - Mip distance adjustments are broken.
