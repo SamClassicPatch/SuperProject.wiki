@@ -34,4 +34,4 @@ A list of features included in this Serious Sam Classics patch. Features marked 
 - Only one master server protocol.
 - Mip distance adjustments are broken.
 - All of the new features are always on and cannot be toggled.
-- No patch for The Second Encounter v1.05 (no Serious Editor for 64-bit systems whatsoever).
+- No patch for The Second Encounter v1.05.
