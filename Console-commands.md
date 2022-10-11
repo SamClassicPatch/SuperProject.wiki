@@ -52,11 +52,13 @@ These commands are accessible across almost every patch module, if supported.
 List of commands introduced by specific plugins included with the Serious Sam Classics patch.
 
 ## Local Cheats
-- `cht_WallWalking()` - Toggle wall walking for all local players **(not multiplayer synchronized!)**.
-- `cht_Noclip()` - Toggle noclip mode for all local players **(not multiplayer synchronized!)**.
-- `cht_SetHealth(INDEX)` - Set some health for all local players **(not multiplayer synchronized!)**.
+Keep in mind that these commands are **not** multiplayer synchronized, meaning that if you use them as a client, you will be kicked from the server due to desynchronizations with others. And if you use them as a server, it will desynchronize and kick all of the clients!
+
+- `cht_WallWalking()` - Toggle wall walking for all local players.
+- `cht_Noclip()` - Toggle noclip mode for all local players.
+- `cht_SetHealth(INDEX)` - Set some health for all local players.
   - Example: `cht_SetHealth(1000)` - Sets 1000 health for all players.
-- `cht_CreateWeapon(INDEX)` - Create `WeaponItem` of a specific type at all local players **(not multiplayer synchronized!)**.
+- `cht_CreateWeapon(INDEX)` - Create `WeaponItem` of a specific type at all local players.
   - Example: `cht_CreateWeapon(4)` - Creates Tommygun item.
 
 ## Server Utilities
