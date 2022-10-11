@@ -77,7 +77,7 @@ Keep in mind that these commands are **not** multiplayer synchronized, meaning t
 - `sutl_iReplaceHealth` - Replace all health items (that haven't been specifically replaced) with a certain type (`-1` - ignored by default).
 - `sutl_iReplaceArmor` - Replace all armor items (that haven't been specifically replaced) with a certain type (`-1` - ignored by default).
 
-### Sandbox commands (not multiplayer-synchronized!)
+### Sandbox commands (not multiplayer synchronized!)
 These commands can be scheduled before the game starts (before loading in the world for dedicated servers) or executed during the game by the server client.
 - `sutl_DeleteEntity(EntityID)` - Delete an entity under a specific ID.
 - `sutl_InitEntity(EntityID)` - Inititalize/reinitialize an entity under a specific ID.
