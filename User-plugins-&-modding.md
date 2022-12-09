@@ -1,6 +1,6 @@
 This Serious Sam patch supports all mods for the vanilla game. But there are also new features available for modders, who wish to utilize the new executable and its features.
 
-The API includes features that can be utilized either through traditional mods (by modifying `EntitiesMP` or `GameMP`) or by user plugins for different purposes.
+The API includes features that can be utilized either through traditional mods (by modifying `Entities` or `Game` libraries) or by user plugins for different purposes.
 
 See [`ExamplePlugin`](https://github.com/SamClassicPatch/ExamplePlugin) repository for the example of a plugin library.
 
@@ -74,66 +74,65 @@ Plugins are released from memory automatically right before cleaning up Serious 
 
 ### Variable symbols
 
-Instead of declaring variable symbols using Serious Engine methods like this:
 ```cpp
+// DON'T do this (using local variable)
+//   This stores the symbol in the global scope of the plugin's memory
 static INDEX _bRedScreen = TRUE;
-_pShell->DeclareSymbol("persistent user INDEX sam_bRedScreenOnDamage;", &_bRedScreen);
-```
 
-You're supposed to register them like this:
-```cpp
-// Plugin symbol class
+// DO this (using plugin symbol class)
+//   This stores only a reference to the symbol in the global scope of the plugin's memory
 static CPluginSymbol _psRedScreen(SSF_PERSISTENT | SSF_USER, INDEX(1));
 
 // Registering inside module's entry point
 MODULE_API void Module_Startup(void)
 {
+  // DON'T do this (using Serious Engine method)
+  //   This declares the symbol directly in the shell with the pointer to the variable
+  _pShell->DeclareSymbol("persistent user INDEX sam_bRedScreenOnDamage;", &_bRedScreen);
+
+  // DO this (using plugin API method)
+  //   This registers the symbol through the API and stores it in memory space of a library/executable that initialized the Core library
   _psRedScreen.Register("sam_bRedScreenOnDamage");
 };
 ```
 
-- In the first example the symbol is being stored in global scope of the plugin's memory and being declared directly in the shell with the pointer to the variable.
+`CPluginSymbol` constructor arguments are as follows:
 
-- In the second example only a reference to the symbol is stored in global scope of the plugin's memory using a special `CPluginSymbol` class, with an actual symbol being registered through the API and stored in memory space of a library/executable that initialized `Core` library.
+| Argument | Description | Example |
+| --- | --- | --- |
+| 1. **Symbol flags** | These are the flags used by the shell itself to see what this symbol is supposed to be. | The flags may only be `SSF_PERSISTENT` (saves values in "Scripts/PersistentSymbols.ini" upon quitting the game), `SSF_USER` (listed in the console) and `SSF_CONSTANT` (values cannot be changed via the console/shell). |
+| 2. **Default value** | The default value that's going to be set to the symbol upon registering. If it's been loaded from `PersistentSymbols.ini`, the value won't be rewritten upon registering it again. | It can either be an `INDEX`, a `FLOAT` or a `const char *` value. |
 
-The `CPluginSymbol` constructor method arguments are as follows:
-1. **Symbol flags:** These are the flags used by the shell itself to see what this symbol is supposed to be. You're only able to use 3 flags:
-```
-  SSF_PERSISTENT - marks symbols as "persistent", the values of which will be saved in "Scripts/PersistentSymbols.ini" upon quitting the game.
-  SSF_USER - marks symbols as visible for the user. When you type symbol name in the console and press `Tab`, the symbol will appear in the list if it starts with text that's been entered.
-  SSF_CONSTANT - marks symbols as being "constant" (i.e. unchangable). The values of these symbols cannot be changed via the console/shell but they can be changed directly via the variable in code.
-```
-2. **Default value:** The default value that's going to be set to the symbol upon registering. If it's been previously loaded from `PersistentSymbols.ini`, the value won't be rewritten upon registering it again. It can be either of these types:
-```
-  const INDEX  - may be specified as 0, 0xFF, -1 etc.
-  const FLOAT  - may be specified as 0.0f, 1e6f, -1.5f etc.
-  const char * - may be specified as "", "Hello, world!", "\\\\" (inserts two slashes, which are preserved upon registering without turning into a singular one) etc.
-```
+`CPluginSymbol::Register()` arguments are as follows:
 
-The `CPluginSymbol::Register()` method arguments are as follows:
-1. **Symbol name:** This is the name that will be used to access the symbol value, i.e. console command name.
-2. **Pre-function:** Shell function to call before modifying the symbol (the only argument the C++ function under that shell symbol has is a pointer to the registered symbol value). Can be left empty (`""`) or unspecified altogether (only if **post-function** isn't specified).
-3. **Post-function:** Shell function to call after modifying the symbol (the only argument the C++ function under that shell symbol has is a pointer to the registered symbol value). Can be left empty (`""`) or unspecified altogether.
+| Argument | Description | Example |
+| --- | --- | --- |
+| 1. **Symbol name** | The name that will be used to access the symbol value, i.e. the console command name. | `"iMySymbol"` |
+| 2. **Pre-function** | Shell function to call before modifying the symbol (the only argument the C++ function under that shell symbol has is a pointer to the registered symbol value). Can be left empty (`""`) or unspecified altogether (only if **post-function** isn't specified). | `"MyPreFunc"` |
+| 3. **Post-function** | Shell function to call after modifying the symbol (the only argument the C++ function under that shell symbol has is a pointer to the registered symbol value). Can be left empty (`""`) or unspecified altogether. | `"MyPostFunc"` |
 
 To retrieve a value from the symbol, use `GetIndex()`, `GetFloat()` or `GetString()` of `CPluginSymbol`, depending on which type the default value is. Calling the wrong method will cause undefined behavior!
 
 ### Function symbols
 
-Instead of declaring function symbols using Serious Engine methods like this:
 ```cpp
-_pShell->DeclareSymbol("user void cht_CreateWeapon(INDEX);", &CreateWeapon);
+// Registering inside module's entry point
+MODULE_API void Module_Startup(void)
+{
+  // DON'T do this (using Serious Engine method)
+  _pShell->DeclareSymbol("user void cht_CreateWeapon(INDEX);", &CreateWeapon);
+
+  // DO this (using plugin API method)
+  GetPluginAPI()->RegisterMethod(TRUE, "void", "cht_CreateWeapon", "INDEX", &CreateWeapon);
+};
 ```
 
-You're supposed to register them like this:
-```cpp
-GetPluginAPI()->RegisterMethod(TRUE, "void", "cht_CreateWeapon", "INDEX", &CreateWeapon);
-```
+`CPluginAPI::RegisterMethod()` arguments are as follows:
 
-- Right now it's not a strict requirement to register functions via the plugin API but it's encouraged for consistency! Also these methods might be changed in the future for better plugin support, making traditional symbol declaration obsolete.
-
-The `CPluginAPI::RegisterMethod()` method arguments are as follows:
-1. **User visibility:** Marks the symbol function as "user", making it visible in the symbol list in the console upon typing a part of its name and pressing `Tab`. Can either be `TRUE` or `FALSE`.
-2. **Function return type:** Self-explanatory. It may only be `"void"`, `"INDEX"`, `"FLOAT"` or `"CTString"` (matching the C++ types).
-3. **Symbol name:** This is the name that will be used to call the function, i.e. console command name.
-4. **Function arguments:** Argument types that should be passed into the C++ function upon call. It can either be `"void"` for no arguments or a sequence of `INDEX`, `FLOAT` and `CTString`. For example: `"FLOAT"`, `"INDEX, INDEX"`, `"CTString, INDEX, FLOAT, FLOAT"` etc.
-5. **Pointer to the function:** Here you specify a pointer to the function that will be called upon executing the shell command. It should have matching return type and argument types!
+| Argument | Description | Example |
+| --- | --- | --- |
+| 1. **User visibility** | Marks the symbol function as "user", making it visible in the symbol list in the console upon typing a part of its name and pressing `Tab`. | `TRUE` or `FALSE` |
+| 2. **Function return type** | The value of which type will be returned from the function upon executing it. | May only be `"void"`, `"INDEX"`, `"FLOAT"` or `"CTString"` (matching the C++ types). |
+| 3. **Symbol name** | The name that will be used to call the function, i.e. the console command name. | `"MyCommand"` |
+| 4. **Function arguments** | Argument types that should be passed into the C++ function upon call. It can either be `"void"` for no arguments or a sequence of `INDEX`, `FLOAT` and `CTString`. | `"FLOAT"`, `"INDEX, INDEX"`, `"CTString, INDEX, FLOAT, FLOAT"` etc. |
+| 5. **Pointer to the function** | Here you specify a pointer to the function that will be called upon executing the shell command. It should have matching return type and argument types! | `&MyCommand` |
