@@ -26,6 +26,6 @@ This includes patches for the game (custom `SeriousSam.exe`), dedicated servers 
   - If you keep getting the error, create `PatcherOutput` file (without extension) in the same directory as the executable file to see exactly where it fails. You can see the same output in the `SeriousSam_Custom.log` file in the root directory afterwards.
 
 ## Special thanks
-- [**ZCaliptium**](https://github.com/zcaliptium) - tips and ideas 
+- **ZCaliptium** - tips and ideas
 - **Supersniper98** - testing
 - **M@x512** - testing
