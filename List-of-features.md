@@ -5,6 +5,8 @@ A list of features included in this Serious Sam Classics patch. Features marked 
 ### ----- Additions -----
 - Modular user plugin system via custom dynamic link libraries.
   - Supported by the game, dedicated servers and engine tools (Editor, Modeler and SKA Studio).
+- Backported terrain editing mode from Serious Engine 1.10.
+- Backported EngineGUI features from Serious Engine 1.50.
 
 ### ----- Visuals -----
 - `Steam` More screen resolutions. Includes 4:3, 16:9, 16:10 and 21:9 resolutions as well as other resolutions of similar formats in those lists, such as 5:4 (under 4:3) and 3:2 (under 16:10).
@@ -16,6 +18,7 @@ A list of features included in this Serious Sam Classics patch. Features marked 
 - `Steam` Fixed mip distances on wider resolutions that caused things to disappear sooner on the same vertical FOV.
 - `Steam` Weapon viewmodel FOV is now adjusted according to the aspect ratio.
 - Reworked "Wide screen" functionality that fixes HUD display on wider resolutions (enabled by default).
+- Awareness of DPI scaling for the game window on modern operating systems.
 
 ### ----- User experience -----
 - `Steam` Working server list via new query manager. Supports 3 different protocols: Legacy, DarkPlaces, GameAgent.
@@ -23,11 +26,19 @@ A list of features included in this Serious Sam Classics patch. Features marked 
 - Separation of config options (such as `Game Options` or configs in `Advanced Options`) into groups under different option tabs for easier navigation.
 - Game render in the menu background.
 - `Steam` Serious Editor with support of 64-bit operating systems.
+- "Textbox" type for in-game config options for convenient editing of string commands.
+- Button in the level list for toggling visibility of all levels.
+- Larger font in the server browser on higher resolutions.
+- Anti-flood protection system to prevent server crashing.
+- In-game chat commands for the server.
+- Client logging system to keep track of all clients that have ever joined the server.
+- Client restriction system for convenient banning & muting of server clients.
 
 ### ----- Other changes -----
 - Removed "Waiting for server to continue" message from demos after changing levels.
 - Menu elements now scale according to the window height instead of width (which previously made everything look too big with very little gaps).
 - Up to 255 characters for editing player names and teams in-game.
+- Various fixes of annoying bugs.
 
 # Disadvantages of the Steam patch
 - Lack of 21:9 and other resolutions.
