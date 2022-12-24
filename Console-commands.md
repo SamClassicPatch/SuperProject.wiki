@@ -53,6 +53,9 @@ These commands are accessible across almost every patch module, if supported.
 - `ser_iMaxPlayersPerClient` - Forbid clients from joining the server if they exceed this amount of local players (`4` by default).
   - `1` - Clients cannot join in split-screen mode at all.
 
+### Server options
+- `ser_strCommandPrefix` - What prefix should chat commands start with. Can be multiple characters or none (`!` by default).
+
 # Plugin commands
 List of commands introduced by specific plugins included with the Serious Sam Classics patch.
 
@@ -115,7 +118,10 @@ These commands can be scheduled before the game starts (before loading in the wo
 # Chat commands
 These commands are available to server clients in-game and they rely on sending chat messages.
 
+### Everyone
 - `!map` - Displays name of the current map and it's world file.
+
+### Admin-only
 - `!log` - Displays log of all clients by their client identity index that have ever joined the server. These indices are used in other commands.
 - `!ban <index> [time]` - Ban all clients under some identity index for a specific amount of time. Time to less than `0` sets an indefinite time.
   - Example: `!ban 1 3600` - Bans all clients under the second identity index for 1 hour.
