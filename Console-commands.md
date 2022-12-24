@@ -111,3 +111,15 @@ These commands can be scheduled before the game starts (before loading in the wo
 ### Command scheduling
 - `sutl_ListScheduledCommands()` - Show all sandbox commands that have been scheduled for the next server start.
 - `sutl_ClearScheduledCommands()` - Clear all sandbox commands that have been scheduled for the next server start.
+
+# Chat commands
+These commands are available to server clients in-game and they rely on sending chat messages.
+
+- `!map` - Displays name of the current map and it's world file.
+- `!log` - Displays log of all clients by their client identity index that have ever joined the server. These indices are used in other commands.
+- `!ban <index> [time]` - Ban all clients under some identity index for a specific amount of time. Time to less than `0` sets an indefinite time.
+  - Example: `!ban 1 3600` - Bans all clients under the second identity index for 1 hour.
+- `!mute <index> [time]` - Mute all clients under some identity index for a specific amount of time. Time to less than `0` sets an indefinite time.
+  - Example: `!mute 2` - Mutes clients under the third identity index for 5 minutes.
+- `!kick <index> [reason]` - Kick all clients under some identity index with an optional reason.
+  - Example: `!kick 1 You are a headless freak!` - Kicks all clients under the second identity index with a reason.
