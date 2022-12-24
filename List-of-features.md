@@ -1,4 +1,4 @@
-A list of features included in this Serious Sam Classics patch. Features marked with `Steam` in the beginning exist in the official Steam patch. Some of these features can be toggled in the new menu under **Options** -> **EXE Patch Options** in-game.
+A list of features included in this Serious Sam Classics patch. Features marked with `Steam` in the beginning exist in the official Steam patch. Some of these features can be toggled in the new menu under **Options** -> **Classics Patch** in-game.
 
 # New features
 
