@@ -11,10 +11,15 @@ These commands are accessible across almost every patch module, if supported.
 - `DisablePatch(INDEX)` - Remove function patch under some index.
   - Example: `DisablePatch(0)` - Removes patch under the first index.
 - `ListPlugins()` - Display all currently loaded plugin modules.
+- `EnablePlugin(INDEX)` - Enable plugin under some index.
+  - Example: `EnablePlugin(0)` - Enables under the first index.
+- `DisablePlugin(INDEX)` - Disable plugin under some index.
+  - Example: `DisablePlugin(0)` - Disables plugin under the first index.
 
 ## Commands
 
 ### Common options
+- `sam_bPatchVersionLabel` - Toggle patch version label in the bottom right corner of the main menu (enabled by default).
 - `sam_bBackgroundGameRender` - Keep rendering the game while in menu instead of the menu background (enabled by default).
 - `sam_bAdjustForAspectRatio` - Set screen's wide adjustment according to the aspect ratio of the game window; fixes HUD display on wide resolutions (enabled by default; replaces `sam_bWideScreen`).
 - `sam_bOptionTabs` - Toggle config option separation by tabs on the left (enabled by default).
@@ -29,7 +34,7 @@ These commands are accessible across almost every patch module, if supported.
 
 ### Query manager
 - `ms_strGameAgentMS` - Master server IP to use for GameAgent (`master.333network.com` by default).
-- `ms_strMSLegacy` - Master server IP to use for Legacy master server (`master.333network.com` by default).
+- `ms_strLegacyMS` - Master server IP to use for Legacy master server (`master.333network.com` by default).
 - `ms_strDarkPlacesMS` - Master server IP to use for DarkPlaces (`192.168.1.4` by default).
 - `ms_bDebugOutput` - Display debug information while interacting with the master server (disabled by default).
 - `ms_iProtocol` - Which master server protocol to use (`MS_LEGACY` by default).
@@ -51,6 +56,9 @@ These commands are accessible across almost every patch module, if supported.
 # Plugin commands
 List of commands introduced by specific plugins included with the Serious Sam Classics patch.
 
+## Accessibility
+- `axs_bRedScreenOnDamage` - Toggle screen reddening upon taking damage (enabled by default).
+
 ## Local Cheats
 Keep in mind that these commands are **not** multiplayer synchronized, meaning that if you use them as a client, you will be kicked from the server due to desynchronizations with others. And if you use them as a server, it will desynchronize and kick all of the clients!
 
@@ -59,7 +67,16 @@ Keep in mind that these commands are **not** multiplayer synchronized, meaning t
 - `cht_SetHealth(INDEX)` - Set some health for all local players.
   - Example: `cht_SetHealth(1000)` - Sets 1000 health for all players.
 - `cht_CreateWeapon(INDEX)` - Create `WeaponItem` of a specific type at all local players.
-  - Example: `cht_CreateWeapon(4)` - Creates Tommygun item.
+  - Example: `cht_CreateWeapon(4)` - Creates Tommygun weapon.
+- `cht_CreateAmmo(INDEX)` - Create `AmmoItem` of a specific type at all local players.
+  - Example: `cht_CreateAmmo(2)` - Creates Bullets ammo.
+- `cht_CreateHealth(INDEX)` - Create `HealthItem` of a specific type at all local players.
+  - Example: `cht_CreateHealth(0)` - Creates Pill health.
+- `cht_CreateArmor(INDEX)` - Create `ArmorItem` of a specific type at all local players.
+  - Example: `cht_CreateArmor(3)` - Creates Strong armor.
+- `cht_CreatePowerUp(INDEX)` - Create `PowerUpItem` of a specific type at all local players.
+  - Example: `cht_CreatePowerUp(4)` - Creates Serious Bomb power-up.
+- `cht_iAutoKill` - Kill alive enemies every game tick. `0` - disabled; `1` - all enemies; `2` - only enemies that can see you.
 
 ## Server Utilities
 
@@ -94,6 +111,3 @@ These commands can be scheduled before the game starts (before loading in the wo
 ### Command scheduling
 - `sutl_ListScheduledCommands()` - Show all sandbox commands that have been scheduled for the next server start.
 - `sutl_ClearScheduledCommands()` - Clear all sandbox commands that have been scheduled for the next server start.
-
-## Toggleable Red Screen
-- `sam_bRedScreenOnDamage` - Toggle screen reddening upon taking damage (enabled by default).
