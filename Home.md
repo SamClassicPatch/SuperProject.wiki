@@ -18,7 +18,7 @@ This includes patches for the game (custom `SeriousSam.exe`), dedicated servers 
 - If you want Steam to start the patched EXE file, backup Steam's `SeriousSam.exe` and rename `SeriousSam_Custom.exe` to it.
 
 - If you wish to change player's field of view, it's advised to use `sam_fCustomFOV` (or `sam_fThirdPersonFOV`) command instead of `plr_fFOV` from now on.
-  - If you want closer zoom in Cooperative gamemode, you can continue using `plr_fFOV` but then it's advised to disable `sam_bUseVerticalFOV` and set custom FOV commands to `-1`.
+  - If you want closer zoom in Cooperative gamemode, you can continue using `plr_fFOV` but then it's advised to set custom FOV commands to `-1`.
 
 - If HUD seems too big and overlaps with other elements (especially with `sam_bAdjustForAspectRatio` on), consider scaling the HUD down using `hud_fScaling`. The value of `0.75` seems good enough even for 21:9 resolutions.
 
