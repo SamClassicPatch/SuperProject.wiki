@@ -1,4 +1,4 @@
-This Serious Sam Classics patch includes a lot of its own commands for manipulating new features or just disabling them.
+Serious Sam Classics Patch includes a lot of its own commands for manipulating new features or just disabling them.
 
 # Global commands
 These commands are accessible across almost every patch module, if supported.
@@ -26,11 +26,10 @@ These commands are accessible across almost every patch module, if supported.
 
 ### FOV options
 - `sam_bUseVerticalFOV` - Adjust player view FOV according to the aspect ratio of the game window (enabled by default).
-  - Also adjusts mip distances.
-  - Also adjusts FOV of weapon viewmodels.
+  - Also adjusts mip distances and FOV of weapon viewmodels.
 - `sam_fCustomFOV` - Set custom FOV for the player view regardless of gamemode in the 60-110 range (`-1` by default).
 - `sam_fThirdPersonFOV` - Set custom FOV specifically for the player's third person view in the 60-110 range (`-1` by default).
-- `sam_bCheckFOV` - Display currently set horizontal and vertical FOV of the view (in-game).
+- `sam_bCheckFOV` - Display currently set horizontal and vertical FOV during the game.
 
 ### Query manager
 - `ms_strGameAgentMS` - Master server IP to use for GameAgent (`master.333network.com` by default).
