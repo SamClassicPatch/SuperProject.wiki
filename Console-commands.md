@@ -4,12 +4,7 @@ Serious Sam Classics Patch includes a lot of its own commands for manipulating n
 These commands are accessible across almost every patch module, if supported.
 
 ## Functions
-- `PatchInfo()` - Display information about the patched executable. Includes release version number.
-- `ListPatches()` - Display all available function patches under their respective indices.
-- `EnablePatch(INDEX)` - Set function patch under some index.
-  - Example: `EnablePatch(0)` - Sets patch under the first index.
-- `DisablePatch(INDEX)` - Remove function patch under some index.
-  - Example: `DisablePatch(0)` - Removes patch under the first index.
+- `PatchInfo()` - Display information about the patch. Includes release version number.
 - `ListPlugins()` - Display all currently loaded plugin modules.
 - `EnablePlugin(INDEX)` - Enable plugin under some index.
   - Example: `EnablePlugin(0)` - Enables under the first index.
@@ -81,6 +76,7 @@ Keep in mind that these commands are **not** multiplayer synchronized, meaning t
 - `cht_iAutoKill` - Kill alive enemies every game tick. `0` - disabled; `1` - all enemies; `2` - only enemies that can see you.
 
 ## Server Utilities
+These commands are mostly usable while setting up a dedicated server via a config file, rather than the in-game console, so some of these commands won't appear in the console upon autocompletion (such as item type replacements).
 
 ### World settings
 - `sutl_fStartHealth` - Set new starting health on all `PlayerStart` markers (`100.0` by default).
@@ -98,6 +94,7 @@ Keep in mind that these commands are **not** multiplayer synchronized, meaning t
 
 ### Sandbox commands (not multiplayer synchronized!)
 These commands can be scheduled before the game starts (before loading in the world for dedicated servers) or executed during the game by the server client.
+
 - `sutl_DeleteEntity(EntityID)` - Delete an entity under a specific ID.
 - `sutl_InitEntity(EntityID)` - Inititalize/reinitialize an entity under a specific ID.
 - `sutl_SetEntityPosition(EntityID, X, Y, Z)` - Move entity under a specific ID to a new position.
@@ -128,3 +125,14 @@ These commands are available to server clients in-game and they rely on sending 
   - Example: `!mute 2` - Mutes clients under the third identity index for 5 minutes.
 - `!kick <index> [reason]` - Kick all clients under some identity index with an optional reason.
   - Example: `!kick 1 You are a headless freak!` - Kicks all clients under the second identity index with a reason.
+
+# Hidden commands
+These commands are not marked with a "user" flag, meaning that autocompletion will not work on them and they won't be publicly listed. To call them, you have to type them in full on your own.
+
+The reason why they're hidden is so normal users don't accidentally call them because their function is very specific and they are present mostly for debugging purposes.
+
+- `ListPatches()` - Display all available function patches under their respective indices.
+- `EnablePatch(INDEX)` - Set function patch under some index.
+  - Example: `EnablePatch(0)` - Sets patch under the first index.
+- `DisablePatch(INDEX)` - Remove function patch under some index.
+  - Example: `DisablePatch(0)` - Removes patch under the first index.
