@@ -15,7 +15,7 @@ This includes patches for the game (custom `SeriousSam.exe`), dedicated servers 
 ## Installation
 1. Download desired version of the patch (`TFE1.05_<date>.zip` or `TSE1.07_<date>.zip` for Steam).
 2. Navigate to the game folder and extract contents of the ZIP archive into it.
-3. Agree to replace existing files (original unmodified copies of the files are included with an `_OG` suffix at the end of the name).
+3. Agree to replace existing files (original game files are included with an `_OG` suffix at the end of the name).
 
 ## Notes
 - This project is based on Serious Engine 1 SDK, meaning that it's perfectly compatible with vanilla Serious Sam Classics.
