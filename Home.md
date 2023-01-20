@@ -34,3 +34,4 @@ This includes patches for the game (custom `SeriousSam.exe`), dedicated servers 
 - **ZCaliptium** - tips and ideas
 - **Supersniper98** - testing
 - **M@x512** - testing
+- **Serious Sam Classics Discord server** - ideas and bug reporting
