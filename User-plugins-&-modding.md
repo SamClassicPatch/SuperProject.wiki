@@ -21,8 +21,8 @@ CCoreAPI *_pCoreAPI = NULL;
 void SomeMethod()
 {
   // Hook pointer to the API through the "CoreAPI" shell symbol (HookSymbolAPI method)
-  // Or directly via the executable module handle (HookExecutableAPI method)
-  if (!HookSymbolAPI() && !HookExecutableAPI())
+  // Or directly via the Core library handle (HookLibraryAPI method)
+  if (!HookSymbolAPI() && !HookLibraryAPI())
   {
     // Could not hook the pointer (API is unavailable)
     return;
@@ -54,7 +54,7 @@ CCoreAPI *_pCoreAPI = NULL;
 
 void SomeMethod()
 {
-  if (HookSymbolAPI() || HookExecutableAPI()) {
+  if (HookSymbolAPI() || HookLibraryAPI()) {
     // Playing with the patch
   } else {
     // Playing without the patch
