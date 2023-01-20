@@ -20,6 +20,7 @@ A list of significant features included in Serious Sam Classics Patch. Features 
 - `Steam` Weapon viewmodel FOV is now adjusted according to the aspect ratio.
 - Reworked "Wide screen" functionality that fixes HUD display on wider resolutions (enabled by default).
 - Awareness of DPI scaling for the game window on modern operating systems.
+- Proper rendering of SKA (skeletal animation) models in Serious Sam: The Second Encounter v1.07.
 
 ### ----- User experience -----
 - `Steam` Working server list via new query manager. Supports 3 different protocols: Legacy, DarkPlaces, GameAgent.
