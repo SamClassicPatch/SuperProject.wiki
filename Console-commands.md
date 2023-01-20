@@ -18,6 +18,7 @@ These commands are accessible across almost every patch module, if supported.
 - `sam_bBackgroundGameRender` - Keep rendering the game while in menu instead of the menu background (enabled by default).
 - `sam_bAdjustForAspectRatio` - Set screen's wide adjustment according to the aspect ratio of the game window; fixes HUD display on wide resolutions (enabled by default; replaces `sam_bWideScreen`).
 - `sam_bOptionTabs` - Toggle config option separation by tabs on the left (enabled by default).
+- `sam_bDecoratedServerNames` - Toggle text decorations (e.g. color tags) in server names in the server list (enabled by default).
 
 ### FOV options
 - `sam_bUseVerticalFOV` - Adjust player view FOV according to the aspect ratio of the game window (enabled by default).
@@ -73,7 +74,8 @@ Keep in mind that these commands are **not** multiplayer synchronized, meaning t
   - Example: `cht_CreateArmor(3)` - Creates Strong armor.
 - `cht_CreatePowerUp(INDEX)` - Create `PowerUpItem` of a specific type at all local players.
   - Example: `cht_CreatePowerUp(4)` - Creates Serious Bomb power-up.
-- `cht_iAutoKill` - Kill alive enemies every game tick. `0` - disabled; `1` - all enemies; `2` - only enemies that can see you.
+- `cht_iAutoKill` - Kill alive enemies every game tick. `0` - disabled; `1` - only enemies that can see you; `2` - all enemies.
+- `cht_fAutoKillRange` - How close the enemies should be for the autokill cheat to affect them (`256.0` by default).
 
 ## Server Utilities
 These commands are mostly usable while setting up a dedicated server via a config file, rather than the in-game console, so some of these commands won't appear in the console upon autocompletion (such as item type replacements).
