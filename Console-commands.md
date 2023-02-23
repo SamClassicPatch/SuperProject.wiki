@@ -23,6 +23,7 @@ These commands are accessible across almost every patch module, if supported.
 ### FOV options
 - `sam_bUseVerticalFOV` - Adjust player view FOV according to the aspect ratio of the game window (enabled by default).
   - Also adjusts mip distances and FOV of weapon viewmodels.
+  - If set to `2`, it will only fix vertical FOV while viewing from the the player and not an external camera or any other entity.
 - `sam_fCustomFOV` - Set custom FOV for the player view regardless of gamemode in the 60-110 range (`-1` by default).
 - `sam_fThirdPersonFOV` - Set custom FOV specifically for the player's third person view in the 60-110 range (`-1` by default).
 - `sam_bCheckFOV` - Display currently set horizontal and vertical FOV during the game.
