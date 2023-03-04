@@ -5,7 +5,9 @@ A list of significant features included in Serious Sam Classics Patch. Features 
 ### ----- Additions -----
 - Modular user plugin system via custom dynamic link libraries.
   - Supported by the game, dedicated servers and engine tools (Editor, Modeler and SKA Studio).
-- Backported terrain editing mode from Serious Engine 1.10.
+- Serious Editor with features from Serious Engine 1.10.
+  - Terrain editing mode for the semi-finished terrain system.
+  - World exporting for quick porting to SE3+ engines.
 - Backported EngineGUI features from Serious Engine 1.50.
 
 ### ----- Visuals -----
