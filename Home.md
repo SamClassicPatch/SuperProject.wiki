@@ -17,6 +17,14 @@ This includes patches for the game (custom `SeriousSam.exe`), dedicated servers 
 2. Navigate to the game folder and extract contents of the ZIP archive into it.
 3. Agree to replace existing files (original game files are included with an `_OG` suffix at the end of the name).
 
+## How to play The First Encounter content in The Second Encounter
+Before launching the game, locate installation directory with **Serious Sam Classic: The First Encounter** and copy full path to it.
+
+There are a few ways of setting up the game:
+1. Create a shortcut to the game executable (`SeriousSam_Custom.exe`) and add a launch argument to it like this: `+tfe <full path to TFE>`
+2. Start the game, go to patch customization settings under **Options** -> **Classics Patch** and type in the full path to TFE into "The First Encounter directory", then restart the game.
+3. Create `Data/Var/TFE_Dir.var` text file within the TSE directory and paste the full path to TFE into it.
+
 ## Notes
 - This project is based on Serious Engine 1 SDK, meaning that it's perfectly compatible with vanilla Serious Sam Classics.
 
