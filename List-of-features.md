@@ -27,6 +27,8 @@ A list of significant features included in Serious Sam Classics Patch. Features 
 ### ----- User experience -----
 - `Steam` Working server list via new query manager. Supports 3 different protocols: Legacy, DarkPlaces, GameAgent.
 - Levels from other games on Serious Engine 1 (such as Nitro Family or Serious Sam Revolution) can now be safely stored in the game folder without crashing the game on start but they cannot be played.
+- Content from **The First Encounter** can be loaded into **The Second Encounter** by specifying a path to the installation of the former game.
+  - Levels from **The First Encounter** directory can be played directly from **The Second Encounter** by automatically converting them.
 - Separation of config options (such as `Game Options` or configs in `Advanced Options`) into groups under different option tabs for easier navigation.
 - Game render in the menu background.
 - `Steam` Serious Editor with support of 64-bit operating systems.
