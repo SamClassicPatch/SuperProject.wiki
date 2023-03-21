@@ -149,6 +149,7 @@ These commands are not marked with a "user" flag, meaning that autocompletion wi
 
 The reason why they're hidden is so normal users don't accidentally call them because their function is very specific and they are present mostly for debugging purposes.
 
+- `SaveTFEDirectory(INDEX)` - Save TFE directory from `sam_strTFEDir` into `Data/Var/TFE_Dir.var`. (`INDEX` is a dummy integer argument) **[Only for TSE]**.
 - `ListPatches()` - Display all available function patches under their respective indices.
 - `EnablePatch(INDEX)` - Set function patch under some index.
   - Example: `EnablePatch(0)` - Sets patch under the first index.
