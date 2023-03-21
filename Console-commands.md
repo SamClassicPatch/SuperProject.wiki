@@ -15,6 +15,7 @@ These commands are accessible across almost every patch module, if supported.
 
 ### Common options
 - `sam_bPatchVersionLabel` - Toggle patch version label in the bottom right corner of the main menu (enabled by default).
+- `sam_strTFEDir` - Full path to the directory with The First Encounter installation (automatically set to the neighboring Steam folder, i.e. `..\Serious Sam Classic The First Encounter\`) **[Only for TSE]**.
 - `sam_bBackgroundGameRender` - Keep rendering the game while in menu instead of the menu background (enabled by default).
 - `sam_bAdjustForAspectRatio` - Set screen's wide adjustment according to the aspect ratio of the game window; fixes HUD display on wide resolutions (enabled by default; replaces `sam_bWideScreen`).
 - `sam_bOptionTabs` - Toggle config option separation by tabs on the left (enabled by default).
@@ -52,11 +53,25 @@ These commands are accessible across almost every patch module, if supported.
 ### Server options
 - `ser_strCommandPrefix` - What prefix should chat commands start with. Can be multiple characters or none (`!` by default).
 
+### Other
+- `sam_bReinitWorld` - Force reinitialization of logical entities upon loading the world (not multiplayer-synchronized, unless all clients enable it!)
+
 # Plugin commands
 List of commands introduced by specific plugins included with the Serious Sam Classics patch.
 
 ## Accessibility
 - `axs_bRedScreenOnDamage` - Toggle screen reddening upon taking damage (enabled by default).
+
+## Advanced HUD
+- `ahud_bEnable` - Toggle between vanilla HUD and the plugin HUD (doesn't work directly, try using the setting in the in-game menu).
+- `ahud_iTheme` - Customize HUD theme (`0` by default in TFE; `2` by default in TSE).
+  - `0` - **The First Encounter** theme.
+  - `1` - **Seriously Warped Deathmatch** theme.
+  - `2` - **The Second Encounter** theme.
+- `ahud_iScreenEdgeX` - Set offset from horizontal edges of the screen (`5` by default).
+- `ahud_iScreenEdgeY` - Set offset from vertical edges of the screen (`5` by default).
+- `hud_bShowMatchInfo` - TFE equivalent of the TSE command because the HUD supports it (enabled by default).
+- `ahud_fScopeAlpha` - Set opacity of the sniper scope in the 0-1 range (`1` by default).
 
 ## Local Cheats
 Keep in mind that these commands are **not** multiplayer synchronized, meaning that if you use them as a client, you will be kicked from the server due to desynchronizations with others. And if you use them as a server, it will desynchronize and kick all of the clients!
@@ -139,3 +154,5 @@ The reason why they're hidden is so normal users don't accidentally call them be
   - Example: `EnablePatch(0)` - Sets patch under the first index.
 - `DisablePatch(INDEX)` - Remove function patch under some index.
   - Example: `DisablePatch(0)` - Removes patch under the first index.
+- `GetFuncPatch(CTString)` - Retrieves index of a function patch by its assigned name for use in `EnablePatch()` and `DisablePatch()`.
+  - Example: `DisablePatch(GetFuncPatch("CDrawPort::BlendScreen()"))` - Disables patch that controls red screen on damage.
