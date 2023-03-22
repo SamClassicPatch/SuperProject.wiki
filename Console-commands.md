@@ -71,7 +71,7 @@ List of commands introduced by specific plugins included with the Serious Sam Cl
 - `ahud_iScreenEdgeX` - Set offset from horizontal edges of the screen (`5` by default).
 - `ahud_iScreenEdgeY` - Set offset from vertical edges of the screen (`5` by default).
 - `hud_bShowMatchInfo` - TFE equivalent of the TSE command because the HUD supports it (enabled by default).
-- `ahud_fScopeAlpha` - Set opacity of the sniper scope in the 0-1 range (`1` by default).
+- `ahud_fScopeAlpha` - Set opacity of the sniper scope in the 0-1 range (`1` by default) **[Only for TSE]**.
 
 ## Local Cheats
 Keep in mind that these commands are **not** multiplayer synchronized, meaning that if you use them as a client, you will be kicked from the server due to desynchronizations with others. And if you use them as a server, it will desynchronize and kick all of the clients!
