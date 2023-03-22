@@ -70,7 +70,7 @@ List of commands introduced by specific plugins included with the Serious Sam Cl
   - `2` - **The Second Encounter** theme.
 - `ahud_iScreenEdgeX` - Set offset from horizontal edges of the screen (`5` by default).
 - `ahud_iScreenEdgeY` - Set offset from vertical edges of the screen (`5` by default).
-- `hud_bShowMatchInfo` - TFE equivalent of the TSE command because the HUD supports it (enabled by default).
+- `hud_bShowMatchInfo` - Reimplementation of a TSE command in TFE because the HUD supports it (enabled by default).
 - `ahud_fScopeAlpha` - Set opacity of the sniper scope in the 0-1 range (`1` by default) **[Only for TSE]**.
 
 ## Local Cheats
