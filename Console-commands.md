@@ -63,15 +63,37 @@ List of commands introduced by specific plugins included with the Serious Sam Cl
 - `axs_bRedScreenOnDamage` - Toggle screen reddening upon taking damage (enabled by default).
 
 ## Advanced HUD
-- `ahud_bEnable` - Toggle between vanilla HUD and the plugin HUD (doesn't work directly, try using the setting in the in-game menu).
+
+### Main commands
+- `ahud_bEnable` - Toggle between vanilla HUD and the plugin HUD.
 - `ahud_iTheme` - Customize HUD theme (`0` by default in TFE; `2` by default in TSE).
   - `0` - **The First Encounter** theme.
   - `1` - **Seriously Warped Deathmatch** theme.
   - `2` - **The Second Encounter** theme.
+  - `3` - **Revolution** theme.
 - `ahud_iScreenEdgeX` - Set offset from horizontal edges of the screen (`5` by default).
 - `ahud_iScreenEdgeY` - Set offset from vertical edges of the screen (`5` by default).
-- `hud_bShowMatchInfo` - Reimplementation of a TSE command in TFE because the HUD supports it (enabled by default).
 - `ahud_fScopeAlpha` - Set opacity of the sniper scope in the 0-1 range (`1` by default) **[Only for TSE]**.
+- `ahud_iShowPlayerPing` - Display ping of each player next to their stats in the player list (`0` by default).
+  - `0` - Disabled.
+  - `1` - Display ping in milliseconds.
+  - `2` - Display ping as a signal strength.
+- `ahud_bShowAmmoRow` - Toggle display of available ammo in the bottom right corner (enabled by default).
+- `hud_bShowClock` - Reimplementation of a TSE command in TFE because the HUD supports it (disabled by default).
+- `hud_bShowMatchInfo` - Reimplementation of a TSE command in TFE because the HUD supports it (enabled by default).
+
+### HUD colorization
+These commands can be used to customize HUD colors. They accept colors in the RGB format and can be specified as HEX values in the range `0x000000` - `0xFFFFFF` (no alpha channel).
+- `ahud_bColorize` - Toggle custom colorization of the HUD (disabled by default).
+- `ahud_iColorPreset` - Dummy command for updating color values using a script.
+- `ahud_iColorBase` - Base color of the HUD, e.g. borders and player stats.
+- `ahud_iColorIcon` - Color of normal icons, e.g. health, armor and weapon on screen.
+- `ahud_iColorWeapon` - Color of weapon icons in the weapon selection list.
+- `ahud_iColorSelect` - Color of a selected element, e.g. weapon in the selection list or ammo of the current weapon in the row.
+- `ahud_iColorMax` - Color of the "over top" value, e.g. health above 100.
+- `ahud_iColorTop` - Color of the "top" value, e.g. health in the 50-100 range.
+- `ahud_iColorMid` - Color of the "middle" value, e.g. health in the 25-49 range.
+- `ahud_iColorLow` - Color of the "low" value, e.g. health and ammo close to 0.
 
 ## Local Cheats
 Keep in mind that these commands are **not** multiplayer synchronized, meaning that if you use them as a client, you will be kicked from the server due to desynchronizations with others. And if you use them as a server, it will desynchronize and kick all of the clients!
