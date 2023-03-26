@@ -25,6 +25,18 @@ There are a few ways of setting up the game:
 2. Start the game, go to patch customization settings under **Options** -> **Classics Patch** and type in the full path to TFE into "The First Encounter directory", then restart the game.
 3. Create `Data/Var/TFE_Dir.var` text file within the TSE directory and paste the full path to TFE into it.
 
+## Loading extra content
+To load extra content in your game, you can specify a list of relative and absolute paths on your hard drive with extra GRO files.
+
+This feature is useful for when you have multiple instances of the game build but don't want to copy the same content across every game folder or when you want to organize the files instead of keeping everything in the root folder.
+
+To do this, create a `Data/ContentDir.lst` text file within the game folder and add paths to it like this:
+```
+Content\ - Loads GRO files from the 'Content' directory within the game folder.
+..\Storage\ - Loads GRO files from a directory to the game folder.
+D:\SeriousSamMaps\ - Loads GRO files from a directory on some drive.
+```
+
 ## Notes
 - This project is based on Serious Engine 1 SDK, meaning that it's perfectly compatible with vanilla Serious Sam Classics.
 
