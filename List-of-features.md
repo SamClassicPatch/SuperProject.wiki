@@ -23,6 +23,7 @@ A list of significant features included in Serious Sam Classics Patch. Features 
 - Reworked "Wide screen" functionality that fixes HUD display on wider resolutions (enabled by default).
 - Awareness of DPI scaling for the game window on modern operating systems.
 - Proper rendering of SKA (skeletal animation) models in Serious Sam: The Second Encounter v1.07.
+- Custom heads-up display (HUD) with many fixes and features for customization, such as multiple themes.
 
 ### ----- User experience -----
 - `Steam` Working server list via new query manager. Supports 3 different protocols: Legacy, DarkPlaces, GameAgent.
