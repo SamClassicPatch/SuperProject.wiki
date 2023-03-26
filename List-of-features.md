@@ -40,6 +40,7 @@ A list of significant features included in Serious Sam Classics Patch. Features 
 - In-game chat commands for the server.
 - Client logging system to keep track of all clients that have ever joined the server.
 - Client restriction system for convenient banning & muting of server clients.
+- Ability to load extra content from other directories on the hard drive and not just from the root game directory.
 
 ### ----- Other changes -----
 - Removed "Waiting for server to continue" message from demos after changing levels.
