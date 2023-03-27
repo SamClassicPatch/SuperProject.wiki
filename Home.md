@@ -33,7 +33,7 @@ This feature is useful for when you have multiple instances of the game build bu
 To do this, create a `Data/ContentDir.lst` text file within the game folder and add paths to it like this:
 ```
 Content\ - Loads GRO files from the 'Content' directory within the game folder.
-..\Storage\ - Loads GRO files from a directory to the game folder.
+..\Storage\ - Loads GRO files from a directory next to the game folder.
 D:\SeriousSamMaps\ - Loads GRO files from a directory on some drive.
 ```
 
