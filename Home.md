@@ -2,6 +2,8 @@ This custom Serious Sam Classics patch includes a lot of modern enhancements tha
 
 This includes patches for the game (custom `SeriousSam.exe`), dedicated servers (custom `DedicatedServer.exe`) and tool applications (custom `SeriousEditor.exe` and `EngineGUI.dll` replacement).
 
+This patch is perfectly compatible with vanilla Serious Sam Classics, except for very specific patch features related to multiplayer games.
+
 - [Download latest release](https://github.com/SamClassicPatch/SuperProject/releases/latest)
 - [List of features](https://github.com/SamClassicPatch/SuperProject/wiki/List-of-features)
 - [Console commands](https://github.com/SamClassicPatch/SuperProject/wiki/Console-commands)
@@ -38,8 +40,6 @@ D:\SeriousSamMaps\ - Loads GRO files from a directory on some drive.
 ```
 
 ## Notes
-- This project is based on Serious Engine 1 SDK, meaning that it's perfectly compatible with vanilla Serious Sam Classics.
-
 - If you want Steam to start the patched EXE file, backup Steam's `SeriousSam.exe` and rename `SeriousSam_Custom.exe` to it.
 
 - If you wish to change player's field of view, it's advised to use `sam_fCustomFOV` (or `sam_fThirdPersonFOV`) command instead of `plr_fFOV` from now on.
