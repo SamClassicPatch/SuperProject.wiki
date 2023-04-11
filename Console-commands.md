@@ -54,7 +54,7 @@ These commands are accessible across almost every patch module, if supported.
 - `ser_strCommandPrefix` - What prefix should chat commands start with. Can be multiple characters or none (`!` by default).
 
 ### Other
-- `sam_bReinitWorld` - Force reinitialization of logical entities upon loading the world (not multiplayer-synchronized, unless all clients enable it!)
+- `sam_bReinitWorld` - Force reinitialization of logical entities upon loading the world (not multiplayer synchronized, unless all clients enable it!)
 
 # Plugin commands
 List of commands introduced by specific plugins included with the Serious Sam Classics patch.
