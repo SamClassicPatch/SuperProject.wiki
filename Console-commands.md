@@ -155,7 +155,7 @@ These commands can be scheduled before the game starts (before loading in the wo
 These commands are available to server clients in-game and they rely on sending chat messages.
 
 ### Everyone
-- `!map` - Displays name of the current map and it's world file.
+- `!map` - Displays name of the current level and its world file.
 
 ### Admin-only
 - `!log` - Displays log of all clients by their client identity index that have ever joined the server. These indices are used in other commands.
