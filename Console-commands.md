@@ -1,4 +1,4 @@
-Serious Sam Classics Patch includes a lot of its own commands for manipulating new features or just disabling them.
+> **Serious Sam Classics Patch** includes a lot of its own commands for manipulating new features or just disabling them.
 
 # Global commands
 These commands are accessible across almost every patch module, if supported.

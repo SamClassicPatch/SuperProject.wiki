@@ -1,4 +1,6 @@
-This custom Serious Sam Classics patch includes a lot of modern enhancements that aren't present in the original code, nor the official Steam patches.
+# What is it
+
+This custom **Serious Sam Classics** patch includes a lot of modern enhancements that aren't present in the original code, nor the official Steam patches.
 
 This includes patches for the game (custom `SeriousSam.exe`), dedicated servers (custom `DedicatedServer.exe`) and tool applications (custom `SeriousEditor.exe` and `EngineGUI.dll` replacement).
 
@@ -14,7 +16,7 @@ This patch is perfectly compatible with vanilla Serious Sam Classics, except for
 - **Serious Sam: The Second Encounter v1.05**
 - **Serious Sam: The Second Encounter v1.07** (including Steam version)
 
-## Installation
+# Installation
 1. Download desired version of the patch (`TFE1.05_<date>.zip` or `TSE1.07_<date>.zip` for Steam).
 2. Navigate to the game folder and extract contents of the ZIP archive into it.
 3. Agree to replace existing files (original game files are included with an `_OG` suffix at the end of the name).
@@ -39,7 +41,7 @@ Content\ - Loads GRO files from the 'Content' directory within the game folder.
 D:\SeriousSamMaps\ - Loads GRO files from a directory on some drive.
 ```
 
-## Notes
+# Notes
 - If you want Steam to start the patched EXE file, backup Steam's `SeriousSam.exe` and rename `SeriousSam_Custom.exe` to it.
 
 - If you wish to change player's field of view, it's advised to use `sam_fCustomFOV` (or `sam_fThirdPersonFOV`) command instead of `plr_fFOV` from now on.
@@ -50,7 +52,7 @@ D:\SeriousSamMaps\ - Loads GRO files from a directory on some drive.
 - If you get an error *"Cannot set function patch..."* upon game start, make sure that you've installed the executable for the right game version. Otherwise try restarting your PC.
   - If you keep getting the error, create `PatcherOutput` file (without extension) in the same directory as the executable file to see exactly where it fails. You can see the same output in the `SeriousSam_Custom.log` file in the root directory afterwards.
 
-## Special thanks
+# Special thanks
 - **ZCaliptium** - tips and ideas
 - **Supersniper98** - testing
 - **M@x512** - testing
