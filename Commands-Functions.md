@@ -11,7 +11,7 @@
   - Example: `DisablePlugin(0)` - Disables plugin under the first index.
 - `ListLevels(CTString)` - Lists world files under the `Levels` directory using a wildcard string.
   - Example: `ListLevels("MyMaps/*")` - Lists all world files under `Levels/MyMaps` directory within the game.
-- `StartMap(CTString)` - Starts new game on a specified map under the `Levels` directory. The game can be preconfigured using [`cmd_iGoToMarker` and `cmd_bServer` commands](../Commands-Global#Other-commands).
+- `StartMap(CTString)` - Starts new game on a specified map under the `Levels` directory. The game can be preconfigured using [`cmd_iGoToMarker` and `cmd_bServer` commands](Commands-Global#Other-commands).
   - Example: `StartMap("01_Hatshepsut")` - Starts the first level of **The First Encounter** campaign.
 
 # Hidden commands
