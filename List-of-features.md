@@ -2,35 +2,39 @@
 
 # New features
 
-### ----- Additions -----
-- Modular user plugin system via custom dynamic link libraries.
+## Additions
+- Modular user plugin system via custom dynamic link libraries (DLL).
   - Supported by the game, dedicated servers and engine tools (Editor, Modeler and SKA Studio).
 - Serious Editor with features from Serious Engine 1.10.
   - Terrain editing mode for the semi-finished terrain system.
   - World exporting for quick porting to SE3+ engines.
 - Backported EngineGUI features from Serious Engine 1.50.
+- Custom entity and game logic via a global mod for more advanced features and bug fixes in **The Second Encounter v1.07**.
+  - Custom game themes for the main menu, the console and NETRICSA.
+  - Larger font in NETRICSA on higher resolutions.
 
-### ----- Visuals -----
+## Visuals
 - `Steam` More screen resolutions. Includes 4:3, 16:9, 16:10 and 21:9 resolutions as well as other resolutions of similar formats in those lists, such as 5:4 (under 4:3) and 3:2 (under 16:10).
   - `Steam` Aspect ratio button, separating resolutions into different lists.
   - Supports any monitor resolution by dynamically adding it to one of the lists judging by how close the resolution is to a specific aspect ratio.
 - Borderless window mode. "Fullscreen" switch has been replaced with "Window Mode" that includes "Window", "Borderless" and "Fullscreen" options.
 - `Steam` Preservation of vertical FOV by dynamically adjusting horizontal FOV according to the aspect ratio.
   - Custom FOV commands (for first person & third person view) that work across all gamemodes. Limited to the 60-110 range.
-  - Command for checking what FOV is currently set (`sam_bCheckFOV = 1;` while in-game).
 - `Steam` Fixed mip distances on wider resolutions that caused things to disappear sooner on the same vertical FOV.
 - `Steam` Weapon viewmodel FOV is now adjusted according to the aspect ratio.
 - Reworked "Wide screen" functionality that fixes HUD display on wider resolutions (enabled by default).
 - Awareness of DPI scaling for the game window on modern operating systems.
-- Proper rendering of SKA (skeletal animation) models in Serious Sam: The Second Encounter v1.07.
+- Proper rendering of SKA (skeletal animation) models in **The Second Encounter v1.07**.
 - Custom heads-up display (HUD) with many fixes and features for customization, such as multiple themes.
 
-### ----- User experience -----
-- `Steam` Working server list via new query manager. Supports 3 different protocols: Legacy, DarkPlaces, GameAgent.
+## User experience
+- `Steam` Working server list via new query manager.
+  - Supports 3 different protocols: Legacy (GameSpy emulation), DarkPlaces, GameAgent (from Serious Engine 1.10).
 - Levels from other games on Serious Engine 1 (such as Nitro Family or Serious Sam Revolution) can now be safely stored in the game folder without crashing the game on start but they cannot be played.
 - Content from **The First Encounter** can be loaded into **The Second Encounter** by specifying a path to the installation of the former game.
   - Levels from **The First Encounter** directory can be played directly from **The Second Encounter** by automatically converting them.
 - Separation of config options (such as `Game Options` or configs in `Advanced Options`) into groups under different option tabs for easier navigation.
+- Separation of levels into customly defined level categories (such as **TFE** and **TSE** levels) for easier navigation.
 - Game render in the menu background.
 - `Steam` Serious Editor with support of 64-bit operating systems.
 - "Textbox" type for in-game config options for convenient editing of string commands.
@@ -42,7 +46,7 @@
 - Client restriction system for convenient banning & muting of server clients.
 - Ability to load extra content from other directories on the hard drive and not just from the root game directory.
 
-### ----- Other changes -----
+## Other changes
 - Removed "Waiting for server to continue" message from demos after changing levels.
 - Menu elements now scale according to the window height instead of width (which previously made everything look too big with very little gaps).
 - Up to 255 characters for editing player names and teams in-game.
@@ -50,7 +54,7 @@
 
 # Disadvantages of the Steam patch
 - Lack of 21:9 and other resolutions.
-- Only one master server protocol.
+- Only one master server protocol with no predefined list of available master servers.
 - Mip distance adjustments are broken.
 - All of the new features are always on and cannot be toggled.
-- No patch for The Second Encounter v1.05.
+- No patch for **The Second Encounter v1.05**.
