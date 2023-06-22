@@ -2,14 +2,14 @@
 
 > The API includes features that can be utilized either through traditional mods (by modifying `Entities` or `Game` libraries) or by user plugins for different purposes.
 
-> See [`ExamplePlugin`](../../../ExamplePlugin) repository for the example of a plugin library.
+> See [`ExamplePlugin`](../../ExamplePlugin) repository for the example of a plugin library.
 
 # Common features
 
 Features that can be used anywhere whenever you wish to interact with the API.
 
 ## API utilization
-You can utilize the API in your own mod or user plugins by including all of the header files from the [API folder](../../../tree/main/API) into your project and try to hook the API pointer like this:
+You can utilize the API in your own mod or user plugins by including all of the header files from the [API folder](../../CoreLib/tree/main/API) into your project and try to hook the API pointer like this:
 
 ```cpp
 // Main API file
