@@ -6,7 +6,7 @@
 - `UpdateShadows()` - Locally updates shadow maps in a world that's currently being played, in case they are broken after loading into it instead of starting fresh.
 - `ListPlugins()` - Display all currently loaded plugin modules.
 - `EnablePlugin(INDEX)` - Enable plugin under some index.
-  - Example: `EnablePlugin(0)` - Enables under the first index.
+  - Example: `EnablePlugin(0)` - Enables plugin under the first index.
 - `DisablePlugin(INDEX)` - Disable plugin under some index.
   - Example: `DisablePlugin(0)` - Disables plugin under the first index.
 - `ListLevels(CTString)` - Lists world files under the `Levels` directory using a wildcard string.
@@ -19,7 +19,7 @@ These commands are not marked with a "user" flag, meaning that autocompletion wi
 
 The reason why they're hidden is so normal users don't accidentally call them because their function is very specific and they are present mostly for debugging purposes.
 
-- `SaveTFEDirectory(INDEX)` - Save TFE directory from `sam_strTFEDir` into `TFEDir` config property (`INDEX` is a dummy integer argument) **[Only for TSE]**.
+- `ResaveConfigProperties()` - Resave config properties into `Data/ClassicsPatch/Config.ini` file after setting them.
 - `ListPatches()` - Display all available function patches under their respective indices.
 - `EnablePatch(INDEX)` - Set function patch under some index.
   - Example: `EnablePatch(0)` - Sets patch under the first index.

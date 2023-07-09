@@ -1,5 +1,5 @@
 # Installation
-Simple installation process. To insure that you're installing a correct version of the patch for your game, remember that `TFE` and `TSE` stand for games (**The First Encounter** and **The Second Encounter** respectively), while `1.05` and `1.07` stand for engine version.
+Simple installation process. To insure that you're installing a correct version of the patch for your game, remember that `TFE` and `TSE` stand for games (**The First Encounter** and **The Second Encounter** respectively), while `1.05` and `1.07` stand for engine versions.
 
 1. Download desired version of the patch (`TFE1.05_<date>.zip` or `TSE1.07_<date>.zip` for Steam).
 2. Navigate to the game folder and extract contents of the ZIP archive into it.
@@ -8,26 +8,51 @@ Simple installation process. To insure that you're installing a correct version 
 # Setup
 Various things you may want to set up before playing the game.
 
+## Standalone binaries
+**Serious Sam Classics Patch** supports the ability to run the game from its own `Bin` folder to not interfere with vanilla libraries or possibly replace them. All you have to do is rename the `Bin` folder inside of the downloaded build and extract it into the game folder.
+
+But, since this patch depends on the vanilla engine, you cannot immediately run any of the executables because some libraries are missing. You can simply copy them from the vanilla `Bin` directory into your own depending on the application you intend to run:
+- `DedicatedServer_Custom.exe`: No extra libraries are needed to run the servers.
+- `SeriousSam_Custom.exe`, `SeriousEditor_Custom.exe`: `ogg.dll`, `vorbis.dll` and `vorbisfile.dll`.
+  - All of these libraries provide support for **OGG** music playback.
+- All executables: `Engine.dll`, `mfc42.dll` and `MSVCRT.DLL`.
+  - The first library is **Serious Engine** itself, while `mfc42.dll` provides graphical user interface for **Serious Editor** and `MSVCRT.DLL` makes all applications run on your system in the first place.
+  - Note that `mfc42.dll` and `MSVCRT.DLL` libraries might already be installed on your machine from previous applications, including **Visual Studio**. In which case they aren't required to be in the same folder for the applications to run.
+
 ## Configuration file
 **Serious Sam Classics Patch** includes features that can only be customized before launching the game. For that, you can create a special config file at `Data/ClassicsPatch/Config.ini` within the game directory and add properties to it that will be used upon starting any application.
 
-The config file should contain a pair of strings separated by an assignment operator (`=`), like this: `key=value`. No quotes or any special symbols are required around the key or the value because it only searches for the first occurrence of the assignment operator and divides the line into two parts. If the assignment operator is missing or the line is otherwise invalid, it will be skipped.
+These properties can also be customized in-game under **Options** -> **Classics Patch** -> **Config properties** and automatically resaved into the file upon applying to be used the next time the game starts.
+
+### Config file rules
+Rules of these config files are of a typical **INI** file. The specifics of this format are listed below.
+
+- Key-value pairs are contained on single lines separated by an assignment operator, like this: `key = "value"`.
+  - Quotes can only be optionally used on values, in case you need to append spaces on either end of the string, otherwise all whitespaces are stripped from both keys and values.
+- If the assignment operator is missing or the line is otherwise invalid, it will be skipped.
+- Key-value pairs can be separated into "sections" that are defined by a line enclosed in square brackets, like this: `[section]`.
+  - If no section is specified before any key-value pairs, they're added into an "unnamed" section. `[]` section is equal to it.
+- If it's a boolean switch, i.e. a value that can only be **true** or **false**, the values must meet the following criteria (case insensitive):
+  - Strings starting with `t`, `y`, `1` or `on` are **true**.
+  - Strings starting with `f`, `n`, `0` or `of` are **false**.
+  - Any other string will be ignored and a hardcoded default value will be used.
 
 ### Global properties
 These properties are usable in any game.
 
 | Key | Description | Example |
 | --- | --- | --- |
-| `DPIAware` | Can be used to disable DPI awareness of the game window, making it scale according to the Windows setting for a monitor. | `DPIAware=0` |
-| `ExtendedFileSystem` | Can be used to disable extensions to the file system, e.g. content loading from other directories. | `ExtendedFileSystem=0` |
+| `CustomMod` | Overrides custom library loading. If not disabled, it will use `Entities` (**only in v1.07**), `Game` and `GameGUI` libraries with a `_Custom` suffix in the base game and mods without custom DLL files. | `CustomMod = 0` |
+| `DebugPatcher` | Display actions of the function patcher in the log file (e.g. `SeriousSam_Custom.log`) for [debugging purposes](How-to-FAQ#the-game-displays-an-error-instead-of-starting). | `DebugPatcher = 1` |
+| `DPIAware` | Can be used to disable DPI awareness of the game window, making it scale according to the Windows setting for a monitor. | `DPIAware = 0` |
+| `ExtendedFileSystem` | Can be used to disable extensions to the file system, e.g. content loading from other directories. | `ExtendedFileSystem = 0` |
 
 ### The Second Encounter properties
 These properties are only usable in patches for **The Second Encounter**.
 
 | Key | Description | Example |
 | --- | --- | --- |
-| `CustomMod` | Overrides custom library loading. Anything but `0` will use `Entities`, `Game` and `GameGUI` libraries with a `_Custom` suffix in the base game and mods without custom DLL files. **Only for v1.07!** | `CustomMod=0` |
-| `TFEDir` | Specifies a path to **Serious Sam Classic: The First Encounter** for loading its content. | `TFEDir=C:\SeriousSamTFE` |
+| `TFEDir` | Specifies a path to **Serious Sam Classic: The First Encounter** for loading its content. | `TFEDir = "C:\SeriousSamTFE"` |
 
 ## Playing The First Encounter content in The Second Encounter
 Before launching the game, locate installation directory with **Serious Sam Classic: The First Encounter** and copy full path to it.

@@ -9,7 +9,7 @@
   - Terrain editing mode for the semi-finished terrain system.
   - World exporting for quick porting to SE3+ engines.
 - Backported EngineGUI features from Serious Engine 1.50.
-- Custom entity and game logic via a global mod for more advanced features and bug fixes in **The Second Encounter v1.07**.
+- Custom entity logic (only in **The Second Encounter v1.07**) and game logic via a global mod for more advanced features and bug fixes.
   - Custom game themes for the main menu, the console and NETRICSA.
   - Larger font in NETRICSA on higher resolutions.
 

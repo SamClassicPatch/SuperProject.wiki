@@ -10,6 +10,14 @@
   - `1` / `MS_DARKPLACES` - DarkPlaces protocol.
   - `2` / `MS_GAMEAGENT` - GameAgent protocol (from SE1.10).
 
+# Custom connection setting
+These commands affect the configuration of the "Classics Patch preset" connection setting from the patch.
+
+- `cli_bCustomPrediction` - Toggle prediction of movable entities; equivalent to vanilla `cli_bPrediction` (enabled by default).
+- `cli_iCustomBufferActions` - Set amount of actions to buffer; equivalent to vanilla `cli_iBufferActions` (`2` by default).
+- `cli_iCustomMinBPS` - Set minimum bytes per second that can be sent; equivalent to vanilla `cli_iMinBPS`. More = better (`50000`, i.e. 50 kB by default).
+- `cli_iCustomMaxBPS` - Set maximum bytes per second that can be sent; equivalent to vanilla `cli_iMaxBPS`. More = better (`100000`, i.e. 100 kB by default).
+
 # Anti-flood system
 - `ser_bEnableAntiFlood` - Forbid clients from flooding the server with character change or chat message packets (enabled by default).
 - `ser_iPacketFloodThreshold` - Maximum amount of packets a client may send per second before kicking them (`10` by default).
@@ -25,6 +33,8 @@
 - `ser_bMaskGUIDs` - Hide unique identifiers of player characters of other players from server clients to prevent them from being stolen (enabled by default).
   > **Warning**: Due to engine limitations, if server saves a map with GUID masking on, reconnecting players will not be attached to their dummy player entities and will instead spawn as if they connected for the first time.
 - `ser_bReportSyncBadToClients` - Notify clients about bad syncs whenever their game state doesn't sync with the server (disabled by default).
+- `ser_bForbidVanilla` - Make the server exclusive to clients with the patch for better compatibility (disabled by default).
+  > **Note**: All clients should have the same version of the patch as the server in order to connect. If the client does not have the patch or has a different version of it, they will be prompted to download it.
 - `ser_strCommandPrefix` - What prefix should chat commands start with. Can be multiple characters or none (`!` by default).
 
 # Extension packets
@@ -41,7 +51,7 @@ All commands that start with `pck_Entity` always take entity ID as the first arg
 ### Avaialble event identifiers
 These event identifiers match the ones from Serious Engine SDK. You can look up event fields by searching for `event <event name without EVENTCODE_>` within `.es` files of the `Entities` project.
 
-```c
+```cpp
 // Common events
 EVENTCODE_EStop
 EVENTCODE_EStart
@@ -132,11 +142,11 @@ EVENTCODE_EWater
 - `pck_EntityInitEvent(INDEX)` - Initialize a freshly created entity (or reinitialize it) with a [previously set up event](#Event-setup).
 
 ## Entity placement
-- `pck_EntitySetPos(INDEX, FLOAT, FLOAT, FLOAT, INDEX)` - Set new position to an entity. Last argument determines whether or not to set a relative position (add to the current one).
-- `pck_EntitySetRot(INDEX, FLOAT, FLOAT, FLOAT, INDEX)` - Set new rotation to an entity. Last argument determines whether or not to set a relative rotation (add to the current one).
-- `pck_EntityTeleport(INDEX, FLOAT, FLOAT, FLOAT, FLOAT, FLOAT, FLOAT, INDEX)` - Teleport an entity. Last argument determines whether or to teleport relative to the current position and orientation.
+- `pck_EntitySetPos(INDEX, FLOAT, FLOAT, FLOAT, INDEX)` - Set new position to an entity (X, Y, Z). Last argument determines whether or not to set a relative position (add to the current one).
+- `pck_EntitySetRot(INDEX, FLOAT, FLOAT, FLOAT, INDEX)` - Set new rotation to an entity (H, P, B). Last argument determines whether or not to set a relative rotation (add to the current one).
+- `pck_EntityTeleport(INDEX, FLOAT, FLOAT, FLOAT, FLOAT, FLOAT, FLOAT, INDEX)` - Teleport an entity (X, Y, Z, H, P, B). Last argument determines whether or to teleport relative to the current position and orientation.
 
-> **NOTE:** `pck_EntitySetPos()` sets relative position on the absolute grid, disregarding its orientation, while `pck_EntityTeleport()` takes orientation into consideration. For example, if the last created entity is rotated on its side, then `pck_EntityTeleport(0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1)` will move it horizontally by 1 meter, while `pck_EntitySetPos(0, 0.0, 1.0, 0.0, 1)` will move it slightly upwards.
+> **Note**: `pck_EntitySetPos()` sets relative position on the absolute grid, disregarding its orientation, while `pck_EntityTeleport()` takes orientation into consideration. For example, if the last created entity is rotated on its side, then `pck_EntityTeleport(0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1)` will move it horizontally by 1 meter, while `pck_EntitySetPos(0, 0.0, 1.0, 0.0, 1)` will move it slightly upwards.
 
 ## Entity properties
 - `pck_EntityParent(INDEX, INDEX)` - Parent an entity to another entity (or clear the parent if it doesn't exist under some ID).

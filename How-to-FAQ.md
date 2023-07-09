@@ -45,20 +45,20 @@ These commands have a smaller FOV range than the vanilla command, so if you stil
 
 If HUD elements seem too big and overlap with other elements, consider scaling the HUD down using the `hud_fScaling` command. The value of `0.75` is usually good enough, even for 21:9 resolutions.
 
-## Why is the custom mod only available for The Second Encounter v1.07?
+## Why is the custom mod for v1.05 incomplete?
 
-*Short answer:* **The Second Encounter v1.07** is the most advanced version of classic Serious Sam available for PC.
+*Short answer:* **The Second Encounter v1.07** has the most advanced entity logic out of any classic Serious Sam game available for PC.
 
-*Long answer:* The mod is based primarily on the SDK for **The Second Encounter v1.07**. It includes the latest features and content out of all classic Serious Sam games. It's not feasible to maintain this mod for different engine versions, especially when its content will remain the same between games. The point of this mod is to build upon existing content and fix the most relevant issues.
+*Long answer:* The mod is based primarily on the SDK for **The Second Encounter v1.07**. It includes the latest features and content out of all classic Serious Sam games. It's not feasible to maintain entity logic for different engine versions, especially when its content will remain the same between games. The point of this mod is to build upon existing content and fix the most relevant issues.
 
 Moreover, since **Classics Patch** supports mounting of **The First Encounter** content for **The Second Encounter**, you are able to experience any and all content for Classics in one place, like in **Serious Sam Classics: Revolution** or **Serious Sam Fusion 2017**. Aside from mods with custom libraries, which are not compatible with this mod anyway.
 
 ## The game displays an error instead of starting!
 
-If you get an error that says something along the lines of *"Cannot set function patch..."* upon game start, first make sure that you've installed the patch for the right game version. You can see the engine version of the game in the top right corner in the main menu (typically `1.05` or `1.07`).
+If you get an error that says something along the lines of *"Cannot set function patch..."* upon game start, first make sure that you've installed the patch for the right game version. You can see the engine version of the game in the top right corner in the main menu (typically `v1.05` or `v1.07`).
 
 There are a couple of things you can try to solve it:
 1. Restart your machine.
 2. Locate `SeriousSam_Custom.exe`, right click on it and go to "Properties" -> "Compatibility" tab. Change the state of the "Disable fullscreen optimizations" checkbox and press OK.
 
-If the error persists, you might want to report it. Create a `PatcherOutput` file (without an extension) in the same directory as the executable file to see exactly where it fails. You can skip through the message dialogs and see the same output in the log file (e.g. `SeriousSam_Custom.log`) in the root game directory afterwards. You can upload the log file when you [submit a new issue](../../issues).
+If the error persists, you might want to report it. Set `DebugPatcher` property to `1` in the patch config file and run the game again. This will display patcher actions in the log file (e.g. `SeriousSam_Custom.log`) in the root game directory. You can upload the log file when you [submit a new issue](../../issues).

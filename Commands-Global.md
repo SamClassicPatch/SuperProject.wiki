@@ -1,6 +1,6 @@
 > **Serious Sam Classics Patch** includes its own console commands for manipulating or toggling new features.
 
-# Common options
+# Game options
 - `sam_strTFEDir` - Full path to the directory with The First Encounter installation (automatically set to the neighboring Steam folder, i.e. `..\Serious Sam Classic The First Encounter\`) **[Only for TSE]**.
 - `sam_bPatchVersionLabel` - Toggle patch version label in the bottom right corner of the main menu (enabled by default).
 - `sam_bNotifyAboutUpdates` - Toggle notifications about new patch versions upon starting the game (enabled by default).
@@ -10,13 +10,14 @@
 - `sam_bLevelCategories` - Toggle selection of a level category before selecting a level to play (enabled by default).
 - `sam_bDecoratedServerNames` - Toggle text decorations (e.g. color tags) in server names in the server list (enabled by default).
 
-# FOV options
+# Gameplay options
 - `sam_bUseVerticalFOV` - Adjust player view FOV according to the aspect ratio of the game window (enabled by default).
   - Also adjusts mip distances and FOV of weapon viewmodels.
   - If set to `2`, it will only fix vertical FOV while viewing from the the player and not an external camera or any other entity.
 - `sam_fCustomFOV` - Set custom FOV for the player view regardless of gamemode in the 60-110 range (`-1` by default).
 - `sam_fThirdPersonFOV` - Set custom FOV specifically for the player's third person view in the 60-110 range (`-1` by default).
 - `sam_bCheckFOV` - Display currently set horizontal and vertical FOV during the game.
+- `gam_bAutoUpdateShadows` - Automatically update shadow maps upon loading into games or playing demos (enabled by default).
 
 # Other commands
 These commands are usually used in combination with other commands and/or features.
