@@ -8,7 +8,7 @@ This includes patches for the game, dedicated servers, tool applications and eve
 - [**Download latest release**](../releases/latest)
 - [List of features](List-of-features)
 - [Steam guide](https://steamcommunity.com/sharedfiles/filedetails/?id=2828837859) *- add to favorites!*
-- [itch.io page](https://dreamycecil.itch.io/sam-exe-patch) *- leave a rating!*
+- [itch.io page](https://dreamycecil.itch.io/classics-patch) *- leave a rating!*
 
 # Documentation
 - **How-to:**

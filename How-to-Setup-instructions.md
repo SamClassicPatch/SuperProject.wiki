@@ -58,9 +58,9 @@ These properties are only usable in patches for **The Second Encounter**.
 Before launching the game, locate installation directory with **Serious Sam Classic: The First Encounter** and copy full path to it.
 
 There are a few ways of setting up the game:
-- Open aforementioned `Data/ClassicsPatch/Config.ini` within the game directory and add a property to it like this: `TFEDir=full path to TFE without quotes`.
+- Open aforementioned `Data/ClassicsPatch/Config.ini` within the game directory and add a property to it like this: `TFEDir = "full path to TFE in quotes"`.
 - Create a shortcut to the game executable (`SeriousSam_Custom.exe`) and add a launch argument to it like this: `+tfe "full path to TFE in quotes"`
-- Start the game, go to patch customization settings under **Options** -> **Classics Patch** and type in the full path to TFE into "The First Encounter directory", then restart the game.
+- Start the game, go to **Options** -> **Classics Patch** -> **Config properties** and type in the full path to TFE into "The First Encounter directory", then restart the game.
 
 ### Note
 - If you have a localized version of **The First Encounter** and the content doesn't seem to be translated, try copying GRO packages with localization (e.g. `1_00_Texts_RUS.gro`) into **The Second Encounter** directory or any extra content directory.
