@@ -30,12 +30,29 @@ These commands affect the configuration of the "Classics Patch preset" connectio
   - `1` - Clients cannot join in split-screen mode at all.
 
 # Server options
+- `ser_strAdminPassword` - Password for authorizing as a server administrator using the `!login` chat command. Leaving it blank prevents any non-server client from becoming an admin.
+- `ser_strOperatorPassword` - Password for authorizing as a server operator using the `!login` chat command. Leaving it blank prevents any non-server client from becoming an operator.
 - `ser_bMaskGUIDs` - Hide unique identifiers of player characters of other players from server clients to prevent them from being stolen (enabled by default).
-  > **Warning**: Due to engine limitations, if server saves a map with GUID masking on, reconnecting players will not be attached to their dummy player entities and will instead spawn as if they connected for the first time.
+  > [!WARNING]
+  > Due to engine limitations, if server saves a map with GUID masking on, reconnecting players will not be attached to their dummy player entities and will instead spawn as if they connected for the first time.
 - `ser_bReportSyncBadToClients` - Notify clients about bad syncs whenever their game state doesn't sync with the server (disabled by default).
 - `ser_bForbidVanilla` - Make the server exclusive to clients with the patch for better compatibility (disabled by default).
-  > **Note**: All clients should have the same version of the patch as the server in order to connect. If the client does not have the patch or has a different version of it, they will be prompted to download it.
+  > [!NOTE]
+  > All clients should have the same version of the patch as the server in order to connect. If the client does not have the patch or has a different version of it, they will be prompted to download it.
 - `ser_strCommandPrefix` - What prefix should chat commands start with. Can be multiple characters or none (`!` by default).
+
+# Gameplay extensions
+- `gex_bEnable` - Toggle usage of gameplay extensions. If disabled, sets all the settings underneath to vanilla-compatible values (enabled by default).
+  > [!WARNING]
+  > This setting makes the game incompatible with vanilla. Launched servers, saved games and recorded demos with this setting turned on cannot be played without the patch afterwards.
+
+## Common extesions
+- `gex_bFixTimers` - Fixes slowdown bug by adjusting logic timers of entities (enabled by default).
+
+## Player extensions
+- `gex_bUnlimitedAirControl` - Let players move around indefinitely while still in air, e.g. for easier platforming (disabled by default).
+- `gex_fMoveSpeed` - Multiply player movement speed (`1.0` by default).
+- `gex_fJumpHeight` - Multiply player jump height (`1.0` by default).
 
 # Extension packets
 These commands can be executed by the server (either via console or via a dedicated server plugin) for sending special packets to clients to implement custom gamemodes or extend gameplay mechanics in any way.
@@ -146,7 +163,8 @@ EVENTCODE_EWater
 - `pck_EntitySetRot(INDEX, FLOAT, FLOAT, FLOAT, INDEX)` - Set new rotation to an entity (H, P, B). Last argument determines whether or not to set a relative rotation (add to the current one).
 - `pck_EntityTeleport(INDEX, FLOAT, FLOAT, FLOAT, FLOAT, FLOAT, FLOAT, INDEX)` - Teleport an entity (X, Y, Z, H, P, B). Last argument determines whether or to teleport relative to the current position and orientation.
 
-> **Note**: `pck_EntitySetPos()` sets relative position on the absolute grid, disregarding its orientation, while `pck_EntityTeleport()` takes orientation into consideration. For example, if the last created entity is rotated on its side, then `pck_EntityTeleport(0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1)` will move it horizontally by 1 meter, while `pck_EntitySetPos(0, 0.0, 1.0, 0.0, 1)` will move it slightly upwards.
+> [!NOTE]
+> `pck_EntitySetPos()` sets relative position on the absolute grid, disregarding its orientation, while `pck_EntityTeleport()` takes orientation into consideration. For example, if the last created entity is rotated on its side, then `pck_EntityTeleport(0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1)` will move it horizontally by 1 meter, while `pck_EntitySetPos(0, 0.0, 1.0, 0.0, 1)` will move it slightly upwards.
 
 ## Entity properties
 - `pck_EntityParent(INDEX, INDEX)` - Parent an entity to another entity (or clear the parent if it doesn't exist under some ID).
@@ -158,6 +176,60 @@ EVENTCODE_EWater
 - `pck_EntityFlags(INDEX, INDEX, INDEX)` - Set common flags as a mask to an entity. Last argument determines whether or not to remove the flags.
 - `pck_EntityPhysicalFlags(INDEX, INDEX, INDEX)` - Set physical flags as a mask to an entity. Last argument determines whether or not to remove the flags.
 - `pck_EntityCollisionFlags(INDEX, INDEX, INDEX)` - Set collision flags as a mask to an entity. Last argument determines whether or not to remove the flags.
+
+### Available entity flags
+```cpp
+// Entity flags
+ENF_SELECTED
+ENF_ZONING
+ENF_DELETED
+ENF_ALIVE
+ENF_INRENDERING
+ENF_VALIDSHADINGINFO
+ENF_SEETHROUGH
+ENF_FOUNDINGRIDSEARCH
+ENF_CLUSTERSHADOWS
+ENF_BACKGROUND
+ENF_ANCHORED
+ENF_HASPARTICLES
+ENF_INVISIBLE
+ENF_DYNAMICSHADOWS
+ENF_NOTIFYLEVELCHANGE
+ENF_CROSSESLEVELS
+ENF_PREDICTABLE
+ENF_PREDICTOR
+ENF_PREDICTED
+ENF_WILLBEPREDICTED
+ENF_TEMPPREDICTOR
+ENF_HIDDEN
+ENF_NOSHADINGINFO
+
+// Entity physics flags
+EPF_ORIENTEDBYGRAVITY
+EPF_TRANSLATEDBYGRAVITY
+EPF_PUSHABLE
+EPF_STICKYFEET
+EPF_RT_SYNCHRONIZED
+EPF_ABSOLUTETRANSLATE
+EPF_NOACCELERATION
+EPF_HASLUNGS
+EPF_HASGILLS
+EPF_MOVABLE
+EPF_NOIMPACT
+EPF_NOIMPACTTHISTICK
+EPF_CANFADESPINNING
+EPF_ONSTEEPSLOPE
+EPF_ORIENTINGTOGRAVITY
+EPF_FLOATING
+EPF_FORCEADDED
+EPF_ONBLOCK_MASK
+EPF_ONBLOCK_STOP
+EPF_ONBLOCK_SLIDE
+EPF_ONBLOCK_CLIMBORSLIDE
+EPF_ONBLOCK_BOUNCE
+EPF_ONBLOCK_PUSH
+EPF_ONBLOCK_STOPEXACT
+```
 
 ## Entity movement
 - `pck_EntityMove(INDEX, FLOAT, FLOAT, FLOAT)` - Set new movement speed to a movable entity.

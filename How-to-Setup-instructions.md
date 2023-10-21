@@ -46,6 +46,8 @@ These properties are usable in any game.
 | `DebugPatcher` | Display actions of the function patcher in the log file (e.g. `SeriousSam_Custom.log`) for [debugging purposes](How-to-FAQ#the-game-displays-an-error-instead-of-starting). | `DebugPatcher = 1` |
 | `DPIAware` | Can be used to disable DPI awareness of the game window, making it scale according to the Windows setting for a monitor. | `DPIAware = 0` |
 | `ExtendedFileSystem` | Can be used to disable extensions to the file system, e.g. content loading from other directories. | `ExtendedFileSystem = 0` |
+| `FullAppIntegration` | Enables full integration of patch functionality into tool applications, i.e. file system extensions and 64-bit system support. Works with both vanilla tools and Steam-patched ones. | `FullAppIntegration = 1` |
+| `SSRWorkshop` | Specifies a path to Steam workshop of **Serious Sam Classics: Revolution** for loading its content. | `SSRWorkshop = "D:\SteamLibrary\steamapps\workshop\content\227780"` |
 
 ### The Second Encounter properties
 These properties are only usable in patches for **The Second Encounter**.
@@ -53,6 +55,7 @@ These properties are only usable in patches for **The Second Encounter**.
 | Key | Description | Example |
 | --- | --- | --- |
 | `TFEDir` | Specifies a path to **Serious Sam Classic: The First Encounter** for loading its content. | `TFEDir = "C:\SeriousSamTFE"` |
+| `SSRDir` | Specifies a path to **Serious Sam Classics: Revolution** for loading its content. | `SSRDir = "D:\SteamLibrary\steamapps\common\Serious Sam Revolution"` |
 
 ## Playing The First Encounter content in The Second Encounter
 Before launching the game, locate installation directory with **Serious Sam Classic: The First Encounter** and copy full path to it.
@@ -82,6 +85,7 @@ You can create your own level categories to separate levels from one huge pile.
 
 1. Create `Data/ClassicsPatch/LevelCategories` folder structure inside the game or the mod folder, if there isn't one already.
 2. Create a new text file with a `.des` extension (e.g. `00_MyMaps.des`) and write your category name into it that will be displayed in-game (e.g. `MY COOL MAPS`).
+  - You can also add optional description on the second line that will be displayed upon hovering over the category.
 3. Create another text file with the same name but with a `.lst` extension (e.g. `00_MyMaps.lst`).
 4. Open it with any text editor and fill it with a list of `.wld` files that the category should contain. For example:
 ```

@@ -11,7 +11,7 @@
 - Backported EngineGUI features from Serious Engine 1.50.
 - Custom entity logic (only in **The Second Encounter v1.07**) and game logic via a global mod for more advanced features and bug fixes.
   - Custom game themes for the main menu, the console and NETRICSA.
-  - Larger font in NETRICSA on higher resolutions.
+  - Larger font in NETRICSA and the console that scales with resolution.
 
 ## Visuals
 - `Steam` More screen resolutions. Includes 4:3, 16:9, 16:10 and 21:9 resolutions as well as other resolutions of similar formats in those lists, such as 5:4 (under 4:3) and 3:2 (under 16:10).
@@ -22,7 +22,7 @@
   - Custom FOV commands (for first person & third person view) that work across all gamemodes. Limited to the 60-110 range.
 - `Steam` Fixed mip distances on wider resolutions that caused things to disappear sooner on the same vertical FOV.
 - `Steam` Weapon viewmodel FOV is now adjusted according to the aspect ratio.
-- Reworked "Wide screen" functionality that fixes HUD display on wider resolutions (enabled by default).
+- Reworked "Wide screen" functionality that fixes HUD display on wider resolutions.
 - Awareness of DPI scaling for the game window on modern operating systems.
 - Proper rendering of SKA (skeletal animation) models in **The Second Encounter v1.07**.
 - Custom heads-up display (HUD) with many fixes and features for customization, such as multiple themes.
@@ -30,13 +30,15 @@
 ## User experience
 - `Steam` Working server list via new query manager.
   - Supports 3 different protocols: Legacy (GameSpy emulation), DarkPlaces, GameAgent (from Serious Engine 1.10).
-- Levels from other games on Serious Engine 1 (such as Nitro Family or Serious Sam Revolution) can now be safely stored in the game folder without crashing the game on start but they cannot be played.
-- Content from **The First Encounter** can be loaded into **The Second Encounter** by specifying a path to the installation of the former game.
-  - Levels from **The First Encounter** directory can be played directly from **The Second Encounter** by automatically converting them.
+- Levels from other games on Serious Engine 1 (such as Nitro Family or Alpha Black Zero) can now be safely stored in the game folder without crashing the game on start but they cannot be played.
+- Content from **The First Encounter** and **Serious Sam Revolution** can be loaded into **The Second Encounter** by specifying paths to game installations.
+  - Levels from **The First Encounter** and **Serious Sam Revolution** directories can be played directly through **The Second Encounter** by automatically converting them.
+  - Additional content from **Serious Sam Revolution** workshop (levels, player models etc.) can also be optionally mounted.
 - Separation of config options (such as `Game Options` or configs in `Advanced Options`) into groups under different option tabs for easier navigation.
 - Separation of levels into customly defined level categories (such as **TFE** and **TSE** levels) for easier navigation.
 - Game render in the menu background.
 - `Steam` Serious Editor with support of 64-bit operating systems.
+  - Original 32-bit only Serious Editor can also be launched and used properly.
 - "Textbox" type for in-game config options for convenient editing of string commands.
 - Button in the level list for toggling visibility of all levels.
 - Larger font in the server browser on higher resolutions.

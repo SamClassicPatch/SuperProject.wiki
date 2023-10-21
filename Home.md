@@ -23,14 +23,10 @@ This includes patches for the game, dedicated servers, tool applications and eve
   - [Plugin commands](Commands-Plugins)
 
 # Special thanks
-
-### Unpaid QA
-- FreekNik - *also helped with Russian localization*
-- M\@x512
-- Nikc75
-- Supersniper98
-- Tin
-
-### Idea generators
-- ZCaliptium
-- Zdzichu
+- **FreekNik** - *testing, bug reporting, Russian localization*
+- **M\@x512 BLR** - *testing, bug reporting, ideas*
+- **Nikc75** - *testing*
+- **Supersniper98** - *testing, bug reporting*
+- **Tin Kesaro** - *testing, bug reporting*
+- **Zdzichu** - *testing, ideas*
+- **ZIM** - *bug reporting*

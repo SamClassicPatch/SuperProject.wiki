@@ -30,7 +30,7 @@
 ## HUD colorization
 These commands can be used to customize HUD colors. They accept colors in the RGB format and can be specified as HEX values in the range `0x000000` - `0xFFFFFF` (no alpha channel).
 - `ahud_bColorize` - Toggle custom colorization of the HUD (disabled by default).
-- `ahud_iColorPreset` - Dummy command for updating color values using a script.
+- `ahud_strColorPreset` - Dummy command for loading a new preset script.
 - `ahud_iColorBase` - Base color of the HUD, e.g. borders and player stats.
 - `ahud_iColorIcon` - Color of normal icons, e.g. health, armor and weapon on screen.
 - `ahud_iColorWeapon` - Color of weapon icons in the weapon selection list.
@@ -64,17 +64,23 @@ Keep in mind that these commands are **not** multiplayer synchronized, meaning t
 # Server Utilities
 These commands are mostly usable while setting up a dedicated server via a config file, rather than the in-game console, so some of these commands won't appear in the console upon autocompletion (such as item type replacements).
 
+If a command specifies a numerical range at the end, it means that the actual command should have a specific integer at the end of it, e.g. `sutl_iGiveWeapon1` is one of the commands in `sutl_iGiveWeapon<0 - 30>`, while `sutl_iGiveWeapon` and `sutl_iGiveWeapon31` are not.
+
 ## World settings
 - `sutl_fStartHealth` - Set new starting health on all `PlayerStart` markers (`100.0` by default).
 - `sutl_fStartArmor` - Set new starting armor on all `PlayerStart` markers (`0.0` by default).
 - `sutl_fEnemyMultiplier` - Multiply amount of enemies from enemy spawners (`1.0` by default).
 - `sutl_bMaxAmmo` - Give maximum amount of ammo on start (disabled by default).
 - `sutl_iGiveWeapon<0 - 30>` - Give out (`1`) or take away (`0`) a specific weapon on start (`-1` - ignored by default).
+
+## Item settings
 - `sutl_iWeaponType<0 - 30>` - Replace specific weapon item type with another type or remove it using `-1` (`-100` - ignored by default).
+- `sutl_iAmmoType<0 - 30>` - Replace specific ammo item type with another type or remove it using `-1` (`-100` - ignored by default).
 - `sutl_iHealthType<0 - 14>` - Replace specific health item type with another type or remove it using `-1` (`-100` - ignored by default).
 - `sutl_iArmorType<0 - 14>` - Replace specific armor item type with another type or remove it using `-1` (`-100` - ignored by default).
 - `sutl_iPowerUpType<0 - 14>` - Replace specific power up item type with another type or remove it using `-1` (`-100` - ignored by default).
 - `sutl_iReplaceWeapons` - Replace all weapon items (that haven't been specifically replaced) with a certain type (`-1` - ignored by default).
+- `sutl_iReplaceAmmo` - Replace all ammo items (that haven't been specifically replaced) with a certain type (`-1` - ignored by default).
 - `sutl_iReplaceHealth` - Replace all health items (that haven't been specifically replaced) with a certain type (`-1` - ignored by default).
 - `sutl_iReplaceArmor` - Replace all armor items (that haven't been specifically replaced) with a certain type (`-1` - ignored by default).
 
