@@ -1,7 +1,6 @@
 > **Serious Sam Classics Patch** includes its own console commands for manipulating or toggling new features.
 
 # Game options
-- `sam_strTFEDir` - Full path to the directory with The First Encounter installation (automatically set to the neighboring Steam folder, i.e. `..\Serious Sam Classic The First Encounter\`) **[Only for TSE]**.
 - `sam_bPatchVersionLabel` - Toggle patch version label in the bottom right corner of the main menu (enabled by default).
 - `sam_bNotifyAboutUpdates` - Toggle notifications about new patch versions upon starting the game (enabled by default).
 - `sam_bBackgroundGameRender` - Keep rendering the game while in menu instead of the menu background (enabled by default).
@@ -52,6 +51,14 @@ These commands are only usable in a special mod that comes with a build for **Th
 - `gam_bObserverViewOverlay` - Display observer view windows over the main view instead of to the side during the game (enabled by default).
 - `gam_bObserverViewBackground` - Cover empty space under the observer view windows with a simple background, if `gam_bObserverViewOverlay` is disabled (enabled by default).
 - `gam_fObserverViewSize` - Set the percentage of how much of the main screen will be used for observer view windows (`0.25` by default).
+- `gam_iCustomBloodColor` - Custom client-side color for blood particles, stains and flesh (`0xFF0000FF` - red by default).
+- `gam_iCustomBloodTheme` - Custom client-side theming for blood and gibs (`0` by default).
+  - `0` - Automatically changes based on seasonal events; defaults to `1` otherwise.
+  - `1` - Simple coloring using `gam_iCustomBloodColor`.
+  - `2` - Forced color override using `gam_iCustomBloodColor`; uses brighter texture for the gibs.
+  - `3` - Hippie mode with flowers and fruit from the vanilla game.
+  - `4` - Party mode.
+  - `5` - Christmas mode.
 
 ## Controls
 These optional arrays are used to add values to each controls axis for mimicking joysticks using keyboard keys, if needed. They take an index in a 0-2 range for XYZ axes or HPB angles.

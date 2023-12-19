@@ -47,6 +47,7 @@ These properties are usable in any game.
 | `DPIAware` | Can be used to disable DPI awareness of the game window, making it scale according to the Windows setting for a monitor. | `DPIAware = 0` |
 | `ExtendedFileSystem` | Can be used to disable extensions to the file system, e.g. content loading from other directories. | `ExtendedFileSystem = 0` |
 | `FullAppIntegration` | Enables full integration of patch functionality into tool applications, i.e. file system extensions and 64-bit system support. Works with both vanilla tools and Steam-patched ones. | `FullAppIntegration = 1` |
+| `Steam` | Establishes connection with your Steam client and notifies it that the game is running as if it was launched directly through Steam. If Steam isn't running or the game is unavailable (not owned), this feature is disabled. | `Steam = 0` |
 | `SSRWorkshop` | Specifies a path to Steam workshop of **Serious Sam Classics: Revolution** for loading its content. | `SSRWorkshop = "D:\SteamLibrary\steamapps\workshop\content\227780"` |
 
 ### The Second Encounter properties

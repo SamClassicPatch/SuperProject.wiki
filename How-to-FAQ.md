@@ -42,6 +42,11 @@ To solve this, temporarily unmount **Revolution** by changing its path to an inv
 
 Currently I don't know how to prioritize **The First Encounter** campaign over the **Revolution** one if both games are mounted.
 
+## What are "Gameplay extensions"?
+It's right there in the name. A set of new options for customizing gameplay experience in exchange for compatibility with vanilla.
+
+When gameplay extensions are enabled ("Enable extensions" setting or `gex_bEnable` command), it makes launched servers, saved games and recorded demos unplayable without the patch. All clients have to install the same version of the patch as the server in order to play together.
+
 ## How to change player's field of view in multiplayer?
 If you wish to change player's FOV in any gamemode, you can use new `sam_fCustomFOV` and `sam_fThirdPersonFOV` commands instead of `plr_fFOV`.
 

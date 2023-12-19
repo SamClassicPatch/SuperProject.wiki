@@ -33,21 +33,22 @@ These commands affect the configuration of the "Classics Patch preset" connectio
 - `ser_strAdminPassword` - Password for authorizing as a server administrator using the `!login` chat command. Leaving it blank prevents any non-server client from becoming an admin.
 - `ser_strOperatorPassword` - Password for authorizing as a server operator using the `!login` chat command. Leaving it blank prevents any non-server client from becoming an operator.
 - `ser_bMaskGUIDs` - Hide unique identifiers of player characters of other players from server clients to prevent them from being stolen (enabled by default).
-  > [!WARNING]
-  > Due to engine limitations, if server saves a map with GUID masking on, reconnecting players will not be attached to their dummy player entities and will instead spawn as if they connected for the first time.
+> [!WARNING]
+> Due to engine limitations, if server saves a map with GUID masking on, reconnecting players will not be attached to their dummy player entities and will instead spawn as if they connected for the first time.
 - `ser_bReportSyncBadToClients` - Notify clients about bad syncs whenever their game state doesn't sync with the server (disabled by default).
 - `ser_bForbidVanilla` - Make the server exclusive to clients with the patch for better compatibility (disabled by default).
-  > [!NOTE]
-  > All clients should have the same version of the patch as the server in order to connect. If the client does not have the patch or has a different version of it, they will be prompted to download it.
+> [!NOTE]
+> All clients should have the same version of the patch as the server in order to connect. If the client does not have the patch or has a different version of it, they will be prompted to download it.
 - `ser_strCommandPrefix` - What prefix should chat commands start with. Can be multiple characters or none (`!` by default).
 
 # Gameplay extensions
 - `gex_bEnable` - Toggle usage of gameplay extensions. If disabled, sets all the settings underneath to vanilla-compatible values (enabled by default).
-  > [!WARNING]
-  > This setting makes the game incompatible with vanilla. Launched servers, saved games and recorded demos with this setting turned on cannot be played without the patch afterwards.
+> [!WARNING]
+> This setting makes the game incompatible with vanilla. Launched servers, saved games and recorded demos with this setting turned on cannot be played without the patch afterwards.
 
 ## Common extesions
 - `gex_bFixTimers` - Fixes slowdown bug by adjusting logic timers of entities (enabled by default).
+- `gex_fGravityAcc` - Multiply gravity acceleration on any level of any mod. Can be inverted by using negative values (`1.0` by default).
 
 ## Player extensions
 - `gex_bUnlimitedAirControl` - Let players move around indefinitely while still in air, e.g. for easier platforming (disabled by default).
