@@ -1,14 +1,17 @@
 > **Serious Sam Classics Patch** includes its own console commands for playing multiplayer games and running dedicated servers.
 
 # Query manager
-- `ms_strGameAgentMS` - Master server IP to use for GameAgent (`master.333network.com` by default).
-- `ms_strLegacyMS` - Master server IP to use for Legacy master server (`master.333network.com` by default).
+- `ms_strLegacyMS` - Master server IP to use for Legacy master server (`333networks.com` by default).
+- `ms_strGameAgentMS` - Master server IP to use for GameAgent (`333networks.com` by default).
 - `ms_strDarkPlacesMS` - Master server IP to use for DarkPlaces (`192.168.1.4` by default).
 - `ms_bDebugOutput` - Display debug information while interacting with the master server (disabled by default).
 - `ms_iProtocol` - Which master server protocol to use (`MS_LEGACY` by default).
   - `0` / `MS_LEGACY` - Legacy master server protocol (GameSpy replacement).
   - `1` / `MS_DARKPLACES` - DarkPlaces protocol.
   - `2` / `MS_GAMEAGENT` - GameAgent protocol (from SE1.10).
+- `ms_bVanillaQuery` Keep using vanilla query manager but replace hardcoded GameSpy master server with Legacy master server (disabled by default).
+> [!NOTE]
+> This essentially returns master server functionality from the vanilla game but changes internal master server from `master.gamespy.com` to the value from `ms_strLegacyMS` command (only up to 18 characters). This might be more stable in certain cases compared to the patch's query manager but doesn't allow using master server protocols other than Legacy.
 
 # Custom connection setting
 These commands affect the configuration of the "Classics Patch preset" connection setting from the patch.
@@ -32,8 +35,9 @@ These commands affect the configuration of the "Classics Patch preset" connectio
 # Server options
 - `ser_strAdminPassword` - Password for authorizing as a server administrator using the `!login` chat command. Leaving it blank prevents any non-server client from becoming an admin.
 - `ser_strOperatorPassword` - Password for authorizing as a server operator using the `!login` chat command. Leaving it blank prevents any non-server client from becoming an operator.
-- `ser_bMaskGUIDs` - Hide unique identifiers of player characters of other players from server clients to prevent them from being stolen (enabled by default).
+- `ser_bMaskGUIDs` - Hide unique identifiers of player characters of other players from server clients to prevent them from being stolen (disabled by default).
 > [!WARNING]
+> This feature isn't the most efficient and may slow down the server by sending packets with a considerable delay under certain conditions.
 > Due to engine limitations, if server saves a map with GUID masking on, reconnecting players will not be attached to their dummy player entities and will instead spawn as if they connected for the first time.
 - `ser_bReportSyncBadToClients` - Notify clients about bad syncs whenever their game state doesn't sync with the server (disabled by default).
 - `ser_bForbidVanilla` - Make the server exclusive to clients with the patch for better compatibility (disabled by default).

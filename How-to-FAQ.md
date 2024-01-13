@@ -3,10 +3,16 @@
 ## Which games are supported?
 The patch supports all latest versions of Serious Sam games on Serious Engine 1:
 - **Serious Sam: The First Encounter v1.05** (including Steam version)
+  - Build archives starting with `TFE1.05`.
 - **Serious Sam: The Second Encounter v1.05**
+  - Build archives starting with `TSE1.05`.
 - **Serious Sam: The Second Encounter v1.07** (including Steam version)
+  - Build archives starting with `TSE1.07`.
 
-## How can I make the game start with the patch automatically?
+## How to launch the game with the patch?
+Classics Patch can be launched by either using executables that ship with it (filenames ending with `_Custom.exe`, e.g. `SeriousSam_Custom.exe`) or by starting the *"Serious Sam \[Classics Patch]"* mod from the **Mods** menu in-game.
+
+Alternatively, you can make the game start with the patch automatically by following these steps:
 1. Navigate to the game's installation directory (in Steam: right click on a game -> **Manage** -> **Browse local files**; or inside `steamapps/common` within the Steam library folder).
 2. Go to the `Bin` folder and backup original `SeriousSam.exe` file somewhere.
 3. Rename `SeriousSam_Custom.exe` into `SeriousSam.exe`.

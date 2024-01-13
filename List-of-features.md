@@ -12,6 +12,8 @@
 - Custom entity logic (only in **The Second Encounter v1.07**) and game logic via a global mod for more advanced features and bug fixes.
   - Custom game themes for the main menu, the console and NETRICSA.
   - Larger font in NETRICSA and the console that scales with resolution.
+  - Local customization of blood & gibs.
+  - Weapon viewmodel customization: position, rotation, FOV, left-handed mode and power-up particles.
 
 ## Visuals
 - `Steam` More screen resolutions. Includes 4:3, 16:9, 16:10 and 21:9 resolutions as well as other resolutions of similar formats in those lists, such as 5:4 (under 4:3) and 3:2 (under 16:10).
@@ -30,6 +32,7 @@
 ## User experience
 - `Steam` Working server list via new query manager.
   - Supports 3 different protocols: Legacy (GameSpy emulation), DarkPlaces, GameAgent (from Serious Engine 1.10).
+  - Old query manager can optionally be reenabled with GameSpy master server automatically replaced with the one specified for Legacy protocol.
 - Levels from other games on Serious Engine 1 (such as Nitro Family or Alpha Black Zero) can now be safely stored in the game folder without crashing the game on start but they cannot be played.
 - Content from **The First Encounter** and **Serious Sam Revolution** can be loaded into **The Second Encounter** by specifying paths to game installations.
   - Levels from **The First Encounter** and **Serious Sam Revolution** directories can be played directly through **The Second Encounter** by automatically converting them.
@@ -55,8 +58,10 @@
 - Various fixes of annoying bugs.
 
 # Disadvantages of the Steam patch
-- Lack of 21:9 and other resolutions.
+- Incomplete support for widescreen resolutions.
+  - Lack of 21:9 and other resolutions.
+  - Mip distance adjustments are broken.
+  - Inconsistent FOV between the player view and other places for rendering 3D elements on top of the world (e.g. in mods).
 - Only one master server protocol with no predefined list of available master servers.
-- Mip distance adjustments are broken.
 - All of the new features are always on and cannot be toggled.
 - No patch for **The Second Encounter v1.05**.

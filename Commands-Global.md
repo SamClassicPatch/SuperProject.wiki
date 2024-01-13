@@ -51,6 +51,7 @@ These commands are only usable in a special mod that comes with a build for **Th
 - `gam_bObserverViewOverlay` - Display observer view windows over the main view instead of to the side during the game (enabled by default).
 - `gam_bObserverViewBackground` - Cover empty space under the observer view windows with a simple background, if `gam_bObserverViewOverlay` is disabled (enabled by default).
 - `gam_fObserverViewSize` - Set the percentage of how much of the main screen will be used for observer view windows (`0.25` by default).
+- `gam_bVerticalSplitScreen` - Place split-screen views side by side for two players on a single screen, e.g. 2 players on a normal resolution or 3-4 players in dualhead mode (disabled by default).
 - `gam_iCustomBloodColor` - Custom client-side color for blood particles, stains and flesh (`0xFF0000FF` - red by default).
 - `gam_iCustomBloodTheme` - Custom client-side theming for blood and gibs (`0` by default).
   - `0` - Automatically changes based on seasonal events; defaults to `1` otherwise.
@@ -59,6 +60,12 @@ These commands are only usable in a special mod that comes with a build for **Th
   - `3` - Hippie mode with flowers and fruit from the vanilla game.
   - `4` - Party mode.
   - `5` - Christmas mode.
+- `wpn_afViewPos[3]` - Weapon viewmodel position multiplication by XYZ axes (`1.0`, `1.0`, `1.0` by default).
+- `wpn_afViewRot[3]` - Weapon viewmodel rotation multiplication by HPB angles (`1.0`, `1.0`, `1.0` by default).
+- `wpn_fViewFOV` - Weapon viewmodel FOV multiplication (`1.0` by default).
+- `wpn_bViewMirrored` - Weapon viewmodel mirroring, a.k.a. left-handed mode (disabled by default).
+- `wpn_bPowerUpParticles` - Displays particles of active power-ups on the weapon viewmodel (disabled by default).
+- `ResetWeaponPosition()` - Resets weapon viewmodel commands to default values.
 
 ## Controls
 These optional arrays are used to add values to each controls axis for mimicking joysticks using keyboard keys, if needed. They take an index in a 0-2 range for XYZ axes or HPB angles.

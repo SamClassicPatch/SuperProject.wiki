@@ -11,6 +11,7 @@
   - Example: `DisablePlugin(0)` - Disables plugin under the first index.
 - `GetPluginIndex(CTString)` - Retrieves index of a plugin by its display name (from metadata) for use in `EnablePlugin()` and `DisablePlugin()`.
   - Example: `DisablePlugin(GetPluginIndex("Server Utilities"))` - Disables Server Utilities plugin to prevent it from modifying entities upon starting the game.
+- `Restart()` - Restarts the game client and reloads the current mod, if possible.
 - `ListLevels(CTString)` - Lists world files under the `Levels` directory using a wildcard string.
   - Example: `ListLevels("MyMaps/*")` - Lists all world files under `Levels/MyMaps` directory within the game.
 - `StartMap(CTString)` - Starts new game on a specified map under the `Levels` directory. The game can be preconfigured using [`cmd_iGoToMarker` and `cmd_bServer` commands](Commands-Global#Other-commands).

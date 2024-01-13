@@ -1,6 +1,6 @@
 > A unified & simplified changelog of all release versions of **Serious Sam Classics Patch**, including their patches for easier understanding of what has been added in each version.
 
-# 1.7 ~ 1.7.1 - "Compatibility Mode"
+# 1.7 ~ 1.7.2 - "Compatibility Mode"
 Support for most content from **Revolution**, better support for tools & mods and introduction of gameplay extensions.
 
 - Support for content from **Serious Sam Revolution** in **The Second Encounter**:
@@ -15,11 +15,15 @@ Support for most content from **Revolution**, better support for tools & mods an
   - Customization of the player movement and gravity.
 - Detection of specific seasonal events that can be used for cosmetic purposes.
 - Local customization of blood & gibs.
+- Weapon viewmodel customization: position, rotation, FOV, left-handed mode and power-up particles.
 - Enhanced compatibility with TFE levels in TSE.
 - "Serious Jump" powerup for Revolution levels.
 - New options for filtering levels in the list: by world format and by display title.
 - Support for server administrators and server operators that can log in during the game.
 - Draggable slider gadgets in the menu.
+- Automatic loading of the patch upon loading the Classics Patch mod from vanilla game.
+- Support for vanilla master server functionality and replacement of hardcoded GameSpy master server with Legacy.
+- Preset scripts under "Execute addon" for automatic configuration of the patch.
 
 # 1.6 ~ 1.6.2 - "Anniversary Update"
 Improvements to the features from "Platinum Edition" and extended server & gameplay manipulation.
