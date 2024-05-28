@@ -13,7 +13,10 @@ This includes patches for the game, dedicated servers, tool applications and eve
 - **How-to:**
   - [FAQ](How-to-FAQ)
   - [Setup instructions](How-to-Setup-instructions)
-  - [Plugins & modding](How-to-Plugins-&-modding)
+  - [Submitting issues](How-to-Submit-issue)
+  - [Mod compatibility](How-to-Mod-compatibility)
+  - [Patch development](How-to-Patch-development)
+  - [Plugin modules](How-to-Plugin-modules)
 - **Commands:**
   - [Global commands](Commands-Global)
   - [Multiplayer commands](Commands-Multiplayer)
@@ -25,10 +28,17 @@ This includes patches for the game, dedicated servers, tool applications and eve
   - [Release version guide](Version-guide)
 
 # Special thanks
+
+### Direct contributors
 - **FreekNik** - *testing, bug reporting, Russian localization*
-- **M\@x512 BLR** - *testing, bug reporting, ideas*
+- **M\@x512 BLR** - *testing, bug reporting, suggestions*
 - **Nikc75** - *testing*
 - **Supersniper98** - *testing, bug reporting*
 - **Tin Kesaro** - *testing, bug reporting*
-- **Zdzichu** - *testing, ideas*
+- **Zdzichu** - *testing, suggestions*
+
+### Community
+- **decino** - [*slowdown bugfix method*](https://youtu.be/PpfpfDNFdvQ)
+- [**SeriousAlexej**](https://github.com/SeriousAlexej) - *SKA rendering bugfixes*
+- **SeriousVovan** - [*review video*](https://youtu.be/qe8ZegEaLrQ)
 - **ZIM** - *bug reporting*

@@ -1,4 +1,8 @@
-> A list of significant features included in **Serious Sam Classics Patch**. Features marked with `Steam` in the beginning exist in the official Steam patch. Some of these features can be toggled in the new menu under **Options** -> **Classics Patch** in-game.
+> A list of significant features included in **Serious Sam Classics Patch**. Features marked with `Steam` in the beginning exist in the official Steam patch. Some of these features can be toggled in-game.
+
+> For thorough customization use option configs under the new menu at **Options** -> **Classics Patch**.
+
+> For quick configuration of the patch use preset scripts under **Options** -> **Execute Addon**.
 
 # New features
 
@@ -9,11 +13,18 @@
   - Terrain editing mode for the semi-finished terrain system.
   - World exporting for quick porting to SE3+ engines.
 - Backported EngineGUI features from Serious Engine 1.50.
-- Custom entity logic (only in **The Second Encounter v1.07**) and game logic via a global mod for more advanced features and bug fixes.
+- Custom entity logic and game logic via a global mod for more advanced features and bug fixes.
   - Custom game themes for the main menu, the console and NETRICSA.
   - Larger font in NETRICSA and the console that scales with resolution.
   - Local customization of blood & gibs.
   - Weapon viewmodel customization: position, rotation, FOV, left-handed mode and power-up particles.
+- Chat commands for servers.
+  - Ability to add custom chat commands via plugins.
+  - Admin and operator access to the server via passwords.
+  - Voting system for changing maps, kicking clients etc.
+- Observer camera system for advanced spectating, high quality screenshots and camera movement recording in demos.
+  - Works in demos and while observing an active game in most mods.
+  - Also works in Singleplayer & Cooperative modes in vanilla game with "Custom mod libraries" turned on.
 
 ## Visuals
 - `Steam` More screen resolutions. Includes 4:3, 16:9, 16:10 and 21:9 resolutions as well as other resolutions of similar formats in those lists, such as 5:4 (under 4:3) and 3:2 (under 16:10).
@@ -34,9 +45,9 @@
   - Supports 3 different protocols: Legacy (GameSpy emulation), DarkPlaces, GameAgent (from Serious Engine 1.10).
   - Old query manager can optionally be reenabled with GameSpy master server automatically replaced with the one specified for Legacy protocol.
 - Levels from other games on Serious Engine 1 (such as Nitro Family or Alpha Black Zero) can now be safely stored in the game folder without crashing the game on start but they cannot be played.
-- Content from **The First Encounter** and **Serious Sam Revolution** can be loaded into **The Second Encounter** by specifying paths to game installations.
-  - Levels from **The First Encounter** and **Serious Sam Revolution** directories can be played directly through **The Second Encounter** by automatically converting them.
-  - Additional content from **Serious Sam Revolution** workshop (levels, player models etc.) can also be optionally mounted.
+- Content from **The First Encounter** and **Serious Sam: Revolution** can be loaded into **The Second Encounter** by specifying paths to game installations.
+  - Levels from **The First Encounter** and **Serious Sam: Revolution** directories can be played directly through **The Second Encounter** by automatically converting them.
+  - Additional content from **Serious Sam: Revolution** workshop (levels, player models etc.) can also be optionally mounted.
 - Separation of config options (such as `Game Options` or configs in `Advanced Options`) into groups under different option tabs for easier navigation.
 - Separation of levels into customly defined level categories (such as **TFE** and **TSE** levels) for easier navigation.
 - Game render in the menu background.
@@ -50,6 +61,8 @@
 - Client logging system to keep track of all clients that have ever joined the server.
 - Client restriction system for convenient banning & muting of server clients.
 - Ability to load extra content from other directories on the hard drive and not just from the root game directory.
+- Ability to edit buttons of common game controls in the same menu as personal player controls.
+- Ability to type characters from different ANSI code pages instead of only Latin characters in any textbox and console.
 
 ## Other changes
 - Removed "Waiting for server to continue" message from demos after changing levels.

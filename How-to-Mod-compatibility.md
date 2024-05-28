@@ -2,13 +2,9 @@
 
 > The API includes features that can be utilized either through traditional mods (by modifying `Entities` or `Game` libraries) or by user plugins for different purposes.
 
-> See [`ExamplePlugin`](../../ExamplePlugin) repository for the example of a plugin library.
+> Features described here can be used anywhere whenever you wish to interact with the core API.
 
-# Common features
-
-Features that can be used anywhere whenever you wish to interact with the API.
-
-## API utilization
+# API utilization
 You can utilize the API in your own mod or user plugins by including all of the header files from the [API folder](../../CoreLib/tree/main/API) into your project and try to hook the API pointer like this:
 
 ```cpp
@@ -30,7 +26,7 @@ void SomeMethod()
 };
 ```
 
-## Patch detection for mods
+# Patch detection
 In order to determine whether or not your mod is being played with this Serious Sam Classics patch, you can try checking for the existence of `CoreAPI` symbol like this:
 
 ```cpp
@@ -62,12 +58,12 @@ void SomeMethod()
 };
 ```
 
-## Interaction with the patch (via code)
+# Interaction via code
 Aside from the API, Classics Patch includes a special interface that can be accessed by another shell symbol: `CoreVarData`.
 
 It contains a pointer to a structure that can be used to determine which patch features are being used (by checking "Variable data") and setup own features for better compatibility with the patch (by setting "Modifiable data").
 
-All you need is to copy a [single header file](https://github.com/SamClassicPatch/CoreLib/blob/main/API/CoreVariables.h) from the API and include it somewhere in your mod. Then call `GetVarData()` to get access to variable and modifiable data.
+All you need is to copy a [single header file](../../CoreLib/blob/main/API/CoreVariables.h) from the API and include it somewhere in your mod. Then call `GetVarData()` to get access to variable and modifiable data.
 
 For example, this is how you can add custom difficulties to menus that you implement in your mod:
 
@@ -99,10 +95,10 @@ void SetupDifficulties(void) {
 };
 ```
 
-## Interaction with the patch (via config files)
+# Interaction via config files
 If you don't have access to the code for whatever reason, you can modify patch behavior by creating configuration files that will be automatically loaded by the patch.
 
-### Modifiable data
+## Modifiable data
 These properties can be set in `Data/ClassicsPatch/ModData.ini` config file to toggle specific patch functionality, in case you intend to implement your own workarounds for players without Classics Patch, or to fix existing closed-source mods.
 
 | Key | Description | Example |
@@ -112,7 +108,7 @@ These properties can be set in `Data/ClassicsPatch/ModData.ini` config file to t
 | `ProperTextScaling` | Adapts menu text (on labels, buttons etc.) to selected aspect ratio of the resolution by scaling it relative to the screen height instead of width. | `ProperTextScaling = 0` |
 | `MenuTextScale` | Additional multiplication of menu text scale. In case it appears too big or too small in the patch, as opposed to vanilla. | `MenuTextScale = 0.75` |
 
-### Custom difficulties
+## Custom difficulties
 You can configure which difficulties the mod can have by creating configs similar to [level categories](How-to-Setup-instructions#Custom-level-categories).
 
 1. Create `Data/ClassicsPatch/Difficulties` folder structure inside the game or the mod folder, if there isn't one already.
@@ -126,78 +122,3 @@ You can configure which difficulties the mod can have by creating configs simila
 | `Level` | Difficulty level that will be passed into the `gam_iStartDifficulty` console command. Standard difficulties range from `-1` to `5` (from **Tourist** to **Mental**). | `Level = -1` |
 | `UnlockCommand` | Console command that needs to be set to `1` in order to display this difficulty. Standard **Mental** difficulty uses `sam_bMentalActivated` command. | `UnlockCommand = ""` |
 | `Flash` | Toggle name flashing in the singleplayer difficulty list. This is enabled for the standard **Mental** difficulty. | `Flash = 1` |
-
-# User plugins
-
-Features and special techniques for custom user plugins.
-
-## Shell symbol registering
-
-When registering custom shell symbols to use within your plugins, be aware that you **cannot** define variables for the symbols within the plugin's memory space.
-
-Plugins are released from memory automatically right before cleaning up Serious Engine, which is supposed to save symbols marked as `persistent` into the `Scripts/PersistentSymbols.ini`. Since plugins are getting erased from memory, values of the plugin symbols become inaccessible, leading to crashes related to memory access violation upon quitting the game or tool applications, potentially messing up your game files.
-
-### Variable symbols
-
-```cpp
-// DON'T do this (using local variable)
-//   This stores the symbol in the global scope of the plugin's memory
-static INDEX _bRedScreen = TRUE;
-
-// DO this (using plugin symbol class)
-//   This stores only a reference to the symbol in the global scope of the plugin's memory
-static CPluginSymbol _psRedScreen(SSF_PERSISTENT | SSF_USER, INDEX(1));
-
-// Registering inside module's entry point
-MODULE_API void Module_Startup(void)
-{
-  // DON'T do this (using Serious Engine method)
-  //   This declares the symbol directly in the shell with the pointer to the variable
-  _pShell->DeclareSymbol("persistent user INDEX sam_bRedScreenOnDamage;", &_bRedScreen);
-
-  // DO this (using plugin API method)
-  //   This registers the symbol through the API and stores it in memory space of a library/executable that initialized the Core library
-  _psRedScreen.Register("sam_bRedScreenOnDamage");
-};
-```
-
-`CPluginSymbol` constructor arguments are as follows:
-
-| Argument | Description | Example |
-| --- | --- | --- |
-| 1. **Symbol flags** | These are the flags used by the shell itself to see what this symbol is supposed to be. | The flags may only be `SSF_PERSISTENT` (saves values in "Scripts/PersistentSymbols.ini" upon quitting the game), `SSF_USER` (listed in the console) and `SSF_CONSTANT` (values cannot be changed via the console/shell). |
-| 2. **Default value** | The default value that's going to be set to the symbol upon registering. If it's been loaded from `PersistentSymbols.ini`, the value won't be rewritten upon registering it again. | It can either be an `INDEX`, a `FLOAT` or a `const char *` value. |
-
-`CPluginSymbol::Register()` arguments are as follows:
-
-| Argument | Description | Example |
-| --- | --- | --- |
-| 1. **Symbol name** | The name that will be used to access the symbol value, i.e. the console command name. | `"iMySymbol"` |
-| 2. **Pre-function** | Shell function to call before modifying the symbol (the only argument the C++ function under that shell symbol has is a pointer to the registered symbol value). Can be left empty (`""`) or unspecified altogether (only if **post-function** isn't specified). | `"MyPreFunc"` |
-| 3. **Post-function** | Shell function to call after modifying the symbol (the only argument the C++ function under that shell symbol has is a pointer to the registered symbol value). Can be left empty (`""`) or unspecified altogether. | `"MyPostFunc"` |
-
-To retrieve a value from the symbol, use `GetIndex()`, `GetFloat()` or `GetString()` of `CPluginSymbol`, depending on which type the default value is. Calling the wrong method will cause undefined behavior!
-
-### Function symbols
-
-```cpp
-// Registering inside module's entry point
-MODULE_API void Module_Startup(void)
-{
-  // DON'T do this (using Serious Engine method)
-  _pShell->DeclareSymbol("user void cht_CreateWeapon(INDEX);", &CreateWeapon);
-
-  // DO this (using plugin API method)
-  GetPluginAPI()->RegisterMethod(TRUE, "void", "cht_CreateWeapon", "INDEX", &CreateWeapon);
-};
-```
-
-`CPluginAPI::RegisterMethod()` arguments are as follows:
-
-| Argument | Description | Example |
-| --- | --- | --- |
-| 1. **User visibility** | Marks the symbol function as "user", making it visible in the symbol list in the console upon typing a part of its name and pressing `Tab`. | `TRUE` or `FALSE` |
-| 2. **Function return type** | The value of which type will be returned from the function upon executing it. | May only be `"void"`, `"INDEX"`, `"FLOAT"` or `"CTString"` (matching the C++ types). |
-| 3. **Symbol name** | The name that will be used to call the function, i.e. the console command name. | `"MyCommand"` |
-| 4. **Function arguments** | Argument types that should be passed into the C++ function upon call. It can either be `"void"` for no arguments or a sequence of `INDEX`, `FLOAT` and `CTString`. | `"FLOAT"`, `"INDEX, INDEX"`, `"CTString, INDEX, FLOAT, FLOAT"` etc. |
-| 5. **Pointer to the function** | Here you specify a pointer to the function that will be called upon executing the shell command. It should have matching return type and argument types! | `&MyCommand` |

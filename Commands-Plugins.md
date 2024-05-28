@@ -21,18 +21,29 @@
   - `0` - Disabled.
   - `1` - Display ping in milliseconds.
   - `2` - Display ping as a signal strength.
+- `ahud_bDecoratedNames` - Toggle display of decorations, such as color tags, in player names (enabled by default).
 - `ahud_bShowAmmoRow` - Toggle display of available ammo in the bottom right corner (enabled by default).
 - `ahud_bShowDepletedAmmo` - Toggle display of ammunition icons even when the weapon is out of ammo (enabled by default).
 - `ahud_bShowHighScore` - Toggle display of high score on the top of the screen (enabled by default).
+- `ahud_bShowLives` - Toggle display of remaining lives (credits) above the messages in Cooperative mode (enabled by default).
+- `ahud_iPlayerTags` - Display tags above players in Cooperative mode that are visible from anywhere (`2` by default).
+  - `0` - Disabled.
+  - `1` - Only marker.
+  - `2` - Marker and player name.
+  - `3` - Marker, name and relative distance.
+- `ahud_bTagsInDemos` - Display player tags regardless of gamemode that the demo was recorded on, such as Fragmatch (enabled by default).
+- `ahud_bTagsForObservers` - Display player tags regardless of gamemode while observing an active game, such as Fragmatch (enabled by default).
 - `hud_bShowClock` - Reimplementation of a TSE command in TFE because the HUD supports it (disabled by default).
 - `hud_bShowMatchInfo` - Reimplementation of a TSE command in TFE because the HUD supports it (enabled by default).
 
 ## HUD colorization
 These commands can be used to customize HUD colors. They accept colors in the RGB format and can be specified as HEX values in the range `0x000000` - `0xFFFFFF` (no alpha channel).
+
 - `ahud_bColorize` - Toggle custom colorization of the HUD (disabled by default).
 - `ahud_strColorPreset` - Dummy command for loading a new preset script.
 - `ahud_iColorBase` - Base color of the HUD, e.g. borders and player stats.
 - `ahud_iColorIcon` - Color of normal icons, e.g. health, armor and weapon on screen.
+- `ahud_iColorNames` - Color of player names in the player list and player tags.
 - `ahud_iColorWeapon` - Color of weapon icons in the weapon selection list.
 - `ahud_iColorSelect` - Color of a selected element, e.g. weapon in the selection list or ammo of the current weapon in the row.
 - `ahud_iColorMax` - Color of the "over top" value, e.g. health above 100.
@@ -41,7 +52,9 @@ These commands can be used to customize HUD colors. They accept colors in the RG
 - `ahud_iColorLow` - Color of the "low" value, e.g. health and ammo close to 0.
 
 # Local Cheats
-Keep in mind that these commands are **not** multiplayer synchronized, meaning that if you use them as a client, you will be kicked from the server due to desynchronizations with others. And if you use them as a server, it will desynchronize and kick all of the clients!
+Keep in mind that these commands are **not** multiplayer synchronized and, as a result, have been banned from use on remote servers to prevent unnecessary desynchronizations with others.
+
+And if you use them as the server host, it will desynchronize and kick all of the clients!
 
 - `cht_WallWalking()` - Toggle wall walking for all local players.
 - `cht_Noclip()` - Toggle noclip mode for all local players.
@@ -65,6 +78,14 @@ Keep in mind that these commands are **not** multiplayer synchronized, meaning t
 These commands are mostly usable while setting up a dedicated server via a config file, rather than the in-game console, so some of these commands won't appear in the console upon autocompletion (such as item type replacements).
 
 If a command specifies a numerical range at the end, it means that the actual command should have a specific integer at the end of it, e.g. `sutl_iGiveWeapon1` is one of the commands in `sutl_iGiveWeapon<0 - 30>`, while `sutl_iGiveWeapon` and `sutl_iGiveWeapon31` are not.
+
+## Server settings
+- `sutl_iActionButtons` - Mask of action buttons that are allowed to be used by clients. Can be dynamically toggled during the game (`0xFFFFFFFF` - all buttons enabled by default).
+> [!NOTE]
+> Each bit in the mask corresponds to a button in `CPlayerAction::pa_ulButtons` mask and uses the same flags as constants from `Player.es` starting with `PLACT_` (e.g. `PLACT_WEAPON_NEXT`).
+- `sutl_iThirdPersonViewButton` - Specifies which button is used to toggle third person view. When set to anything but `-1`, it also prevents player characters from toggling "Prefer 3rd person view" option (`-1` by default).
+> [!NOTE]
+> In vanilla game it's defined as the 8th bit in the button mask based on the fact of `PLACT_3RD_PERSON_VIEW` defined as `(1 << 7)`. So in order to disable third person view, the value of `7` should be used.
 
 ## World settings
 - `sutl_fStartHealth` - Set new starting health on all `PlayerStart` markers (`100.0` by default).

@@ -59,6 +59,21 @@ These commands affect the configuration of the "Classics Patch preset" connectio
 - `gex_fMoveSpeed` - Multiply player movement speed (`1.0` by default).
 - `gex_fJumpHeight` - Multiply player jump height (`1.0` by default).
 
+# Voting system
+- `ser_bVotingSystem` - Enables voting system as a whole (disabled by default).
+- `ser_bPlayersStartVote` - Determines whether or not players can initiate any voting process (enabled by default).
+- `ser_bPlayersCanVote` - Determines whether or not players are allowed to vote during active voting process (enabled by default).
+- `ser_bObserversStartVote` - Determines whether or not spectators can initiate any voting process (disabled by default).
+- `ser_bObserversCanVote` - Determines whether or not spectators are allowed to vote during active voting process (disabled by default).
+- `ser_fVotingTime` - Sets how long each voting period lasts (`30.0` by default).
+- `ser_fVotingTimeout` - How long to wait before being able to initiate another vote (`30.0` by default).
+- `ser_bVoteMap` - Enables voting for changing maps (enabled by default).
+- `ser_bVoteKick` - Enables voting for kicking clients (enabled by default).
+- `ser_bVoteMute` - Enables voting for muting clients (enabled by default).
+- `ser_bVoteSkip` - Enables voting for skipping current round on a dedicated server (enabled by default).
+- `ser_fVoteKickTime` - How long in seconds to ban kicked players for (`300.0` by default).
+- `ser_fVoteMuteTime` - How long in seconds to mute players for (`300.0` by default).
+
 # Extension packets
 These commands can be executed by the server (either via console or via a dedicated server plugin) for sending special packets to clients to implement custom gamemodes or extend gameplay mechanics in any way.
 
@@ -72,6 +87,9 @@ All commands that start with `pck_Entity` always take entity ID as the first arg
 
 ### Avaialble event identifiers
 These event identifiers match the ones from Serious Engine SDK. You can look up event fields by searching for `event <event name without EVENTCODE_>` within `.es` files of the `Entities` project.
+
+<details>
+<summary>Event identifier list</summary>
 
 ```cpp
 // Common events
@@ -152,6 +170,8 @@ EVENTCODE_EWatcherInit
 EVENTCODE_EWater
 ```
 
+</details>
+
 ## Entity instantiation
 - `pck_EntityCreate(CTString)` - Create a new entity using a class link filename from the `Classes` folder (e.g. `"Boneman"` to create a Kleer skeleton).
 - `pck_EntityDelete(INDEX, INDEX)` - Delete an entity from the world. Second argument determines whether or not to delete **all** entities of the same class type.
@@ -183,58 +203,65 @@ EVENTCODE_EWater
 - `pck_EntityCollisionFlags(INDEX, INDEX, INDEX)` - Set collision flags as a mask to an entity. Last argument determines whether or not to remove the flags.
 
 ### Available entity flags
+
+<details>
+<summary>Entity flag list</summary>
+
 ```cpp
 // Entity flags
-ENF_SELECTED
-ENF_ZONING
-ENF_DELETED
-ENF_ALIVE
-ENF_INRENDERING
-ENF_VALIDSHADINGINFO
-ENF_SEETHROUGH
-ENF_FOUNDINGRIDSEARCH
-ENF_CLUSTERSHADOWS
-ENF_BACKGROUND
-ENF_ANCHORED
-ENF_HASPARTICLES
-ENF_INVISIBLE
-ENF_DYNAMICSHADOWS
-ENF_NOTIFYLEVELCHANGE
-ENF_CROSSESLEVELS
-ENF_PREDICTABLE
-ENF_PREDICTOR
-ENF_PREDICTED
-ENF_WILLBEPREDICTED
-ENF_TEMPPREDICTOR
-ENF_HIDDEN
-ENF_NOSHADINGINFO
+ENF_SELECTED              // 1 << 0
+ENF_ZONING                // 1 << 1
+ENF_DELETED               // 1 << 2
+ENF_ALIVE                 // 1 << 3
+ENF_INRENDERING           // 1 << 4
+ENF_VALIDSHADINGINFO      // 1 << 5
+ENF_SEETHROUGH            // 1 << 6
+ENF_FOUNDINGRIDSEARCH     // 1 << 7
+ENF_CLUSTERSHADOWS        // 1 << 8
+ENF_BACKGROUND            // 1 << 9
+ENF_ANCHORED              // 1 << 10
+ENF_HASPARTICLES          // 1 << 11
+ENF_INVISIBLE             // 1 << 12
+ENF_DYNAMICSHADOWS        // 1 << 13
+ENF_NOTIFYLEVELCHANGE     // 1 << 14
+ENF_CROSSESLEVELS         // 1 << 15
+ENF_PREDICTABLE           // 1 << 16
+ENF_PREDICTOR             // 1 << 17
+ENF_PREDICTED             // 1 << 18
+ENF_WILLBEPREDICTED       // 1 << 19
+ENF_TEMPPREDICTOR         // 1 << 20
+ENF_HIDDEN                // 1 << 21
+ENF_NOSHADINGINFO         // 1 << 22
 
 // Entity physics flags
-EPF_ORIENTEDBYGRAVITY
-EPF_TRANSLATEDBYGRAVITY
-EPF_PUSHABLE
-EPF_STICKYFEET
-EPF_RT_SYNCHRONIZED
-EPF_ABSOLUTETRANSLATE
-EPF_NOACCELERATION
-EPF_HASLUNGS
-EPF_HASGILLS
-EPF_MOVABLE
-EPF_NOIMPACT
-EPF_NOIMPACTTHISTICK
-EPF_CANFADESPINNING
-EPF_ONSTEEPSLOPE
-EPF_ORIENTINGTOGRAVITY
-EPF_FLOATING
-EPF_FORCEADDED
-EPF_ONBLOCK_MASK
-EPF_ONBLOCK_STOP
-EPF_ONBLOCK_SLIDE
-EPF_ONBLOCK_CLIMBORSLIDE
-EPF_ONBLOCK_BOUNCE
-EPF_ONBLOCK_PUSH
-EPF_ONBLOCK_STOPEXACT
+EPF_ORIENTEDBYGRAVITY     // 1 << 0
+EPF_TRANSLATEDBYGRAVITY   // 1 << 1
+EPF_PUSHABLE              // 1 << 2
+EPF_STICKYFEET            // 1 << 3
+EPF_RT_SYNCHRONIZED       // 1 << 4
+EPF_ABSOLUTETRANSLATE     // 1 << 5
+EPF_NOACCELERATION        // 1 << 6
+EPF_HASLUNGS              // 1 << 7
+EPF_HASGILLS              // 1 << 8
+EPF_MOVABLE               // 1 << 9
+EPF_NOIMPACT              // 1 << 10
+EPF_NOIMPACTTHISTICK      // 1 << 11
+EPF_CANFADESPINNING       // 1 << 12
+EPF_ONSTEEPSLOPE          // 1 << 13
+EPF_ORIENTINGTOGRAVITY    // 1 << 14
+EPF_FLOATING              // 1 << 15
+EPF_FORCEADDED            // 1 << 16
+
+EPF_ONBLOCK_MASK          // 7 << 29
+EPF_ONBLOCK_STOP          // 0 << 29
+EPF_ONBLOCK_SLIDE         // 1 << 29
+EPF_ONBLOCK_CLIMBORSLIDE  // 2 << 29
+EPF_ONBLOCK_BOUNCE        // 3 << 29
+EPF_ONBLOCK_PUSH          // 4 << 29
+EPF_ONBLOCK_STOPEXACT     // 5 << 29
 ```
+
+</details>
 
 ## Entity movement
 - `pck_EntityMove(INDEX, FLOAT, FLOAT, FLOAT)` - Set new movement speed to a movable entity.
@@ -247,3 +274,33 @@ EPF_ONBLOCK_STOPEXACT
 - `pck_SetRangeDamage(FLOAT, FLOAT, FLOAT, FLOAT, FLOAT)` - Setup damage in a radius. First three arguments define center position, while the last two arguments are fall-off and hot spot ranges.
 - `pck_SetBoxDamage(FLOAT, FLOAT, FLOAT, FLOAT, FLOAT, FLOAT)` - Setup damage in a box area. Arguments are separated into min and max position vectors (X1, Y1, Z1, X2, Y2, Z2).
 - `pck_EntityDamage()` - Send previously set up damage.
+
+## World change
+- `pck_ChangeLevel(CTString)` - Immediately change to a different world file by creating and triggering a default `WorldLink` entity, if supported.
+- `pck_ChangeWorld(CTString)` - Immediately change to a different world file using a more universal method but with possible undesired side-effects, e.g. making all players teleport to the center of the world instead of some starting `PlayerMarker`.
+
+## Session properties
+These commands are used for setting up and sending a modified chunk of session properties.
+
+It starts with specifying offset in the destination session properties from where the changes will be made. For example, `pck_StartSesProps(12)` (12 bytes is three 32-bit integers in) in vanilla TSE ends up on `sp_bCooperative` session property.
+
+Then, each new changed property advances the size of this session properties chunk. For example, if you start at `12` offset in vanilla TSE and enter `pck_SesPropIndex(0)`, it will register a change of `sp_bCooperative` to `FALSE` and stop at `sp_bSinglePlayer` property. Another call of `pck_SesPropIndex(0)` will also register its change to `FALSE` and advance onto `sp_bUseFrags`. If no more changes occur, `pck_SendSesProps()` will send a packet with 8 bytes of session properties that will be changed, i.e. the values of `sp_bCooperative` and `sp_bSinglePlayer`.
+
+If no change occurs, an empty packet is sent, which won't change any bytes in real session properties.
+
+`pck_SesPropString()` is a special kind of command that copies all bytes from the string directly into session properties. If some mod contains a session property that is an array of characters, for example `char sp_strName[32]`, the string with 32 characters will change every byte in the array **without the null-terminator** and stop at the byte afterwards, which is presumably the next property.
+
+- `pck_StartSesProps(INDEX)` - Begin configuration of session properties at a specific byte offset that will be sent later.
+- `pck_SesPropIndex(INDEX)` - Set index value at the current offset and advance session properties offset and size by 4 bytes.
+- `pck_SesPropFloat(FLOAT)` - Set float value at the current offset and advance session properties offset and size by 4 bytes.
+- `pck_SesPropString(CTString)` - Set string characters at the current offset and advance session properties offset and size by the amount of characters in the string.
+- `pck_SeekSesProp(INDEX)` - Change current session properties offset and size relatively.
+- `pck_SendSesProps(void)` - Send packet with previously preconfigured session properties.
+
+## Gameplay extensions
+These packets can be used to modify built-in gameplay extensions by their variable names from `CCoreVariables::GameplayExt` structure.
+
+All variable names correspond to their command counterparts. For example, `gex_bEnable` becomes `"bEnable"` and `gex_fMoveSpeed` becomes `"fMoveSpeed"`.
+
+- `pck_GameplayExtNumber(CTString, FLOAT)` - Change number value of some gameplay extension. For integers and state switches full numbers must be specified (e.g. `0.0` and `1.0`).
+- `pck_GameplayExtString(CTString, CTString)` - Change string value of some gameplay extension.

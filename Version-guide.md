@@ -1,9 +1,39 @@
 > A unified & simplified changelog of all release versions of **Serious Sam Classics Patch**, including their patches for easier understanding of what has been added in each version.
 
+- Releases since **1.2**: https://github.com/SamClassicPatch/SuperProject/releases
+- Releases before **1.2**: https://github.com/SamClassicPatch/GameExecutable/releases
+
+# 1.8 - "Steamy Observation"
+Extended support of levels from **Revolution**, observer camera system, voting sysmem and extra features for Steam players.
+
+- Separate switches in the patch config for toggling mounting of each game directory.
+- Experimental command for automatically replacing missing resources with placeholders.
+- Observer camera system (a.k.a. "OCAM") for advanced spectating, high quality screenshots and camera movement recording in demos.
+  - Works in demos and while observing an active game in most mods.
+  - Also works in Singleplayer & Cooperative modes in vanilla game with "Custom mod libraries" turned on.
+- Steam-exclusive features:
+  - Automatic game pause upon opening Steam overlay mid-game.
+  - Ability to take high quality screenshots using observer camera.
+  - Ability to join the same server via a friend by using "Join game" button.
+- Built custom Entities library for **The First Encounter v1.05** and **The Second Encounter v1.05**.
+- New entity pack that implements missing entities: new enemies from Alpha and Revolution, new entities from Revolution and terrain entity for TSE v1.07.
+- "Monster" Arachnoid and new projectile types for levels from Revolution.
+- Commands for extra scaling of big fonts in console and NETRICSA.
+- Put the same restrictions on the vanilla FOV command in Deathmatch and fixed Sniper Rifle overriding custom FOV.
+- Ability to edit buttons of common game controls in the same menu as personal player controls.
+- Added "Extreme" option to rendering preferences in video options for setting best possible graphics.
+- Allowed typing characters from different ANSI code pages instead of only Latin characters in any textbox and console.
+- Voting system via chat commands for players and observers to use. Map changing, client kicking & muting, round skipping.
+- New built-in extension packets: world changing, session property modification, gameplay extension modification.
+- New buttons for undocumented Serious Editor features for exporting entities and their placements in **Serious Engine 2+** ASCII formats.
+- Tags above players that display their names and relative distance to them for Advanced HUD plugin.
+- Implemented "packet" and "timer" events for plugins.
+- Steamworks SDK updated to v1.59.
+
 # 1.7 ~ 1.7.2 - "Compatibility Mode"
 Support for most content from **Revolution**, better support for tools & mods and introduction of gameplay extensions.
 
-- Support for content from **Serious Sam Revolution** in **The Second Encounter**:
+- Support for content from **Serious Sam: Revolution** in **The Second Encounter**:
   - Mounting of Revolution game files.
   - Mounting of content from Revolution's Steam Workshop.
   - Dynamic conversion of Revolution worlds in Serious Editor and from inside the game.
