@@ -14,15 +14,18 @@ This includes patches for the game, dedicated servers, tool applications and eve
   - [FAQ](How-to-FAQ)
   - [Setup instructions](How-to-Setup-instructions)
   - [Submitting issues](How-to-Submit-issue)
-  - [Mod compatibility](How-to-Mod-compatibility)
-  - [Patch development](How-to-Patch-development)
-  - [Plugin modules](How-to-Plugin-modules)
 - **Commands:**
   - [Global commands](Commands-Global)
   - [Multiplayer commands](Commands-Multiplayer)
   - [Shell functions](Commands-Functions)
   - [Chat commands](Commands-Chat)
   - [Plugin commands](Commands-Plugins)
+- **Development:**
+  - [Serious Engine fork compatibility](How-to-Engine-fork-compatibility)
+  - [Mod compatibility](How-to-Mod-compatibility)
+  - [Patch development](How-to-Patch-development)
+  - [Plugin modules](How-to-Plugin-modules)
+  - [Creating localization](https://github.com/SamClassicPatch/SuperProject/blob/main/Localization/README.md)
 - **Other:**
   - [List of features](List-of-features)
   - [Release version guide](Version-guide)
@@ -39,6 +42,7 @@ This includes patches for the game, dedicated servers, tool applications and eve
 
 ### Community
 - **decino** - [*slowdown bugfix method*](https://youtu.be/PpfpfDNFdvQ)
+- [**Kappa971**](https://github.com/Kappa971) - *Italian localization*
 - [**SeriousAlexej**](https://github.com/SeriousAlexej) - *SKA rendering bugfixes*
 - **SeriousVovan** - [*review video*](https://youtu.be/qe8ZegEaLrQ)
 - **ZIM** - *bug reporting*

@@ -66,7 +66,7 @@ Even without Classics Patch, most of the time these errors happen when some game
 
 **To solve this:**
 - Remove all of the conflicting resources (and GRO archives containing them).
-- Restore original game files either from backups, your installation disc or by verifying integrity of game files via Steam.
+- Restore original game files either from backups, your installation disc or by verifying integrity of game files in **Steam**.
 - Unsubscribe from content in **Serious Sam: Revolution** workshop that may create resource conflicts, in case all clients intend to play new levels from there.
 
 ### 2. Mounting Revolution content
@@ -86,11 +86,11 @@ If you plan on playing levels from **Serious Sam: Revolution** with someone else
 Unforunately, no. These issues arise from something deep inside the engine itself. And even if it's somehow possible to fix them from the outside, it will require too much effort. Plus, I'm no expert in this field.
 
 ## Why is The First Encounter campaign from Revolution and not from the original game?
-Because **Serious Sam: Revolution** has been mounted to the game, which is prioritized over **The First Encounter**.
+Because **Serious Sam: Revolution** takes priority over **The First Encounter** when both games are mounted.
 
 To solve this, unmount **Revolution** in config properties and restart the game. Workshop can remain mounted.
 
-Currently I don't know how to prioritize **The First Encounter** campaign over the **Revolution** one if both games are mounted.
+Currently I don't know how to prioritize **The First Encounter** campaign over the **Revolution** one.
 
 ## What is the "custom mod"?
 "Custom mod" is a term used for a set of libraries that come with the patch:

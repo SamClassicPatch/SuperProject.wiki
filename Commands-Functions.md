@@ -6,6 +6,8 @@
 - `PatchInfo()` - Display information about the patch. Includes release version number.
 - `IncludeScript(CTString)` - Useful function for scripting that can execute scripts files specified in a string variable (because `include` command doesn't support variables).
 - `UpdateShadows()` - Locally updates shadow maps in a world that's currently being played, in case they are broken after loading into it instead of starting fresh.
+- `ClearConsole()` - Clear the entire console log in-game.
+- `inp_JoystickInfo()` - Display information about currently connected joysticks and game controllers.
 
 ## Voting system
 - `VoteMapPool()` - Displays currently loaded pool of maps available for voting.

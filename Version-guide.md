@@ -3,6 +3,28 @@
 - Releases since **1.2**: https://github.com/SamClassicPatch/SuperProject/releases
 - Releases before **1.2**: https://github.com/SamClassicPatch/GameExecutable/releases
 
+# 1.9 - "Taking Back Control"
+Improved support of game controllers using SDL, game controller input in menu & NETRICSA and some reworked game menu functionality.
+
+- Extended input functionality:
+  - Made **Mouse Button 4** and **Mouse Button 5** work properly.
+  - Renamed all controller buttons & axes from generic joystick names to actions of an Xbox-like controller.
+  - Allowed controller axes to be bound as regular buttons.
+- Aliased new `ocam_` commands using old `cam_` commands in Game library.
+- Added gameplay extension for toggling fast movement while holding a knife in Cooperative mode.
+- Replaced hardcoded "Video Options" & "Audio Options" menus with custom option configs.
+  - Addition of custom screen resolutions using a list file.
+- Allowed using controllers for navigating the game menu and NETRICSA.
+- Completely remade "Advanced Joystick Setup" menu.
+- Changes to option configs:
+  - Added `BigFill` type to the `Slider:` property that creates big fill bars.
+  - Added `Button` type for creating clickable buttons that recursively open another option config.
+  - Added `AutoValue:` property for automatic configuration of the option based on the specified variable.
+  - Convenient drop-down lists for `Toggle` config options with more than 2 values (similar to Serious Sam HD).
+- Redesigned and rewritten API for modders.
+- Default control presets for game controllers in slots 1-4.
+- Official support for Italian localization of the patch.
+
 # 1.8 - "Steamy Observation"
 Extended support of levels from **Revolution**, observer camera system, voting sysmem and extra features for Steam players.
 

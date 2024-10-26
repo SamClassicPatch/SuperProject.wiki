@@ -5,14 +5,13 @@
 > Features described here can be used anywhere whenever you wish to interact with the core API.
 
 # API utilization
-You can utilize the API in your own mod or user plugins by including all of the header files from the [API folder](../../CoreLib/tree/main/API) into your project and try to hook the API pointer like this:
+You can utilize patch functionality in your own mod or user plugins by using the [Classics Patch API](../../API).
+
+Simply link the `lib/classicscore.lib` library to your project and include `include/classicspatch_api.h` header to any source file in order to use new functions.
 
 ```cpp
-// Main API file
-#include "API/CoreAPI.h"
-
-// Define pointer to the API that's declared inside "CoreAPI.h"
-CCoreAPI *_pCoreAPI = NULL;
+// Include Classic Patch API
+#include "API/include/classicspatch_api.h"
 
 void SomeMethod()
 {
@@ -27,10 +26,10 @@ void SomeMethod()
 ```
 
 # Patch detection
-In order to determine whether or not your mod is being played with this Serious Sam Classics patch, you can try checking for the existence of `CoreAPI` symbol like this:
+In order to determine whether your mod is being played with Classics Patch or not, you can try checking for the presence of the `ClassicsPatchAPI` symbol like this:
 
 ```cpp
-CShellSymbol *pssAPI = _pShell->GetSymbol("CoreAPI", TRUE);
+CShellSymbol *pssAPI = _pShell->GetSymbol("ClassicsPatchAPI", TRUE);
 
 if (pssAPI != NULL) {
   // Playing with the patch

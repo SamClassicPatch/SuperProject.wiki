@@ -50,14 +50,15 @@ These commands affect the configuration of the "Classics Patch preset" connectio
 > [!WARNING]
 > This setting makes the game incompatible with vanilla. Launched servers, saved games and recorded demos with this setting turned on cannot be played without the patch afterwards.
 
-## Common extesions
+## Global extensions
 - `gex_bFixTimers` - Fixes slowdown bug by adjusting logic timers of entities (enabled by default).
 - `gex_fGravityAcc` - Multiply gravity acceleration on any level of any mod. Can be inverted by using negative values (`1.0` by default).
 
-## Player extensions
+## Custom mod extensions
 - `gex_bUnlimitedAirControl` - Let players move around indefinitely while still in air, e.g. for easier platforming (disabled by default).
 - `gex_fMoveSpeed` - Multiply player movement speed (`1.0` by default).
 - `gex_fJumpHeight` - Multiply player jump height (`1.0` by default).
+- `gex_bFastKnife` - Increase movement speed in Cooperative mode while holding a knife instead of only in Deathmatch (disabled by default).
 
 # Voting system
 - `ser_bVotingSystem` - Enables voting system as a whole (disabled by default).
@@ -300,7 +301,49 @@ If no change occurs, an empty packet is sent, which won't change any bytes in re
 ## Gameplay extensions
 These packets can be used to modify built-in gameplay extensions by their variable names from `CCoreVariables::GameplayExt` structure.
 
-All variable names correspond to their command counterparts. For example, `gex_bEnable` becomes `"bEnable"` and `gex_fMoveSpeed` becomes `"fMoveSpeed"`.
+All variable names correspond to their command counterparts. For example, `gex_bEnable` becomes `"Enable"` and `gex_fMoveSpeed` becomes `"MoveSpeed"`.
 
 - `pck_GameplayExtNumber(CTString, FLOAT)` - Change number value of some gameplay extension. For integers and state switches full numbers must be specified (e.g. `0.0` and `1.0`).
 - `pck_GameplayExtString(CTString, CTString)` - Change string value of some gameplay extension.
+
+## Sound playback
+These packets can be used to play sounds for all clients on a server. These sounds don't exist in the world, so they cannot be setup to play at a specific location. Instead, they are played globally in the entire game, even in the menu.
+
+> [!TIP]
+> Paths to sound files have two special properties to them:
+> - When set to `"/stop/"`, it stops playing any sound on the specified channel.
+> - When left blank, it simply changes sound parameters without stopping or replaying the sound (e.g. for changing volume or pitch while the sound is already playing).
+
+- `pck_PlayQuickSound(CTString, INDEX, FLOAT)` - Play a quick sound with minimal setup. Arguments are as follows:
+  - Path to a sound file
+  - Channel (`0` to `31`)
+  - Volume (`0.0` to `4.0`)
+- `pck_PlayGlobalSound(CTString, INDEX, INDEX, FLOAT, FLOAT, FLOAT, FLOAT, FLOAT)` - Play a sound with full setup. Arguments are as follows:
+  - Path to a sound file
+  - Channel (from `0` to `31`)
+  - Sound flags (see below)
+  - Delay before playing the sound (in seconds)
+  - Playback offset for skipping (in seconds)
+  - Volume (from `0.0` to `4.0`)
+  - Bass filter (from `1.0` to `500.0`); use the value of `20.0` for simulating 3D sounds underwater
+  - Pitch (from `0.0` to `10.0`)
+
+### Available sound flags
+
+<details>
+<summary>Sound flag list</summary>
+
+```cpp
+SOF_NONE          // 0
+SOF_LOOP          // 1 << 0
+SOF_3D            // 1 << 1
+SOF_VOLUMETRIC    // 1 << 2
+SOF_SURROUND      // 1 << 3
+SOF_LOCAL         // 1 << 4
+SOF_SMOOTHCHANGE  // 1 << 5
+SOF_MUSIC         // 1 << 6
+SOF_NONGAME       // 1 << 7
+SOF_NOFILTER      // 1 << 8
+```
+
+</details>

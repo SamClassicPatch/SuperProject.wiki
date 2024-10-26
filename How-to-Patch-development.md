@@ -36,7 +36,7 @@ For example, comments that start with `[Cecil] Rev` mean that the features they 
 
 For that, take a look at `CoreLib/Config.h` header file. It contains macro switches for specific features that can be toggled by switching `1` under each of them to `0` and vice versa.
 
-Some features can also be disabled automatically depending on the selected build configuration by modifying the macro value to rely on another macro switch, like it's already done with **Revolution** and its `CORECONFIG_NOT_REV` switch that's added to some of the features that aren't compatible with **Revolution** engine.
+Some features can also be disabled automatically depending on the selected build configuration by modifying the macro value to rely on another macro switch, like it's already done with **Revolution** and its `_APCT_NREV` switch that's added to some of the features that aren't compatible with **Revolution** engine.
 
 # Compatibility features
 **Classics Patch** code includes useful structures that can be utilized for optimized compatibility with different engine versions and user-made modifications that interact with the patch in any way.
@@ -52,7 +52,7 @@ In order to easily return specific values without wrapping pieces of code under 
   - Values from `_TSE107` are returned for any game on engine versions starting from 1.07, e.g. Revolution, 1.10 forks, beta 1.50 patch etc.
 
 ## Shell symbol pointers
-> Include: `CoreLib/Compatibility/SymbolPtr.h`
+> Include: `Extras/XGizmo/Objects/SymbolPtr.h`
 
 > Purpose: *Structure for storing shell symbols by name that look them up only once and store a pointer to them.*
 
@@ -104,7 +104,7 @@ void MethodThatIsCalledEveryFrame(void)
 ```
 
 ## Vanilla events
-> Include: `CoreLib/Compatibility/VanillaEvents.h`
+> Include: `Extras/XGizmo/Vanilla/EntityEvents.h`
 
 > Purpose: *Local reimplementations of common entity events from vanilla `Entities` library for direct interactions with their logic.*
 
@@ -320,7 +320,7 @@ BOOL WorldLinkWorldExists(CEntity *pen)
 </details>
 
 ## Structure pointer converter
-> Include: `CoreLib/Objects/StructPtr.h`
+> Include: `Extras/XGizmo/Objects/StructPtr.h`
 
 > Purpose: *Structure for converting between raw addresses to objects in memory and pointers of a specific type.*
 
@@ -346,7 +346,7 @@ int *pInt2 = pIntPtr((int *)NULL);
 In Classics Patch it is mostly used for casting void pointers and raw addresses into typed function pointers for the function patcher:
 ```cpp
 // Try to find a 'CEnemyBase::HandleEvent()' symbol within the loaded Entities library
-StructPtr pHandleEventPtr(GetPatchAPI()->GetEntitiesSymbol("?HandleEvent@CEnemyBase@@UAEHABVCEntityEvent@@@Z"));
+StructPtr pHandleEventPtr(ClassicsCore_GetEntitiesSymbol("?HandleEvent@CEnemyBase@@UAEHABVCEntityEvent@@@Z"));
 
 // If it has been found
 if (pHandleEventPtr.iAddress != NULL)
@@ -356,6 +356,6 @@ if (pHandleEventPtr.iAddress != NULL)
   CHandleEventFunc pHandleEvent = pHandleEventPtr(CHandleEventFunc());
 
   // And patch it with our own event handling method
-  NewPatch(pHandleEvent, &CEnemyPatch::P_HandleEvent, "CEnemyBase::HandleEvent(...)");
+  CreatePatch(pHandleEvent, &CEnemyPatch::P_HandleEvent, "CEnemyBase::HandleEvent(...)");
 }
 ```

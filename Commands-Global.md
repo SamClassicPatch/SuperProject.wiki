@@ -2,10 +2,10 @@
 
 # Game options
 - `sam_bPatchVersionLabel` - Toggle patch version label in the bottom right corner of the main menu (enabled by default).
-- `sam_bNotifyAboutUpdates` - Toggle notifications about new patch versions upon starting the game (enabled by default).
 - `sam_bBackgroundGameRender` - Keep rendering the game while in menu instead of the menu background (enabled by default).
 - `sam_bAdjustForAspectRatio` - Set screen's wide adjustment according to the aspect ratio of the game window; fixes HUD display on wide resolutions (enabled by default; replaces `sam_bWideScreen`).
 - `sam_bOptionTabs` - Toggle config option separation by tabs on the left (enabled by default).
+- `sam_bConfigValueLists` - Toggle easy-to-use drop-down lists for config options that have more than 2 values (enabled by default).
 - `sam_bLevelCategories` - Toggle selection of a level category before selecting a level to play (enabled by default).
 - `sam_bLevelFiltering` - Toggle level filtering options in the level selection menu for easier navigation (enabled by default).
 - `sam_bDecoratedServerNames` - Toggle text decorations (e.g. color tags) in server names in the server list (enabled by default).
@@ -29,6 +29,7 @@ These commands are usually used in combination with other commands and/or featur
 - `sam_bUsePlaceholderResources` - Allow automatic substitution of missing models, textures and sounds with placeholders. Values starting with `2` force replacement of **all** resources, regardless of their existence ***(not multiplayer synchronized!)***.
 - `cmd_iGoToMarker` - PlayerMarker to teleport the player to after loading a map using `StartMap()` (`0` by default).
 - `cmd_bServer` - Starts a multiplayer game after loading a map using `StartMap()` (`0` by default).
+- `inp_fAxisPressThreshold` - Set movement threshold (0.0 - 1.0) for game controller axes after which they are considered "pressed" (`0.2` by default).
 - `inp_afAxisValues[AXIS_CT]` - Array of constants that contains values of current input axes in-game. Takes an index from `0` to `AXIS_CT - 1`, or optionally one of the constants (engine-defined):
   - `0` / `AXIS_NONE` - Very first axis. Should always be set to `0.0` and is used as a dummy axis.
   - `1` / `AXIS_M1_X` - Horizontal mouse movement.
@@ -67,6 +68,7 @@ These commands are a part of the "CAM" system for detaching camera from the play
 - `ocam_fSmoothTension` - Tension value for smooth movement during recording playback. Values up to `1.0` control how much the camera will ease-in and ease-out from positions (`0.0` by default).
 - `ocam_fSpeed` - Free-fly camera speed multiplier.
 - `ocam_fTiltAngleMul` - Tilt angle multiplier for instant rotation or speed factor for smooth rotation (`1.0` by default).
+- `ocam_fFOVChangeMul` - Multiply speed for changing the FOV using `ocam_bZoomIn` and `ocam_bZoomOut` buttons (`1.0` by default).
 - `ocam_fSmoothMovement` - Factor for smooth camera movement. `1.0` and above make the camera move instantly without any acceleration or deceleration (`1.0` by default).
 - `ocam_fSmoothRotation` - Factor for smooth camera rotation. `1.0` and above make the camera rotate instantly without any acceleration or deceleration (`1.0` by default).
 - `ocam_fFollowDist` - Values starting from `0.0` make the free-fly camera automatically close in on the currently selected player if they're further from the camera than the set distance (`-1.0` by default).
@@ -91,6 +93,9 @@ Commands for controling free-fly camera. Some of these are identical to commands
 - `ocam_bFollowPlayer` - Make camera automatically turn towards currently selected player. Useful for tracking player movement.
 - `ocam_bSnapshot` - Records current camera position in the recording file during demo playback. Creates a new file or overwrites an old one upon taking the first snapshot.
 - `ocam_bScreenshot` - Take a high quality screenshot from the camera's point of view with custom resolution specified by `ocam_iScreenshotW` and `ocam_iScreenshotH` commands.
+
+> [!NOTE]
+> Old `cam_` commands can also be used as aliases for `ocam_` commands but this feature is only supported in the custom mod.
 
 ### Built-in controls
 These controls can be used instead of manually binding the commands above. They are only active as long as `ocam_bDefaultControls` is enabled.
@@ -135,6 +140,7 @@ These commands are usable in a special mod that comes with the patch. They can b
   - `0` - Disabled.
   - `1` - Only shows Invulnerability icon.
   - `2` - Shows the icon and plays the powerup pickup sound.
+- `hud_bCrosshairGradualColoring` - Toggle gradual color change on crosshairs depending on the target's health instead of the sharp change to yellow below 60% and to red below 25% (disabled by default).
 - `gam_iCustomBloodColor` - Custom client-side color for blood particles, stains and flesh (`0xFF0000FF` - red by default).
 - `gam_iCustomBloodTheme` - Custom client-side theming for blood and gibs (`0` by default).
   - `0` - Automatically changes based on seasonal events; defaults to `1` otherwise.

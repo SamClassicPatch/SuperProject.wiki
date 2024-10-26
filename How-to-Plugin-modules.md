@@ -4,6 +4,47 @@
 
 > Features and special techniques described here should be considered when developing custom user plugins.
 
+# Plugin registration
+
+In order for the patch to utilize the plugin, it should be recognized as such and provide methods for starting it up and shutting it down.
+
+## Defining plugin data
+First things first, plugin needs to define its metadata to be able to tell the patch exactly what it is and what it's used for.
+
+For that, a `CLASSICSPATCH_DEFINE_PLUGIN` macro should be used like this:
+```cpp
+CLASSICSPATCH_DEFINE_PLUGIN(
+  k_EPluginFlagGame | k_EPluginFlagServer, // Utility flags mask using EPluginFlags enum values
+  MakeVersion(1, 0, 0), // Plugin version
+  "SAM_IS_AWESOME", // Plugin author
+  "Fundomizer", // Plugin name
+  "Cool plugin for randomizing various gameplay aspects. Works on dedicated servers too!" // Brief description of the plugin
+);
+```
+
+## Plugin initialization and cleanup
+Plugin entry point and cleanup are defined using two macros that declare special functions with appropriate names and calling conventions: `CLASSICSPATCH_PLUGIN_STARTUP` and `CLASSICSPATCH_PLUGIN_SHUTDOWN`.
+
+Both functions take an INI config that contains plugin properties loaded from an `.ini` file next to the plugin library of the same name. It can be used to check specific properties that have been set (if any) for futher customization of the plugin behavior (e.g. by mods).
+
+The initialization function takes an additional argument for specifying custom plugin events that are called at certain points by the patch.
+
+```cpp
+// Module entry point
+CLASSICSPATCH_PLUGIN_STARTUP(CIniConfig &props, PluginEvents_t &events) {
+  // ...startup code and optional interaction with plugin properties...
+};
+
+// Module cleanup
+CLASSICSPATCH_PLUGIN_SHUTDOWN(CIniConfig &props) {
+  // ...shutdown code and optional interaction with plugin properties...
+};
+```
+
+# Plugin event registering
+
+<placeholder>
+
 # Shell symbol registering
 
 When registering custom shell symbols to use within your plugins, be aware that you **cannot** define variables for the symbols within the plugin's memory space.
@@ -23,7 +64,7 @@ static INDEX _bRedScreen = TRUE;
 static CPluginSymbol _psRedScreen(SSF_PERSISTENT | SSF_USER, INDEX(1));
 
 // Registering inside module's entry point
-MODULE_API void Module_Startup(void)
+CLASSICSPATCH_PLUGIN_STARTUP(CIniConfig &props, PluginEvents_t &events)
 {
   // DON'T do this (using Serious Engine method)
   //   This declares the symbol directly in the shell with the pointer to the variable
@@ -50,7 +91,7 @@ MODULE_API void Module_Startup(void)
 | 2. **Pre-function** | Shell function to call before modifying the symbol (the only argument the C++ function under that shell symbol has is a pointer to the registered symbol value). Can be left empty (`""`) or unspecified altogether (only if **post-function** isn't specified). | `"MyPreFunc"` |
 | 3. **Post-function** | Shell function to call after modifying the symbol (the only argument the C++ function under that shell symbol has is a pointer to the registered symbol value). Can be left empty (`""`) or unspecified altogether. | `"MyPostFunc"` |
 
-To retrieve a value from the symbol, use `GetIndex()`, `GetFloat()` or `GetString()` of `CPluginSymbol`, depending on which type the default value is. Calling the wrong method will cause undefined behavior!
+To retrieve a value from the symbol, use `GetIndex()`, `GetFloat()` or `GetString()` of `CPluginSymbol`, depending on which type the default value is. Calling the wrong method causes undefined behavior!
 
 ## Function symbols
 
@@ -92,7 +133,7 @@ How to properly register plugin functions in console.
 
 ```cpp
 // Registering inside module's entry point
-MODULE_API void Module_Startup(void)
+CLASSICSPATCH_PLUGIN_STARTUP(CIniConfig &props, PluginEvents_t &events)
 {
   // DON'T do this (using Serious Engine method)
   _pShell->DeclareSymbol("user void cht_SetHealth(INDEX);", &SetHealth);
@@ -111,3 +152,36 @@ MODULE_API void Module_Startup(void)
 | 3. **Symbol name** | The name that will be used to call the function, i.e. the console command name. | `"MyCommand"` |
 | 4. **Function arguments** | Argument types that should be passed into the C++ function upon call. It can either be `"void"` for no arguments or a sequence of `INDEX`, `FLOAT` and `CTString`. | `"FLOAT"`, `"INDEX, INDEX"`, `"CTString, INDEX, FLOAT, FLOAT"` etc. |
 | 5. **Pointer to the function** | Here you specify a pointer to the function that will be called upon executing the shell command. It should have matching return type and argument types! | `&MyCommand` |
+
+# Function patching
+
+Plugins may create custom function patches to override logic of specific functions.
+
+One key feature of function patches within plugins is that it's not necessary to manually destroy them on plugin cleanup. All function patches created during plugin initialization are added to plugin's local patch registry that automatically destroys all of them on shutdown.
+
+```cpp
+// Original function pointer
+static void (CSoundObject::*pPlayFunc)(CSoundData *, SLONG) = NULL;
+
+// Define new class method that will replace the original one
+class CSoundPatch : public CSoundObject {
+  public:
+    // Play every 3D sound twice as fast
+    void P_Play(CSoundData *pCsdLink, SLONG slFlags)
+    {
+      // Permanently change pitch of all 3D sounds
+      so_sp3.sp3_fPitch = 2.0f;
+
+      // Proceed to the original function
+      (this->*pPlayFunc)(pCsdLink, slFlags);
+    };
+};
+
+// Patching inside module's entry point
+CLASSICSPATCH_PLUGIN_STARTUP(CIniConfig &props, PluginEvents_t &events)
+{
+  // Patch sound playing function
+  pPlayFunc = &CSoundObject::Play;
+  CreatePatch(pPlayFunc, &CSoundPatch::P_Play, "CSoundObject::Play(...)");
+};
+```

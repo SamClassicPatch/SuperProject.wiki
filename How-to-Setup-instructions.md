@@ -47,6 +47,7 @@ These properties are set under an "unnamed" section and are usable in builds for
 | `DPIAware` | Can be used to disable DPI awareness of the game window, making it scale according to the Windows setting for a monitor. | `DPIAware = 0` |
 | `ExtendedFileSystem` | Can be used to disable extensions to the file system, e.g. content loading from other directories. | `ExtendedFileSystem = 0` |
 | `FullAppIntegration` | Enables full integration of patch functionality into tool applications, i.e. file system extensions and 64-bit system support. Works with both vanilla tools and Steam-patched ones. | `FullAppIntegration = 1` |
+| `NotifyAboutUpdates` | Toggles notifications about new patch versions upon starting the game. | `NotifyAboutUpdates = 0` |
 | `MountSSRWorkshop` | Allows to load content from Steam workshop of **Serious Sam Classics: Revolution** using a path from `SSRWorkshop`. | `MountSSRWorkshop = 1` |
 | `SSRWorkshop` | Specifies a path to Steam workshop of **Serious Sam Classics: Revolution** for loading its content. | `SSRWorkshop = "D:\SteamLibrary\steamapps\workshop\content\227780"` |
 
@@ -123,3 +124,13 @@ Levels\Development\
 ### Note
 - Level category lists support wildcards, e.g. `*` for matching any text and `?` for matching any character in the path to `.wld` files.
 - To list all files under a specific directory, just specify the directory path (like the 4th line in the example).
+
+# Adding custom window resolutions
+You can create a list of custom resolutions for the game instead of manually typing them in inside the video options menu.
+
+1. Create a `Data/ClassicsPatch/Resolutions.lst` text file (or copy one from the `SE1_ClassicsPatch.gro` archive).
+2. Open it with any text editor and fill it with resolutions that you wish to use; one per line (e.g. `1440x720` or `1000x1000`).
+
+### Note
+- Resolutions are loaded in the exact same order they are listed in the file.
+- If your native screen resolution isn't listed, it is automatically added at the end of the list by the game.
