@@ -4,94 +4,92 @@
 
 > Features described here can be used anywhere whenever you wish to interact with the core API.
 
+# Patch detection
+If you simply would like to know whether your mod is being played through Classics Patch or not (for example, to disable local FOV adjustments because of the patch adjustments), you can try checking for the presence of the legacy `CoreAPI` symbol like this:
+
+```cpp
+CShellSymbol *pssAPI = _pShell->GetSymbol("CoreAPI", TRUE);
+BOOL bUsingClassicsPatch = (pssAPI != NULL);
+```
+
+If you'd like to additionally check for patch versions starting from [1.9](../releases/tag/1.9) that introduce a new API, use new `ClassicsPatchAPI` symbol name instead of `CoreAPI`. That way you will also be able to hook the new interface (see below).
+
 # API utilization
 You can utilize patch functionality in your own mod or user plugins by using the [Classics Patch API](../../API).
 
 Simply link the `lib/classicscore.lib` library to your project and include `include/classicspatch_api.h` header to any source file in order to use new functions.
 
-```cpp
-// Include Classic Patch API
-#include "API/include/classicspatch_api.h"
+If you are unable to link the library directly or you aren't sure whether your mod is even being played through Classics Patch or not (as to avoid creating an unnecessary library dependency), you can get access to the virtual interface through the game shell like this:
 
-void SomeMethod()
+```cpp
+// Define these globally somehow for the ease of use
+BOOL _bClassicsPatch = FALSE;
+IClassicsPatchAPI *_pPatchAPI = NULL;
+
+// NOTE: This function is called upon starting the mod for the first time, so it's an ideal place to check for the patch
+void CGame::InitInternal(void)
 {
-  // Hook pointer to the API through the "CoreAPI" shell symbol (HookSymbolAPI method)
-  // Or directly via the Core library handle (HookLibraryAPI method)
-  if (!HookSymbolAPI() && !HookLibraryAPI())
-  {
-    // Could not hook the pointer (API is unavailable)
-    return;
+  // Check if any Classics Patch version is present
+  CShellSymbol *pssAPI = _pShell->GetSymbol("CoreAPI", TRUE);
+  _bClassicsPatch = (pssAPI != NULL);
+
+  // Retrieve Classics Patch interface for versions 1.9 and newer
+  pssAPI = _pShell->GetSymbol("ClassicsPatchAPI", TRUE);
+
+  if (pssAPI != NULL) {
+    _pPatchAPI = (IClassicsPatchAPI *)pssAPI->ss_pvValue;
   }
+
+  // ...the rest of the function...
 };
 ```
 
-# Patch detection
-In order to determine whether your mod is being played with Classics Patch or not, you can try checking for the presence of the `ClassicsPatchAPI` symbol like this:
+Then you can utilize the virtual interface anywhere like this:
 
 ```cpp
-CShellSymbol *pssAPI = _pShell->GetSymbol("ClassicsPatchAPI", TRUE);
+if (_pPatchAPI != NULL) {
+  // _pPatchAPI-> ...
 
-if (pssAPI != NULL) {
-  // Playing with the patch
-} else {
-  // Playing without the patch
+  // EXAMPLE: Report Classics Patch version
+  CPrintF("Running Classics Patch v%s\n", _pPatchAPI->Core()->GetVersionName());
 }
 ```
 
-Alternatively, just calling special API hooking methods should be enough to check if API can be accessed. But it requires a definition of a pointer to the API that's declared within the `CoreAPI.h` header.
+## API verification
+Before using the API, you might also want to make sure that your mod isn't using the API that's too new, otherwise this may lead to crashes.
+
+If you're linking the library directly, the code would look like this:
 
 ```cpp
-// Main API file
-#include "API/CoreAPI.h"
+// Verify API version to prevent old patch versions from crashing the game due to the lack of needed functionality
+ClassicsPatchErrMsg strError;
 
-// Define pointer to the API
-CCoreAPI *_pCoreAPI = NULL;
+if (ClassicsPatchAPI_Verify(strError) != k_EVerifyAPIResult_OK) {
+  // Avoid API usage
+  _pPatchAPI = NULL;
 
-void SomeMethod()
-{
-  if (HookSymbolAPI() || HookLibraryAPI()) {
-    // Playing with the patch
-  } else {
-    // Playing without the patch
-  }
-};
+  CPrintF("Cannot utilize virtual interface of Classics Patch: %s\n", strError);
+}
 ```
 
-# Interaction via code
-Aside from the API, Classics Patch includes a special interface that can be accessed by another shell symbol: `CoreVarData`.
+However, if you're using a virtual interface from the shell, it becomes a bit trickier, since `ClassicsPatchAPI_Verify()` cannot be called directly.
 
-It contains a pointer to a structure that can be used to determine which patch features are being used (by checking "Variable data") and setup own features for better compatibility with the patch (by setting "Modifiable data").
-
-All you need is to copy a [single header file](../../CoreLib/blob/main/API/CoreVariables.h) from the API and include it somewhere in your mod. Then call `GetVarData()` to get access to variable and modifiable data.
-
-For example, this is how you can add custom difficulties to menus that you implement in your mod:
+This code should be added right after setting the `_pPatchAPI` pointer:
 
 ```cpp
-// Include standalone header
-#include "CoreVariables.h"
+ClassicsPatchGlobalFunctions patchFunctions;
 
-// Define pointer to variable data
-CCoreVariables *_pVarData = NULL;
+if (ClassicsPatch_GetGlobalFunctionsFromModule(&patchFunctions)) {
+  // Verify API version to prevent old patch versions from crashing the game due to the lack of needed functionality
+  ClassicsPatchErrMsg strError;
 
-// Call this method just once upon initializing CGame
-void GetVarData(void) {
-  _pVarData = GetVarData();
-};
+  if (patchFunctions._Verify(&strError) != k_EVerifyAPIResult_OK) {
+    // Avoid API usage
+    _pPatchAPI = NULL;
 
-// Setup custom difficulties
-void SetupDifficulties(void) {
-  // No variable data
-  if (_pVarData == NULL) return;
-
-  _pVarData->aGameDiffs.New(4);
-
-  _pVarData->aGameDiffs[0] = Difficulty(0, "Story mode", "time to relax");
-  _pVarData->aGameDiffs[1] = Difficulty(1, "Normal",     "recommended experience");
-  _pVarData->aGameDiffs[2] = Difficulty(2, "Hard",       "you like a good challenge, don't you?");
-
-  // This difficulty is hidden until 'gam_bSecretDifficulty' is set to 1
-  _pVarData->aGameDiffs[3] = Difficulty(3, "Say goodbye", "for the worthy", "gam_bSecretDifficulty");
-};
+    CPrintF("Cannot utilize virtual interface of Classics Patch: %s\n", strError);
+  }
+}
 ```
 
 # Interaction via config files
