@@ -52,6 +52,7 @@ Other files that you may also want to remove are:
   - Custom mod: `ClassicsExtras_Custom.dll`, `Entities_Custom.dll`, `GameGUI_Custom.dll`, `Game_Custom.dll`.
   - Executable files: `DedicatedServer_Custom.exe`, `SeriousEditor_Custom.exe`, `SeriousSam_Custom.exe`.
   - Plugins: Any `.dll` file in the `Plugins` folder (or the folder in its entirety).
+  - Third party libraries: `SDL2.dll`, `steam_api.dll`.
 - Within the game directory:
   - Patch resources: `SE1_ClassicsPatch.gro`.
   - User files and configs: `Data/ClassicsPatch` folder (optional, vanilla game ignores them).

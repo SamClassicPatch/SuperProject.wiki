@@ -187,7 +187,7 @@ void TriggerATrigger(CEntity *penTrigger, CEntity *penOptionalPlayer)
 
 This structure's concept is very similar to **shell symbol pointers**. It's useful for when you need to figure out where a specific entity property lies within a specific entity class but you don't want to iterate through all properties every single time, since the field offset remains the same in all instances of the class.
 
-The usage of this structure is very specific. You begin with defining a static variable that will hook onto a specific entity class. Constructor method can take a pointer to either one:
+The usage of this structure is very specific. You start by defining a static variable that will hook onto a specific entity class. Constructor method can take a pointer to either one:
 - `CEntity`
 - `CEntityClass`
 - `CDLLEntityClass`
@@ -198,7 +198,7 @@ Then, after the structure gains access to the class, you can begin looking up it
 - `CPropertyPtr::ByIdOrOffset(ULONG ulType, ULONG ulID, SLONG slOffset)` - Look up property of a specific type and try to match it by ID or field offset, if ID is wrong (e.g. has been renumbered in a mod).
 - `CPropertyPtr::ByName(ULONG ulType, const char *strProperty)` - Look up property of a specific type and try to match it by its display name (the one that is visible in the property list in Serious Editor).
 - `CPropertyPtr::ByNameOrId(ULONG ulType, const char *strProperty, ULONG ulID)` - Same as by name but with a property ID as the fallback in case the name string mismatches or is empty.
-- `CPropertyPtr::ByVariable(const char *strClass, const char *strVariable)` - Look up property by its C++ name in a C++ class. This is a custom method that relies on a pregenerated table of properties per each vanilla class. Extremely useful when writing logic that's compatible with vanilla entities first and foremost.
+- `CPropertyPtr::ByVariable(const char *strClass, const char *strVariable)` - Look up property by its C++ name in a C++ class. This is a custom method that relies on a pregenerated table of properties for each vanilla class. Extremely useful when writing logic that's compatible with vanilla entities first and foremost.
 
 All of these methods have a `BOOL` return type that determines whether or not a needed variable has been found and can be referred to. All lookup methods search for the property only once and only in the class type specified in the constructor, so it's advised to use this structure **after** manually checking for appropriate entity class types.
 

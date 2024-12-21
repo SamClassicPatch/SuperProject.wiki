@@ -43,7 +43,32 @@ CLASSICSPATCH_PLUGIN_SHUTDOWN(CIniConfig &props) {
 
 # Plugin event registering
 
-<placeholder>
+Plugin events can be registered by assigning functions to specific interface pointers of a `PluginEvents_t` structure that's passed into the plugin startup method.
+
+It isn't necessary to define every single plugin event, since all pointers are set to `NULL` by default for forward compatibility with future versions of Classics Patch. No need to assign empty functions.
+
+For the ease of defining functions with appropriate calling conventions (for compatibility with different compilers), a list of pre-declared plugin events is included in the `API/include/plugineventfunctions.h` header file, which is included inside the main API header.
+
+```cpp
+// Include Classics Patch API that declares plugin event functions
+#include <API/include/classicspatch_api.h>
+
+// Define processing events for the plugin
+void IProcessingEvents_OnStep(void) {
+  // ...function code...
+};
+
+void IProcessingEvents_OnFrame(CDrawPort *pdp) {
+  // ...function code...
+};
+
+// Registering inside module's entry point
+CLASSICSPATCH_PLUGIN_STARTUP(CIniConfig &props, PluginEvents_t &events) {
+  // Access function pointers under some event interface and assign defined functions to them
+  events.m_processing->OnStep  = &IProcessingEvents_OnStep;
+  events.m_processing->OnFrame = &IProcessingEvents_OnFrame;
+};
+```
 
 # Shell symbol registering
 

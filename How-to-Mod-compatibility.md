@@ -64,7 +64,7 @@ If you're linking the library directly, the code would look like this:
 // Verify API version to prevent old patch versions from crashing the game due to the lack of needed functionality
 ClassicsPatchErrMsg strError;
 
-if (ClassicsPatchAPI_Verify(strError) != k_EVerifyAPIResult_OK) {
+if (ClassicsPatchAPI_Verify(&strError) != k_EVerifyAPIResult_OK) {
   // Avoid API usage
   _pPatchAPI = NULL;
 
@@ -105,8 +105,13 @@ These properties can be set in `Data/ClassicsPatch/ModData.ini` config file to t
 | `ProperTextScaling` | Adapts menu text (on labels, buttons etc.) to selected aspect ratio of the resolution by scaling it relative to the screen height instead of width. | `ProperTextScaling = 0` |
 | `MenuTextScale` | Additional multiplication of menu text scale. In case it appears too big or too small in the patch, as opposed to vanilla. | `MenuTextScale = 0.75` |
 
+## Custom level categories
+You can create your own level categories to separate levels from one huge pile.
+
+[See the instructions on the other page here.](How-to-Setup-instructions#Custom-level-categories)
+
 ## Custom difficulties
-You can configure which difficulties the mod can have by creating configs similar to [level categories](How-to-Setup-instructions#Custom-level-categories).
+You can configure which difficulties the mod can have by creating configs similar to level categories.
 
 1. Create `Data/ClassicsPatch/Difficulties` folder structure inside the game or the mod folder, if there isn't one already.
 2. Create a new text file with a `.des` extension (e.g. `01_SuperEasy.des`) and write your difficulty name into it that will be displayed in-game (e.g. `Super Easy`).
