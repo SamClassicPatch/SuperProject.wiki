@@ -4,7 +4,8 @@
 Before submitting any issue, make sure that the problem you are facing is happening on the **latest** version of the patch! If you're unsure whether or not you have the latest version installed, you can always [download it again from here](../releases/latest).
 
 > [!IMPORTANT]
-> If your issue describes a bug that has already been fixed or a feature that already exists in the newest version, it will be disregarded.
+> - If your issue describes a bug that has already been fixed or a feature that already exists in the newest version, it will be disregarded.
+> - If you have multiple problems with the patch, create separate issues (under appropriate repositories) instead of grouping all of them under a single one.
 
 # Where does my issue belong?
 **Serious Sam Classics Patch** consists out of multiple projects that reside under their own repositories. So, in order to make the job of resolving issues easier, it's advised to submit your issue under a relevant repository instead of `SuperProject`.

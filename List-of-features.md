@@ -60,7 +60,7 @@
 - In-game chat commands for the server.
 - Client logging system for keeping track of all clients that have ever joined the server.
 - Client restriction system for convenient banning & muting of server clients.
-- Ability to load extra content from other directories on the hard drive instead of just from the root game directory.
+- Ability to load extra content from other directories on disk instead of only the root game directory.
 - Ability to edit buttons of common game controls in the same menu as personal player controls.
 - Ability to type characters from different ANSI code pages instead of only Latin characters in any textbox and console.
 

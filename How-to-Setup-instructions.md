@@ -46,6 +46,8 @@ These properties are set under an "unnamed" section and are usable in builds for
 | `DebugPatcher` | Display actions of the function patcher in the log file (e.g. `SeriousSam_Custom.log`) for [debugging purposes](How-to-FAQ#the-game-displays-an-error-instead-of-starting). | `DebugPatcher = 1` |
 | `DPIAware` | Can be used to disable DPI awareness of the game window, making it scale according to the Windows setting for a monitor. | `DPIAware = 0` |
 | `ExtendedFileSystem` | Can be used to disable extensions to the file system, e.g. content loading from other directories. | `ExtendedFileSystem = 0` |
+| `ExtendedInput` | Can be used to disable extensions to the input system, e.g. proper support of game controllers and Mouse Button 4 & 5. | `ExtendedInput = 0` |
+| `ForceSeasonalEvent` | Forces a specific seasonal event based on the specified index. The value of `-1` lets the patch determine the current season automatically based on the current date. The value of `0` disables all seasonal events. | `ForceSeasonalEvent = 4` for the Christmas event |
 | `FullAppIntegration` | Enables full integration of patch functionality into tool applications, i.e. file system extensions and 64-bit system support. Works with both vanilla tools and Steam-patched ones. | `FullAppIntegration = 1` |
 | `NotifyAboutUpdates` | Toggles notifications about new patch versions upon starting the game. | `NotifyAboutUpdates = 0` |
 | `MountSSRWorkshop` | Allows to load content from Steam workshop of **Serious Sam Classics: Revolution** using a path from `SSRWorkshop`. | `MountSSRWorkshop = 1` |
@@ -77,10 +79,14 @@ This feature is useful for when you have multiple instances of the game build bu
 
 To do this, create a `Data/ContentDir.lst` text file within the game folder and add paths to it like this:
 ```
-Content\ - Loads GRO files from the 'Content' directory within the game folder.
-..\Storage\ - Loads GRO files from a directory next to the game folder.
-D:\SeriousSamMaps\ - Loads GRO files from a directory on some drive.
+Content\
+..\Storage\
+D:\SeriousSamMaps\
 ```
+
+- `Content\` - Loads GRO files from the 'Content' directory within the game folder.
+- `..\Storage\` - Loads GRO files from a directory next to the game folder.
+- `D:\SeriousSamMaps\` - Loads GRO files from a directory on some drive.
 
 ## Loading The First Encounter content
 You can play **The First Encounter** content by mounting it to **The Second Encounter**.

@@ -71,7 +71,7 @@ friend CNetworkMessage &operator>>(CNetworkMessage &nm, CPlayerCharacter &pc);
 ---
 Insert `ENGINE_API` in the beginning of these lines inside the `CPlayerAction` class definition.
 
-> [`Engine/Network/NetworkMessage.h` @ line 303-306](https://github.com/Croteam-official/Serious-Engine/blob/b408e88a16fd01aa1cfd0e0a999c86c2c1437c9e/Sources/Engine/Network/NetworkMessage.h#L303-L306)
+> [`Engine/Network/NetworkMessage.h` @ line 299-306](https://github.com/Croteam-official/Serious-Engine/blob/b408e88a16fd01aa1cfd0e0a999c86c2c1437c9e/Sources/Engine/Network/NetworkMessage.h#L299-L306)
 ```cpp
 friend CNetworkMessage &operator<<(CNetworkMessage &nm, const CPlayerAction &pa);
 friend CNetworkMessage &operator>>(CNetworkMessage &nm, CPlayerAction &pa);

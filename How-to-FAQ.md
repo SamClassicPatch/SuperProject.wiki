@@ -86,6 +86,21 @@ If you plan on playing levels from **Serious Sam: Revolution** with someone else
 ## Does it fix issues with VSync, refresh rate and other graphical wackiness?
 Unforunately, no. These issues arise from something deep inside the engine itself. And even if it's somehow possible to fix them from the outside, it will require too much effort. Plus, I'm no expert in this field.
 
+## I've installed one of the patch localizations but most text is still in English!
+That's because included localization files only translate text of **Classics Patch**. If you need official localization files for the **game itself**, you can find them in this archive: [`DreamyCecil/SE1-Localization`](https://github.com/DreamyCecil/SE1-Localization?tab=readme-ov-file#serious-sam-localizations)
+
+## The patch supposedly fixed the "slowdown bug" but I'm still experiencing it. Why?
+The slowdown bug is fixed by using new gameplay extension called "Fix Timers". It is enabled by default for all new games started with the patch.  
+The only bug it doesn't fix is the firerate of the Minor Bio-mechanoid (blue Walker enemy) because its internal timer logic there differs from the rest of the entities.
+
+If you join a vanilla multiplayer server or load an old save file that was created without the patch, the gameplay extensions will be disabled on that run for compatibility reasons.
+
+If you wish to fix the slowdown bug on your old pre-patch save, run these console commands to enable the gameplay extension:
+```
+pck_GameplayExtNumber("Enable", 1.0);
+pck_GameplayExtNumber("FixTimers", 1.0);
+```
+
 ## Why is The First Encounter campaign from Revolution and not from the original game?
 Because **Serious Sam: Revolution** takes priority over **The First Encounter** when both games are mounted.
 

@@ -3,7 +3,7 @@
 - Releases since **1.2**: https://github.com/SamClassicPatch/SuperProject/releases
 - Releases before **1.2**: https://github.com/SamClassicPatch/GameExecutable/releases
 
-# 1.9 - "Taking Back Control"
+# 1.9 ~ 1.9.2 - "Taking Back Control"
 Improved support of game controllers using SDL, game controller input in menu & NETRICSA and some reworked game menu functionality.
 
 - Extended input functionality:
@@ -16,11 +16,15 @@ Improved support of game controllers using SDL, game controller input in menu & 
   - Addition of custom screen resolutions using a list file.
 - Allowed using controllers for navigating the game menu and NETRICSA.
 - Completely remade "Advanced Joystick Setup" menu.
+- Added proper scrollbars on the right side of the menu to replace old "Page Up" and "Page Down" buttons.
+- Added startup notifications about current seasonal events.
 - Changes to option configs:
   - Added `BigFill` type to the `Slider:` property that creates big fill bars.
   - Added `Button` type for creating clickable buttons that recursively open another option config.
   - Added `AutoValue:` property for automatic configuration of the option based on the specified variable.
+  - Added `RealTime:` property for allowing config options to apply their values in real time.
   - Convenient drop-down lists for `Toggle` config options with more than 2 values (similar to Serious Sam HD).
+- Allowed `ModelHolder2` entities to be visible at any distance by toggling their MIP fade-out using `gfx_bAdjustModelHolderMipFactor`.
 - Redesigned and rewritten API for modders.
 - Default control presets for game controllers in slots 1-4.
 - Official support for Italian localization of the patch.

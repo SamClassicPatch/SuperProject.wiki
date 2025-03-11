@@ -89,6 +89,11 @@ if (ClassicsPatch_GetGlobalFunctionsFromModule(&patchFunctions)) {
 
     CPrintF("Cannot utilize virtual interface of Classics Patch: %s\n", strError);
   }
+
+} else {
+  // Avoid API usage if the version verification cannot be performed
+  _pPatchAPI = NULL;
+  CPrintF("Cannot verify API version of Classics Patch\n");
 }
 ```
 
@@ -101,7 +106,7 @@ These properties can be set in `Data/ClassicsPatch/ModData.ini` config file to t
 | Key | Description | Example |
 | --- | --- | --- |
 | `AdjustFOV` | Adjusts FOV of any `CPerspectiveProjection3D` to rely on vertical FOV instead of horizontal one. That includes player view and weapon viewmodels. | `AdjustFOV = 0` |
-| `AdjustAR` | Sets `dp_fWideAdjustment` variable for the `CDrawPort` that's used for rendering the world and anything on top of it depending on its aspect ratio (e.g. for fixing HUD overlapping). | `AdjustAR = 0` |
+| `AdjustAR` | Sets `dp_fWideAdjustment` variable for the `CDrawPort` that's used for rendering the world and anything on top of it depending on its aspect ratio (e.g. for fixing HUD overlapping on 16:9 resolutions). | `AdjustAR = 0` |
 | `ProperTextScaling` | Adapts menu text (on labels, buttons etc.) to selected aspect ratio of the resolution by scaling it relative to the screen height instead of width. | `ProperTextScaling = 0` |
 | `MenuTextScale` | Additional multiplication of menu text scale. In case it appears too big or too small in the patch, as opposed to vanilla. | `MenuTextScale = 0.75` |
 

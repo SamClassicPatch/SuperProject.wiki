@@ -6,6 +6,7 @@
 - `sam_bAdjustForAspectRatio` - Set screen's wide adjustment according to the aspect ratio of the game window; fixes HUD display on wide resolutions (enabled by default; replaces `sam_bWideScreen`).
 - `sam_bOptionTabs` - Toggle config option separation by tabs on the left (enabled by default).
 - `sam_bConfigValueLists` - Toggle easy-to-use drop-down lists for config options that have more than 2 values (enabled by default).
+- `sam_bModernScrollbars` - Toggle usage of proper scrollbars for scrolling the menus instead of old "Page Up" and "Page Down" buttons (enabled by default).
 - `sam_bLevelCategories` - Toggle selection of a level category before selecting a level to play (enabled by default).
 - `sam_bLevelFiltering` - Toggle level filtering options in the level selection menu for easier navigation (enabled by default).
 - `sam_bDecoratedServerNames` - Toggle text decorations (e.g. color tags) in server names in the server list (enabled by default).
@@ -118,6 +119,7 @@ These controls can be used instead of manually binding the commands above. They 
 # Mod commands
 These commands are usable in a special mod that comes with the patch. They can be used in the main game and are not exclusive to the mod itself (if custom mod isn't disabled).
 
+## Common options
 - `gam_strClassicsPatchTheme` - Path to the game theme config that needs to be loaded (`Scripts\\ClassicsPatch\\Themes\\03_TSE.ini` by default).
 - `con_tmConsoleFade` - Animation speed for opening and closing the console (`0.5` by default).
 - `con_iBigFont` - Toggle bigger font in console that also scales with resolution (`0` by default).
@@ -132,6 +134,8 @@ These commands are usable in a special mod that comes with the patch. They can b
 - `gam_bObserverViewBackground` - Cover empty space under the observer view windows with a simple background, if `gam_bObserverViewOverlay` is disabled (enabled by default).
 - `gam_fObserverViewSize` - Set the percentage of how much of the main screen will be used for observer view windows (`0.25` by default).
 - `gam_bVerticalSplitScreen` - Place split-screen views side by side for two players on a single screen, e.g. 2 players on a normal resolution or 3-4 players in dualhead mode (disabled by default).
+
+## Gameplay options
 - `gam_bDisableLocalPrediction` - Toggle local player prediction to eliminate player jittering while playing on servers (using non-LAN connection setting) with latency below 50ms (`-1` by default).
   - `-1` - Automatic (disables local prediction when latency goes below 50ms).
   - `0` - Enable local prediction (vanilla logic).
@@ -141,6 +145,7 @@ These commands are usable in a special mod that comes with the patch. They can b
   - `1` - Only shows Invulnerability icon.
   - `2` - Shows the icon and plays the powerup pickup sound.
 - `hud_bCrosshairGradualColoring` - Toggle gradual color change on crosshairs depending on the target's health instead of the sharp change to yellow below 60% and to red below 25% (disabled by default).
+- `gfx_bAdjustModelHolderMipFactor` - Toggle mip factor adjustments of `ModelHolder2` entities to allow them to fade into the distance for optimization purposes (enabled by default).
 - `gam_iCustomBloodColor` - Custom client-side color for blood particles, stains and flesh (`0xFF0000FF` - red by default).
 - `gam_iCustomBloodTheme` - Custom client-side theming for blood and gibs (`0` by default).
   - `0` - Automatically changes based on seasonal events; defaults to `1` otherwise.
@@ -149,6 +154,8 @@ These commands are usable in a special mod that comes with the patch. They can b
   - `3` - Hippie mode with flowers and fruit from the vanilla game.
   - `4` - Party mode.
   - `5` - Christmas mode.
+
+## Weapon viewmodel
 - `wpn_afViewPos[3]` - Weapon viewmodel position multiplication by XYZ axes (`1.0`, `1.0`, `1.0` by default).
 - `wpn_afViewRot[3]` - Weapon viewmodel rotation multiplication by HPB angles (`1.0`, `1.0`, `1.0` by default).
 - `wpn_fViewFOV` - Weapon viewmodel FOV multiplication (`1.0` by default).
