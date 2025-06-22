@@ -74,6 +74,17 @@ And if you use them as the server host, it will desynchronize and kick all of th
 - `cht_iAutoKill` - Kill alive enemies every game tick. `0` - disabled; `1` - only enemies that can see you; `2` - all enemies.
 - `cht_fAutoKillRange` - How close the enemies should be for the autokill cheat to affect them (`256.0` by default).
 
+# Scripting Engine
+
+The following commands return a string containing the optional return value from the script and also discard any previous script execution, if it has been suspended at any point:
+- `scr_ExecuteString(CTString)` - Execute a new Squirrel script from a string value.
+- `scr_ExecuteFile(CTString)` - Execute a new Squirrel script from a file within the game directory.
+
+Other commands:
+- `scr_IsSuspended()` - Check if the global Squirrel VM is currently suspended.
+- `scr_ResumeVM()` - Resume a previously suspended Squirrel VM. If the script has previously finished its full execution, it does nothing.
+- `scr_ResetVM()` - Reset the global Squirrel VM. Useful for when some execution is stuck in an infinite loop like `while (true) { suspend(); }`.
+
 # Server Utilities
 These commands are mostly usable while setting up a dedicated server via a config file, rather than the in-game console, so some of these commands won't appear in the console upon autocompletion (such as item type replacements).
 

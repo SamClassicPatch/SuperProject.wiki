@@ -48,13 +48,13 @@ The patch still replaces a couple of files, which need to be removed in order to
 
 Other files that you may also want to remove are:
 - Within the `Bin` directory:
-  - Base modules: `ClassicsCore.dll`, `ClassicsPatches.dll`, `steam_api.dll`.
+  - Base modules: `ClassicsCore.dll`.
   - Custom mod: `ClassicsExtras_Custom.dll`, `Entities_Custom.dll`, `GameGUI_Custom.dll`, `Game_Custom.dll`.
   - Executable files: `DedicatedServer_Custom.exe`, `SeriousEditor_Custom.exe`, `SeriousSam_Custom.exe`.
   - Plugins: Any `.dll` file in the `Plugins` folder (or the folder in its entirety).
-  - Third party libraries: `SDL2.dll`, `steam_api.dll`.
+  - Third party libraries: `SDL3.dll`, `steam_api.dll`.
 - Within the game directory:
-  - Patch resources: `SE1_ClassicsPatch.gro`.
+  - Patch resources: `SE1_ClassicsPatch.gro`, `SE1_RevResources.gro`.
   - User files and configs: `Data/ClassicsPatch` folder (optional, vanilla game ignores them).
 
 ## I'm getting "Wrong CRC", "Invalid DIFF stream" and similar errors when connecting to any server!
@@ -82,6 +82,24 @@ If you plan on playing levels from **Serious Sam: Revolution** with someone else
 
 **To solve this:**
 - All clients need to make sure that their "Custom mod libraries" setting matches the server host. If not, they must toggle it, restart the game, and then try connecting to the server again.
+
+### 4. NoCRC list inconsistency
+In some rare cases you might get "Wrong CRC check" error upon connecting to a server even if it's none of the issues above.  
+This could potentially happen because of the mismatching `Data/NoCRC.lst` file or because of the complete absence of it.
+
+If you keep getting errors on connection and somehow don't have this file in your game directory, try creating it (or opening it if it's already there) and make it contain **only** these entries:
+```
+*.dll
+*.wav
+*.des
+*.txt
+*.fnt
+*.tex
+*.lst
+*.tbn
+*.ogg
+*.mp3
+```
 
 ## Does it fix issues with VSync, refresh rate and other graphical wackiness?
 Unforunately, no. These issues arise from something deep inside the engine itself. And even if it's somehow possible to fix them from the outside, it will require too much effort. Plus, I'm no expert in this field.
@@ -126,6 +144,17 @@ When custom mod is active, it means that these libraries take effect over vanill
 It's right there in the name. A set of new options for customizing gameplay experience in exchange for compatibility with vanilla.
 
 When gameplay extensions are enabled ("Enable extensions" setting or `gex_bEnable` command), it makes launched servers, saved games and recorded demos unplayable without the patch. All clients have to install the same version of the patch as the server in order to play together.
+
+## How to allow players with other versions of the patch (or without the patch) to join my patched server?
+Go to "Server options" menu before starting your server and configure your server to be vanilla compatible:
+- "Server options" section -> set "Forbid vanilla clients" to "No"
+- "Gameplay extensions" section -> set "Enable extensions" to "No"
+
+Equivalent commands for a dedicated server config:
+```
+ser_bForbidVanilla = 0;
+gex_bEnable = 0;
+```
 
 ## How to change player's field of view in multiplayer?
 If you wish to change player's FOV in any gamemode, you can use new `sam_fCustomFOV` and `sam_fThirdPersonFOV` commands instead of `plr_fFOV`.

@@ -7,7 +7,7 @@ This guide is primarily targeted towards users who aren't extremely familiar wit
 # Prelude
 Some features of **Classics Patch** have been automatically disabled when building under the **TSE 1.10** configuration in order to minimize the external engine modifications and to avoid random errors with patching certain functions.
 
-You can see which features are being automatically disabled in `CoreLib/Config.h` file. If you wish to restore them, it's recommended to port all of the related code directly into the engine instead of trying to reenable them and fixing all the issues in Classics Patch itself.
+You can see which features are being automatically disabled in `Core/Config.h` file. If you wish to restore them, it's recommended to port all of the related code directly into the engine instead of trying to reenable them and fixing all the issues in Classics Patch itself.
 
 > [!IMPORTANT]
 > Be aware that if you have too many modifications in your fork, particularly in `Ecc`, `Engine`, `EntitiesMP` and `GameMP` projects, it might not be compatible with the patch and would require extra work in both the engine fork and Classics Patch to make them compatible with each other.

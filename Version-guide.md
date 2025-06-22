@@ -3,9 +3,10 @@
 - Releases since **1.2**: https://github.com/SamClassicPatch/SuperProject/releases
 - Releases before **1.2**: https://github.com/SamClassicPatch/GameExecutable/releases
 
-# 1.9 ~ 1.9.2 - "Taking Back Control"
+# 1.9 ~ 1.9.3 - "Taking Back Control"
 Improved support of game controllers using SDL, game controller input in menu & NETRICSA and some reworked game menu functionality.
 
+- Refactoring of the project that merges all code into a single repository.
 - Extended input functionality:
   - Made **Mouse Button 4** and **Mouse Button 5** work properly.
   - Renamed all controller buttons & axes from generic joystick names to actions of an Xbox-like controller.
@@ -27,6 +28,16 @@ Improved support of game controllers using SDL, game controller input in menu & 
 - Allowed `ModelHolder2` entities to be visible at any distance by toggling their MIP fade-out using `gfx_bAdjustModelHolderMipFactor`.
 - Redesigned and rewritten API for modders.
 - Default control presets for game controllers in slots 1-4.
+- Fixes of old bugs:
+  - Prevented lens flares from rendering through everything in the menu background.
+  - Made the patch treat `ClassicsPatchMod` mod as vanilla game, like `SeriousSam`.
+  - Prevented texture mapping on selected brush polygons resetting to the mapping of the first selected polygon in Serious Editor.
+  - Fixed crashes from worlds that are prefixed with a number 1-15 in TSE without mounting TFE.
+- New "extension" plugins for decoupling optional patch functionality into separate plugins.
+- Separated new input functionality into a separate "Extended Input" extension.
+  - Replaced SDL2 library with SDL3.
+- Reworked and improved "World Converters" plugin.
+- Implemented Squirrel scripting language via a new "Scripting Engine" extension (unfinished experimental feature).
 - Official support for Italian localization of the patch.
 
 # 1.8 - "Steamy Observation"

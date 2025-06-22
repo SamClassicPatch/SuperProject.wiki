@@ -8,6 +8,7 @@
 - `UpdateShadows()` - Locally updates shadow maps in a world that's currently being played, in case they are broken after loading into it instead of starting fresh.
 - `ClearConsole()` - Clear the entire console log in-game.
 - `inp_JoystickInfo()` - Display information about currently connected joysticks and game controllers.
+- `wld_ListConverters()` - Display a list of available world converters and which level formats they belong to for use in the `sam_strWorldConverters` command.
 
 ## Voting system
 - `VoteMapPool()` - Displays currently loaded pool of maps available for voting.

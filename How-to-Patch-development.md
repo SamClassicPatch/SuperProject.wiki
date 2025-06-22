@@ -3,16 +3,13 @@ If you wish to fork the patch repository and make your own changes to the code, 
 If you wish to create plugins for existing versions of the patch, take a look at [this page](How-to-Plugin-modules) first.
 
 # Project structure
-**Classics Patch** consists out of many projects that depend on each other to work. But almost all of them are based on just two of them: `CoreLib` and `EnginePatches`.
+**Classics Patch** consists out of many projects that depend on each other to work. But all of them are always based on `Core`.
 
-- `CoreLib` is the common base for patch functionality.
-  - Needed for the patch to function at all.
-  - Handles standalone plugins, which may optionally rely on `CoreLib` back.
-- `EnginePatches` is another important module that extends **Classics Patch** functionality.
-  - Dynamically hooks onto engine functions (and in some cases vanilla Entities functions) and replaces them with own ones for injecting new code.
-  - Not required for the patch to function but not all features will be available without it (some functionality might be missing, like calls of specific plugin events).
-
-Every other project is based on these two and act as frontends for patch functionality.
+`Core` is responsible for:
+- Making the patch function at all.
+- Handling standalone plugins, which may optionally rely on `Core` back.
+- Implementing calls to specific plugin events.
+- Dynamically hooking onto engine functions (and in some cases vanilla `Entities` functions) and replacing them with own ones for injecting new code.
 
 # Developer comments
 Across the entire codebase there are comments that are prefixed with `[Cecil]`. These comments are added before any piece of code that's inserted in either original code written by Croteam (including borrowed chunks from 1.10) or to add a note of sorts that wasn't previously there to clearly distinguish different pieces of code.
@@ -34,7 +31,7 @@ For example, comments that start with `[Cecil] Rev` mean that the features they 
 # Feature toggles
 **Classics Patch** can be built with some of its features disabled either for compatibility, for testing or for any other reason.
 
-For that, take a look at `CoreLib/Config.h` header file. It contains macro switches for specific features that can be toggled by switching `1` under each of them to `0` and vice versa.
+For that, take a look at `Core/Config.h` header file. It contains macro switches for specific features that can be toggled by switching `1` under each of them to `0` and vice versa.
 
 Some features can also be disabled automatically depending on the selected build configuration by modifying the macro value to rely on another macro switch, like it's already done with **Revolution** and its `_APCT_NREV` switch that's added to some of the features that aren't compatible with **Revolution** engine.
 
@@ -42,7 +39,7 @@ Some features can also be disabled automatically depending on the selected build
 **Classics Patch** code includes useful structures that can be utilized for optimized compatibility with different engine versions and user-made modifications that interact with the patch in any way.
 
 ## Value per game & engine
-> Include: `CoreLib/GameSpecific.h`
+> Include: `Core/GameSpecific.h`
 
 In order to easily return specific values without wrapping pieces of code under game and engine checks, two macros are available to you:
 - `CHOOSE_FOR_ENGINE(_107, _150, _110)` - Returns one of the values depending on the engine version that the patch is being built for.
@@ -136,7 +133,7 @@ This is useful for when you need to save event data between game sessions. But i
 For example, if you have a server plugin that needs to start a specific `Trigger` entity for all clients, you can write it as such:
 ```cpp
 #define VANILLA_EVENTS_ENTITY_ID
-#include <CoreLib/Compatibility/VanillaEvents.h>
+#include <Core/Compatibility/VanillaEvents.h>
 
 void TriggerATrigger(CEntity *penTrigger, CEntity *penOptionalPlayer)
 {
@@ -158,7 +155,7 @@ void TriggerATrigger(CEntity *penTrigger, CEntity *penOptionalPlayer)
 But if for some reason you **need** to keep direct pointers to entities in events and **also** send packets with entity IDs in the same source file, you can write it as such (not recommended):
 ```cpp
 //#define VANILLA_EVENTS_ENTITY_ID
-#include <CoreLib/Compatibility/VanillaEvents.h>
+#include <Core/Compatibility/VanillaEvents.h>
 
 void TriggerATrigger(CEntity *penTrigger, CEntity *penOptionalPlayer)
 {
@@ -181,7 +178,7 @@ void TriggerATrigger(CEntity *penTrigger, CEntity *penOptionalPlayer)
 ```
 
 ## Entity property pointers
-> Include: `CoreLib/Objects/PropertyPtr.h`
+> Include: `Core/Objects/PropertyPtr.h`
 
 > Purpose: *Structure for storing pointers to entity properties that can be looked up using a variety of methods only once, including names of C++ class fields.*
 

@@ -20,12 +20,13 @@ This includes patches for the game, dedicated servers, tool applications and eve
   - [Shell functions](Commands-Functions)
   - [Chat commands](Commands-Chat)
   - [Plugin commands](Commands-Plugins)
+  - [Scripting](Scripting)
 - **Development:**
   - [Serious Engine fork compatibility](How-to-Engine-fork-compatibility)
   - [Mod compatibility](How-to-Mod-compatibility)
   - [Patch development](How-to-Patch-development)
   - [Plugin modules](How-to-Plugin-modules)
-  - [Creating localization](https://github.com/SamClassicPatch/SuperProject/blob/main/Localization/README.md)
+  - [Creating localization](../blob/main/Localization/README.md)
 - **Other:**
   - [List of features](List-of-features)
   - [Release version guide](Version-guide)

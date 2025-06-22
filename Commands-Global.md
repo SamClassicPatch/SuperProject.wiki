@@ -23,16 +23,22 @@
 # Other commands
 These commands are usually used in combination with other commands and/or features.
 
-- `sam_iWorldConverter` - Force specific conversion of the world upon loading it ***(not multiplayer synchronized, unless all clients use it!)***.
+- `sam_iWantedWorldFormat` - Force worlds to be loaded in a specific level format. ***(Not multiplayer synchronized, unless all clients use it!)***
   - `-1` - Disabled.
-  - `0` - Reinitialize all logical entities.
-  - `1` - Do full **The First Encounter** -> **The Second Encounter** conversion.
-- `sam_bUsePlaceholderResources` - Allow automatic substitution of missing models, textures and sounds with placeholders. Values starting with `2` force replacement of **all** resources, regardless of their existence ***(not multiplayer synchronized!)***.
+  - `0` - **The First Encounter** level format.
+  - `1` - **The Second Encounter** level format.
+  - `2` - **Serious Sam Revolution** level format.
+  - `3` - **Serious Engine 1.50** level format.
+- `sam_strWorldConverters` - List of world converters separated by a semi-colon (`;`) to apply in a specific order upon loading a world. ***(Not multiplayer synchronized, unless all clients use it!)***
+  - **Example:** `"tfe"` - does a full **The First Encounter** -> **The Second Encounter** conversion.
+  - **Example:** `"ssr;reinit"` - does a full **Revolution** -> **The Second Encounter** conversion with a subsequent reinitialization of all logical entities.
+  - **Hint:** Use `wld_ListConverters()` command to list available world converters.
+- `sam_bUsePlaceholderResources` - Allow automatic substitution of missing models, textures and sounds with placeholders. Values starting with `2` force replacement of **all** resources, regardless of their existence. ***(Not multiplayer synchronized!)***
 - `cmd_iGoToMarker` - PlayerMarker to teleport the player to after loading a map using `StartMap()` (`0` by default).
 - `cmd_bServer` - Starts a multiplayer game after loading a map using `StartMap()` (`0` by default).
 - `inp_fAxisPressThreshold` - Set movement threshold (0.0 - 1.0) for game controller axes after which they are considered "pressed" (`0.2` by default).
 - `inp_afAxisValues[AXIS_CT]` - Array of constants that contains values of current input axes in-game. Takes an index from `0` to `AXIS_CT - 1`, or optionally one of the constants (engine-defined):
-  - `0` / `AXIS_NONE` - Very first axis. Should always be set to `0.0` and is used as a dummy axis.
+  - `0` / `AXIS_NONE` - The very first axis. Should always be set to `0.0` and it's always used as a dummy axis.
   - `1` / `AXIS_M1_X` - Horizontal mouse movement.
   - `2` / `AXIS_M1_Y` - Vertical mouse movement.
   - `3` / `AXIS_M1_Z` - Scroll wheel power that reaches `0.0` over time. Scrolling up adds a number; scrolling down subtracts it.

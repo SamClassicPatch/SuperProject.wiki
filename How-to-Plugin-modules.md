@@ -1,8 +1,19 @@
 > **Serious Sam Classics Patch** implements a custom system of modular plugins that can be automatically loaded every time the patch is initialized. These plugins can be used to extend or modify many aspects of the game right on top of it, independent from traditional mods.
 
-> See [`ExamplePlugin`](../../ExamplePlugin) repository for the example of a plugin library with descriptions of each event that plugins can handle.
+> See `Extensions/Sample` project for the example of a plugin library with descriptions of each event that plugins can handle.
 
 > Features and special techniques described here should be considered when developing custom user plugins.
+
+# What are plugins?
+
+Plugins are essentially mods that work across the entire game instead of being limited to a specific sphere. They come in a form of extra DLL files that the patch loads up automatically upon starting the game and lets them execute any code without having to start any level or user-made modification.
+
+Plugins can be separated into two distinct categories:
+
+1. **Standalone plugins** - Smaller scale plugins that typically add new features that is managed by the plugin itself.  
+For example: new HUD interface or custom server gamemodes.
+2. **Classics Patch extensions** - Heavier plugins that work hand in hand with the patch or even the engine itself. These plugins may be explicitly used by the patch to extend certain functionality instead of letting the plugin do everything on its own.  
+For example: full support of modern controllers or a new sound API (if you're brave enough to code such a thing).
 
 # Plugin registration
 
@@ -22,6 +33,30 @@ CLASSICSPATCH_DEFINE_PLUGIN(
 );
 ```
 
+If you wish to register an extension, use `CLASSICSPATCH_DEFINE_EXTENSION` macro instead:
+```
+CLASSICSPATCH_DEFINE_EXTENSION(
+  "PATCH_EXT_fundomizer", // Unique extension identifier for retrieving this plugin
+  k_EPluginFlagGame | k_EPluginFlagServer, // Utility flags mask using EPluginFlags enum values
+  MakeVersion(1, 0, 0), // Plugin version
+  "SAM_IS_AWESOME", // Plugin author
+  "Fundomizer", // Plugin name
+  "Cool plugin for randomizing various gameplay aspects. Works on dedicated servers too!" // Brief description of the plugin
+);
+```
+
+## Extension features
+If you're creating an extension, you may add extra features to it to allow other code to communicate or interact with it.
+
+### Extension module handle
+\<placeholder\>
+
+### Extension properties
+\<placeholder\>
+
+### Extension signals
+\<placeholder\>
+
 ## Plugin initialization and cleanup
 Plugin entry point and cleanup are defined using two macros that declare special functions with appropriate names and calling conventions: `CLASSICSPATCH_PLUGIN_STARTUP` and `CLASSICSPATCH_PLUGIN_SHUTDOWN`.
 
@@ -31,15 +66,18 @@ The initialization function takes an additional argument for specifying custom p
 
 ```cpp
 // Module entry point
-CLASSICSPATCH_PLUGIN_STARTUP(CIniConfig &props, PluginEvents_t &events) {
+CLASSICSPATCH_PLUGIN_STARTUP(HIniConfig props, PluginEvents_t &events) {
   // ...startup code and optional interaction with plugin properties...
 };
 
 // Module cleanup
-CLASSICSPATCH_PLUGIN_SHUTDOWN(CIniConfig &props) {
+CLASSICSPATCH_PLUGIN_SHUTDOWN(HIniConfig props) {
   // ...shutdown code and optional interaction with plugin properties...
 };
 ```
+
+> [!WARNING]
+> If you don't specify the correct arguments for the functions, the linker will throw errors about undefined methods, the pointers to which are exported via these macros.
 
 # Plugin event registering
 
@@ -63,7 +101,7 @@ void IProcessingEvents_OnFrame(CDrawPort *pdp) {
 };
 
 // Registering inside module's entry point
-CLASSICSPATCH_PLUGIN_STARTUP(CIniConfig &props, PluginEvents_t &events) {
+CLASSICSPATCH_PLUGIN_STARTUP(HIniConfig props, PluginEvents_t &events) {
   // Access function pointers under some event interface and assign defined functions to them
   events.m_processing->OnStep  = &IProcessingEvents_OnStep;
   events.m_processing->OnFrame = &IProcessingEvents_OnFrame;
@@ -89,7 +127,7 @@ static INDEX _bRedScreen = TRUE;
 static CPluginSymbol _psRedScreen(SSF_PERSISTENT | SSF_USER, INDEX(1));
 
 // Registering inside module's entry point
-CLASSICSPATCH_PLUGIN_STARTUP(CIniConfig &props, PluginEvents_t &events)
+CLASSICSPATCH_PLUGIN_STARTUP(HIniConfig props, PluginEvents_t &events)
 {
   // DON'T do this (using Serious Engine method)
   //   This declares the symbol directly in the shell with the pointer to the variable
@@ -158,7 +196,7 @@ How to properly register plugin functions in console.
 
 ```cpp
 // Registering inside module's entry point
-CLASSICSPATCH_PLUGIN_STARTUP(CIniConfig &props, PluginEvents_t &events)
+CLASSICSPATCH_PLUGIN_STARTUP(HIniConfig props, PluginEvents_t &events)
 {
   // DON'T do this (using Serious Engine method)
   _pShell->DeclareSymbol("user void cht_SetHealth(INDEX);", &SetHealth);
@@ -203,7 +241,7 @@ class CSoundPatch : public CSoundObject {
 };
 
 // Patching inside module's entry point
-CLASSICSPATCH_PLUGIN_STARTUP(CIniConfig &props, PluginEvents_t &events)
+CLASSICSPATCH_PLUGIN_STARTUP(HIniConfig props, PluginEvents_t &events)
 {
   // Patch sound playing function
   pPlayFunc = &CSoundObject::Play;
