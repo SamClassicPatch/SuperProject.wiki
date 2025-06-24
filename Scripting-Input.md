@@ -2,7 +2,7 @@
 > Input polling is currently only possible during an active game, i.e. when you can control the player and **not** when the menu/console/NETRICSA is open.
 
 # Constants
-- `Button` enum - Contains constants for every `KID_*` value from the engine, e.g. `Button.KID_A` for "A" letter key or `Button.KID_A` for Return/Enter key.
+- `Button` enum - Contains constants for every `KID_*` value from the engine, e.g. `Button.KID_A` for "A" letter key or `Button.KID_ENTER` for Return/Enter key.
 - `Axis` enum - Contains indices and offsets of available input axes:
   - `Axis.None` - The first/unused axis.
   - `Axis.X1` - Horizontal mouse axis.
