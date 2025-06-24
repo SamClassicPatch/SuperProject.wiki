@@ -22,14 +22,14 @@ Scripts are much more efficient and versatile than the engine's shell language.
 # Libraries
 Scripting Engine extension implements specific libraries to allow interactions with the game and the engine via scripts.
 
-| Library     | Squirrel table | Purpose |
-| ----------- | -------------- | ------- |
-| Entities    | `Entities`     | **\[UNFINISHED\]** ~~Interactions with entities in the world.~~ |
-| File system | `FileSystem`   | **\[UNFINISHED\]** ~~Working with game files and binary/text data within them.~~ |
-| Input       | `Input`        | Input polling from keyboard, mouse and joysticks. |
-| Messages    | `Message`      | Message boxes and other information output. |
-| Network     | `Network`      | **\[UNFINISHED\]** ~~Interactions with the currently running game.~~ |
-| Shell       | `Shell`        | Interactions with the engine shell. |
-| Timer       | `Timer`        | Reading current game/frame time. |
-| Utilities   | `Utils`        | Helper classes and functions, not strictly under the library namespace (global). |
-| World       | `World`        | **\[UNFINISHED\]** ~~Interactions with the current world.~~ |
+| Library                             | Squirrel table | Purpose |
+| ----------------------------------- | -------------- | ------- |
+| [Entities](Scripting-Entities)      | `Entities`     | **\[UNFINISHED\]** ~~Interactions with entities in the world.~~ |
+| [File system](Scripting-FileSystem) | `FileSystem`   | **\[UNFINISHED\]** ~~Working with game files and binary/text data within them.~~ |
+| [Input](Scripting-Input)            | `Input`        | Input polling from keyboard, mouse and joysticks. |
+| [Messages](Scripting-Message)       | `Message`      | Message boxes and other information output. |
+| [Network](Scripting-Network)        | `Network`      | **\[UNFINISHED\]** ~~Interactions with the currently running game.~~ |
+| [Shell](Scripting-Shell)            | `Shell`        | Interactions with the engine shell. |
+| [Timer](Scripting-Timer)            | `Timer`        | Reading current game/frame time. |
+| [Utilities](Scripting-Utils)        | `Utils`        | Helper classes and functions, not strictly under the library namespace (global). |
+| [World](Scripting-World)            | `World`        | **\[UNFINISHED\]** ~~Interactions with the current world.~~ |
