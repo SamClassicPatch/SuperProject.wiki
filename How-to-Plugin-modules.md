@@ -10,7 +10,7 @@ Plugins are essentially mods that work across the entire game instead of being l
 
 Plugins can be separated into two distinct categories:
 
-1. **Standalone plugins** - Smaller scale plugins that typically add new features that is managed by the plugin itself.  
+1. **Standalone plugins** - Smaller scale plugins that typically add new features that are managed by the plugin itself.  
 For example: new HUD interface or custom server gamemodes.
 2. **Classics Patch extensions** - Heavier plugins that work hand in hand with the patch or even the engine itself. These plugins may be explicitly used by the patch to extend certain functionality instead of letting the plugin do everything on its own.  
 For example: full support of modern controllers or a new sound API (if you're brave enough to code such a thing).
@@ -34,7 +34,7 @@ CLASSICSPATCH_DEFINE_PLUGIN(
 ```
 
 If you wish to register an extension, use `CLASSICSPATCH_DEFINE_EXTENSION` macro instead:
-```
+```cpp
 CLASSICSPATCH_DEFINE_EXTENSION(
   "PATCH_EXT_fundomizer", // Unique extension identifier for retrieving this plugin
   k_EPluginFlagGame | k_EPluginFlagServer, // Utility flags mask using EPluginFlags enum values

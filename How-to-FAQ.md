@@ -145,6 +145,13 @@ It's right there in the name. A set of new options for customizing gameplay expe
 
 When gameplay extensions are enabled ("Enable extensions" setting or `gex_bEnable` command), it makes launched servers, saved games and recorded demos unplayable without the patch. All clients have to install the same version of the patch as the server in order to play together.
 
+## Why are there no new weapons or other features from Revolution?
+Because implementing them to work seamlessly with the original logic is very tricky and may lead to incompatibility with some vanilla content and servers.
+
+Ideally, I would love to create another mod that comes with the patch that adds all the missing content from **Revolution** to allow you to play all the mounted content properly but I already have two different `Entities` libraries to maintain inside the patch itself (for vanilla TFE and TSE), so I don't really feel like developing another mod parallel to this.
+
+Ultimately, this patch isn't meant to completely replace **Serious Sam Revolution** but rather simply improve the original classic versions.
+
 ## How to allow players with other versions of the patch (or without the patch) to join my patched server?
 Go to "Server options" menu before starting your server and configure your server to be vanilla compatible:
 - "Server options" section -> set "Forbid vanilla clients" to "No"
@@ -155,6 +162,15 @@ Equivalent commands for a dedicated server config:
 ser_bForbidVanilla = 0;
 gex_bEnable = 0;
 ```
+
+## The blood is a different color now. Is this a bug?
+No, it's not a bug. It's a feature that is triggered during specific "seasonal events". The game displays a one-time notification for any new event whenever it starts.
+
+If you do not wish to partake in these events (which were mainly created for fun and extra variety), you can disable them using the following commands:
+- Disable automatic colorization of blood and gibs during the events: `gam_iCustomBloodTheme = 1`
+- Disable seasonal events altogether (requires game restart): `cfg_iForceSeasonalEvent = 0`
+
+Both of these commands can be toggled using existing settings under the **Classics Patch** options menu.
 
 ## How to change player's field of view in multiplayer?
 If you wish to change player's FOV in any gamemode, you can use new `sam_fCustomFOV` and `sam_fThirdPersonFOV` commands instead of `plr_fFOV`.

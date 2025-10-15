@@ -3,15 +3,16 @@
 - Releases since **1.2**: https://github.com/SamClassicPatch/SuperProject/releases
 - Releases before **1.2**: https://github.com/SamClassicPatch/GameExecutable/releases
 
-# 1.9 ~ 1.9.3 - "Taking Back Control"
+# 1.9 ~ 1.9.4 - "Taking Back Control"
 Improved support of game controllers using SDL, game controller input in menu & NETRICSA and some reworked game menu functionality.
 
 - Refactoring of the project that merges all code into a single repository.
-- Extended input functionality:
+- Extended input functionality via a new "Extended Input" extension:
   - Made **Mouse Button 4** and **Mouse Button 5** work properly.
   - Renamed all controller buttons & axes from generic joystick names to actions of an Xbox-like controller.
   - Allowed controller axes to be bound as regular buttons.
 - Aliased new `ocam_` commands using old `cam_` commands in Game library.
+- New system for taking global game screenshots akin to Steam with support of various file formats.
 - Added gameplay extension for toggling fast movement while holding a knife in Cooperative mode.
 - Replaced hardcoded "Video Options" & "Audio Options" menus with custom option configs.
   - Addition of custom screen resolutions using a list file.
@@ -22,10 +23,14 @@ Improved support of game controllers using SDL, game controller input in menu & 
 - Changes to option configs:
   - Added `BigFill` type to the `Slider:` property that creates big fill bars.
   - Added `Button` type for creating clickable buttons that recursively open another option config.
+  - Added `KeyBind` type for creating options for binding key identifiers.
   - Added `AutoValue:` property for automatic configuration of the option based on the specified variable.
   - Added `RealTime:` property for allowing config options to apply their values in real time.
   - Convenient drop-down lists for `Toggle` config options with more than 2 values (similar to Serious Sam HD).
+- Options for the observer camera and a "photo mode" button in the in-game pause menu.
+- Up to 17 custom level categories.
 - Allowed `ModelHolder2` entities to be visible at any distance by toggling their MIP fade-out using `gfx_bAdjustModelHolderMipFactor`.
+- Allowed customizing viewmodels more thoroughly and per separate weapon type.
 - Redesigned and rewritten API for modders.
 - Default control presets for game controllers in slots 1-4.
 - Fixes of old bugs:
@@ -33,15 +38,15 @@ Improved support of game controllers using SDL, game controller input in menu & 
   - Made the patch treat `ClassicsPatchMod` mod as vanilla game, like `SeriousSam`.
   - Prevented texture mapping on selected brush polygons resetting to the mapping of the first selected polygon in Serious Editor.
   - Fixed crashes from worlds that are prefixed with a number 1-15 in TSE without mounting TFE.
+  - Fixed choppy rendering of the menu, the console and NETRICSA from accumulating too much CPU time.
 - New "extension" plugins for decoupling optional patch functionality into separate plugins.
-- Separated new input functionality into a separate "Extended Input" extension.
-  - Replaced SDL2 library with SDL3.
-- Reworked and improved "World Converters" plugin.
+- Reworked and improved world converters.
 - Implemented Squirrel scripting language via a new "Scripting Engine" extension (unfinished experimental feature).
+- Fatal error upon starting Classics Patch on the incorrect game build.
 - Official support for Italian localization of the patch.
 
 # 1.8 - "Steamy Observation"
-Extended support of levels from **Revolution**, observer camera system, voting sysmem and extra features for Steam players.
+Extended support of levels from **Revolution**, observer camera system, voting system and extra features for Steam players.
 
 - Separate switches in the patch config for toggling mounting of each game directory.
 - Experimental command for automatically replacing missing resources with placeholders.
