@@ -1,5 +1,25 @@
 > Answers to frequently asked questions and notes about **Serious Sam Classics Patch**.
 
+# Table of Contents
+
+- [Which games are supported?](#which-games-are-supported)
+- [How to launch the game with the patch?](#how-to-launch-the-game-with-the-patch)
+- [How to uninstall the patch?](#how-to-uninstall-the-patch)
+- [I'm getting "Wrong CRC", "Invalid DIFF stream" and similar errors when connecting to any server!](#im-getting-wrong-crc-invalid-diff-stream-and-similar-errors-when-connecting-to-any-server)
+- [Does it fix issues with VSync, refresh rate and other graphical wackiness?](#does-it-fix-issues-with-vsync-refresh-rate-and-other-graphical-wackiness)
+- [I've installed one of the patch localizations but most text is still in English!](#ive-installed-one-of-the-patch-localizations-but-most-text-is-still-in-english)
+- [The patch supposedly fixed the "slowdown bug" but I'm still experiencing it. Why?](#the-patch-supposedly-fixed-the-slowdown-bug-but-im-still-experiencing-it-why)
+- [Why is The First Encounter campaign from Revolution and not from the original game?](#why-is-the-first-encounter-campaign-from-revolution-and-not-from-the-original-game)
+- [What is the "custom mod"?](#what-is-the-custom-mod)
+- [What are "Gameplay extensions"?](#what-are-gameplay-extensions)
+- [Why are there no new weapons or other features from Revolution?](#why-are-there-no-new-weapons-or-other-features-from-revolution)
+- [How to allow players with other versions of the patch (or without the patch) to join my patched server?](#how-to-allow-players-with-other-versions-of-the-patch-or-without-the-patch-to-join-my-patched-server)
+- [The blood is a different color now. Is this a bug?](#the-blood-is-a-different-color-now-is-this-a-bug)
+- [How to change player's field of view in multiplayer?](#how-to-change-players-field-of-view-in-multiplayer)
+- [Heads-up display is too big!](#heads-up-display-is-too-big)
+- [Why are there so many settings and commands? It's confusing!](#why-are-there-so-many-settings-and-commands-its-confusing)
+- [The game displays an error instead of starting!](#the-game-displays-an-error-instead-of-starting)
+
 ## Which games are supported?
 The patch supports all latest versions of Serious Sam games on Serious Engine 1:
 - **Serious Sam: The First Encounter v1.05** (including Steam and GOG versions)
@@ -124,7 +144,7 @@ Because **Serious Sam: Revolution** takes priority over **The First Encounter** 
 
 To solve this, unmount **Revolution** in config properties and restart the game. Workshop can remain mounted.
 
-Currently I don't know how to prioritize **The First Encounter** campaign over the **Revolution** one.
+Currently, I don't know how to prioritize **The First Encounter** campaign over the **Revolution** one.
 
 ## What is the "custom mod"?
 "Custom mod" is a term used for a set of libraries that come with the patch:

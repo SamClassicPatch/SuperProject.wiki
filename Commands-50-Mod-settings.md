@@ -5,8 +5,8 @@ These commands are usable in a special mod that comes with the patch. They can b
 
 # Visual options
 - `gam_strClassicsPatchTheme` - Path to the game theme config that needs to be loaded.
-  - `Scripts\\ClassicsPatch\\Themes\\01_TFE.ini` be default in **The First Encounter**
-  - `Scripts\\ClassicsPatch\\Themes\\03_TSE.ini` be default in **The Second Encounter**
+  - `Scripts\\ClassicsPatch\\Themes\\01_TFE.ini` by default in **The First Encounter**
+  - `Scripts\\ClassicsPatch\\Themes\\03_TSE.ini` by default in **The Second Encounter**
 - `gam_bShowPointerInBorderless` - Toggle display of game's mouse pointer in borderless window mode (ON by default).
 - `con_tmConsoleFade` - Animation speed for opening and closing the console (`0.5` by default).
 - `con_iBigFont` - Toggle bigger font in console that also scales with resolution (`0` by default).

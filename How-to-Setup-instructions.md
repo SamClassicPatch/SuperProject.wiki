@@ -1,5 +1,20 @@
 > Various things you may want to set up before playing the game.
 
+# Table of Contents
+
+- [Installation](#installation)
+- [Standalone binaries](#standalone-binaries)
+- [Configuration file](#configuration-file)
+  - [Config file rules](#config-file-rules)
+  - [Global properties](#global-properties)
+  - [The Second Encounter properties](#the-second-encounter-properties)
+  - [Steam properties](#steam-properties)
+- [Loading extra content](#loading-extra-content)
+  - [Loading The First Encounter content](#loading-the-first-encounter-content)
+  - [Loading Revolution content](#loading-revolution-content)
+- [Custom level categories](#custom-level-categories)
+- [Adding custom window resolutions](#adding-custom-window-resolutions)
+
 # Installation
 Simple installation process. To insure that you're installing a correct version of the patch for your game, remember that `TFE` and `TSE` stand for games (**The First Encounter** and **The Second Encounter** respectively), while `1.05` and `1.07` stand for engine versions.
 
