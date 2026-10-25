@@ -57,7 +57,7 @@ You can create special script modules full of functions that will be executed up
 Read about them on [this dedicated page](Scripting-Modules).
 
 ## Script data storage
-You can serialize custom data from scripts in order to save information between script uses. This can be facilitated by using the [`Core.LocalStorage`](Scripting-Core#core-localstorage) class.
+You can serialize custom data from scripts in order to save information between script uses. This can be facilitated by using the [`Core.LocalStorage`](Scripting-Core#corelocalstorage) class.
 
 All custom data is saved as JSON configs inside the `Data/ClassicsPatch/SquirrelLocalStorage/` directory within the game or the current mod (depending on the excluded directories for writing). For example, specifying the local storage `"MyScriptData"` will use the config at `Data/ClassicsPatch/SquirrelLocalStorage/MyScriptData.json` file path regardless of the running script.
 

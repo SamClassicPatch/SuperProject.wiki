@@ -127,7 +127,7 @@ Events that execute upon certain network packets received by the currently runni
 > These player actions are sent every single simulation tick regardless of whether the player applied any input or not. This may be used in order to execute specific actions on player's behalf, such as make them walk in some direction or fire a weapon without them ever perfoming those actions themselves.
 
 > [!CAUTION]
-> Player actions maybe be sent multiple times at once, each one using a different `resent` index. If you intend on executing singular actions upon specific player actions (such as sending packets for modifying entities), make sure to always check for `resent` index of `-1` and exiting the function if it's not equal to it!
+> Player actions may be sent multiple times at once, each one using a different `resent` index. If you intend on executing singular actions upon specific player actions (such as sending packets for modifying entities), make sure to always check for `resent` index of `-1` and exiting the function if it's not equal to it!
 
 **Arguments:**
 - `client` - Index of the client that sent the player action.
@@ -372,6 +372,22 @@ Event codes that may be passed to `OnSendGenericEvent()` or `OnReceiveGenericEve
 
 | Event code (`event`) | Arguments array (`args`) | Argument types |
 | -------------------- | ------------------------ | -------------- |
+| `EVENTCODE.EInternal`               | `[]` | None |
+| `EVENTCODE.EVoid`                   | `[]` | None |
+| `EVENTCODE.EReturn`                 | `[]` | None |
+| `EVENTCODE.EBegin`                  | `[]` | None |
+| `EVENTCODE.ETimer`                  | `[]` | None |
+| `EVENTCODE.ETouch`                  | `[other, this_moved, collision]` | `CEntityPointer`, `bool`, `FLOATplane3D` |
+| `EVENTCODE.EPass`                   | `[other, this_moved]` | `CEntityPointer`, `bool` |
+| `EVENTCODE.EBlock`                  | `[other, collision]` | `CEntityPointer`, `FLOATplane3D` |
+| `EVENTCODE.EWouldFall`              | `[]` | None |
+| `EVENTCODE.ETeleport`               | `[]` | None |
+| `EVENTCODE.EPreLevelChange`         | `[user_data]` | `integer` |
+| `EVENTCODE.EPostLevelChange`        | `[user_data]` | `integer` |
+| `EVENTCODE.EFirstWorldBase`         | `[]` | None |
+| `EVENTCODE.EDamage`                 | `[inflictor, direction, hit_point, damage, damage_type]` | `CEntityPointer`, `FLOAT3D`, `FLOAT3D`, `float`, `integer` (`DMT` enum) |
+| `EVENTCODE.EDeath`                  | `[inflictor, direction, hit_point, damage, damage_type]` | `CEntityPointer`, `FLOAT3D`, `FLOAT3D`, `float`, `integer` (`DMT` enum) |
+| `EVENTCODE.ETakingBreath`           | `[breath_delay]` | `float` |
 | `EVENTCODE.EActivate`               | `[]` | None |
 | `EVENTCODE.EDeactivate`             | `[]` | None |
 | `EVENTCODE.EEnvironmentStart`       | `[]` | None |
