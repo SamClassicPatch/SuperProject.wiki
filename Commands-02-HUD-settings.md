@@ -10,6 +10,7 @@
 > [!TIP]
 > - If not using Advanced HUD in place of the vanilla interface, the value of `0.75` works nicely for 16:9 resolutions, otherwise the interface from Advanced HUD scales evenly across any aspect ratio.
 > - If using Advanced HUD, the value range of the command is increased to `0.05` - `2.0` from the vanilla `0.5` - `1.2`.
+- `ahud_fTextScaling` - Resize all text on the interface (`1.0` by default).
 - `hud_fOpacity` - Vanilla command for adjusting the opacity percentage of the entire interface (`0.9` by default).
 - `ahud_iScreenEdgeX` - Set offset from horizontal edges of the screen (`5` by default).
 - `ahud_iScreenEdgeY` - Set offset from vertical edges of the screen (`5` by default).

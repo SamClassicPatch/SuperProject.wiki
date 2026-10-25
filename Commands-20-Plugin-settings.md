@@ -71,17 +71,30 @@ If a command specifies a numerical range at the end, it means that the actual co
 - `sutl_fEnemyMultiplier` - Multiply amount of enemies from enemy spawners (`1.0` by default).
 - `sutl_bMaxAmmo` - Give maximum amount of ammo on start (OFF by default).
 - `sutl_iGiveWeapon<0 - 30>` - Give out (`1`) or take away (`0`) a specific weapon on start (`-1` - ignored by default).
+  - Example: `sutl_iGiveWeapon7 = 0` - Take away Minigun on all Player Start markers regardless of whether the level is supposed to give it.
+  - Example: `sutl_iGiveWeapon13 = 1` - Give Sniper on all Player Start markers regardless of whether the level isn't supposed to give it.
 
 ### Item settings
-- `sutl_iWeaponType<0 - 30>` - Replace specific weapon item type with another type or remove it using `-1` (`-100` - ignored by default).
-- `sutl_iAmmoType<0 - 30>` - Replace specific ammo item type with another type or remove it using `-1` (`-100` - ignored by default).
-- `sutl_iHealthType<0 - 14>` - Replace specific health item type with another type or remove it using `-1` (`-100` - ignored by default).
-- `sutl_iArmorType<0 - 14>` - Replace specific armor item type with another type or remove it using `-1` (`-100` - ignored by default).
-- `sutl_iPowerUpType<0 - 14>` - Replace specific power up item type with another type or remove it using `-1` (`-100` - ignored by default).
 - `sutl_iReplaceWeapons` - Replace all weapon items (that haven't been specifically replaced) with a certain type (`-1` - ignored by default).
+  - Example: `sutl_iReplaceWeapons = 5` - Replace all weapon items with Minigun.
 - `sutl_iReplaceAmmo` - Replace all ammo items (that haven't been specifically replaced) with a certain type (`-1` - ignored by default).
+  - Example: `sutl_iReplaceAmmo = 2` - Replace all ammo items with Bullets.
 - `sutl_iReplaceHealth` - Replace all health items (that haven't been specifically replaced) with a certain type (`-1` - ignored by default).
+  - Example: `sutl_iReplaceHealth = 0` - Replace all health items with Pills (+1).
 - `sutl_iReplaceArmor` - Replace all armor items (that haven't been specifically replaced) with a certain type (`-1` - ignored by default).
+  - Example: `sutl_iReplaceArmor = 0` - Replace all health items with Shards (+1).
+
+### Per item type settings
+- `sutl_iWeaponType<0 - 30>` - Replace specific weapon item type with another type or remove it using `-1` (`-100` - ignored by default).
+  - Example: `sutl_iWeaponType8 = 3` - Replace all Sniper weapon items with Double Shotgun weapon items.
+- `sutl_iAmmoType<0 - 30>` - Replace specific ammo item type with another type or remove it using `-1` (`-100` - ignored by default).
+  - Example: `sutl_iAmmoType7 = 5` - Replace all Cannon Balls ammo items with Electricity ammo items.
+- `sutl_iHealthType<0 - 14>` - Replace specific health item type with another type or remove it using `-1` (`-100` - ignored by default).
+  - Example: `sutl_iHealthType1 = 2` - Replace all Small health (+10) with Medium health (+25).
+- `sutl_iArmorType<0 - 14>` - Replace specific armor item type with another type or remove it using `-1` (`-100` - ignored by default).
+  - Example: `sutl_iArmorType4 = 3` - Replace all Super armor (+200) with Strong armor (+100).
+- `sutl_iPowerUpType<0 - 14>` - Replace specific power up item type with another type or remove it using `-1` (`-100` - ignored by default).
+  - Example: `sutl_iPowerUpType1 = -1` - Remove all Invulnerability power ups.
 
 ### Sandbox commands (not multiplayer synchronized!)
 These commands can be scheduled before the game starts (before loading in the world for dedicated servers) or executed during the game by the server client.

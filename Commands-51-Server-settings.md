@@ -22,6 +22,9 @@
 > This feature isn't the most efficient and may slow down the server by sending packets with a considerable delay under certain conditions.
 > Due to engine limitations, if server saves a map with GUID masking on, reconnecting players will not be attached to their dummy player entities and will instead spawn as if they connected for the first time.
 - `ser_bReportSyncBadToClients` - Notify clients about bad syncs whenever their game state doesn't sync with the server (OFF by default).
+- `ser_bInitialCRCCheck` - Whether to perform the initial CRC check of specific game resources on the client's side. If the value mismatches, the client gets disconnected with the "Wrong CRC check" error (ON by default).
+> [!IMPORTANT]
+> You should always keep this setting enabled in order to prevent potential desynchronizations and client kicks during the game unless you are absolutely sure that the resources of the client match the server. Sometimes the CRC check may fail, even if the files are the same, particularly when the client's `Data/NoCRC.lst` file mismatches the one on the server (or when this file is entirely missing on either side).
 - `ser_bForbidVanilla` - Make the server exclusive to clients with the patch for better compatibility (OFF by default).
 > [!NOTE]
 > All clients should have the same version of the patch as the server in order to connect. If the client does not have the patch or has a different version of it, they will be prompted to download it.
@@ -66,5 +69,29 @@ Extra commands for gameplay customization can be found under the [**Server Utili
 # Extra commands
 Relevant functionality that isn't usable or configurable via these options.
 
+- `ded_iColoredText` - Allows printing text in the log of a dedicated server application with full RGB colors, if supported by Windows terminal (`2` by default):
+  - `0` - Vanilla behavior (decoration tags inserted in the log)
+    - Example: `^c00007fHello` becomes `^c00007fHello` (printed with the color tag as part of the text)
+  - `1` - Removes all decorations from the log
+    - Example: `^c00007fHello` becomes `Hello` (printed with the default terminal color)
+  - `2` - Same as `1` but applies colors from any color tags to the terminal text
+    - Example: `^c00007fHello` becomes `Hello` (printed in dark blue)
+  - `3` - Same as `2` but also makes the background color of the terminal text white or black depending on whether the foreground (text) color is too dark
+    - Example: `^c00007fHello` becomes `Hello` (printed in dark blue on white background)
 - `ser_iMaxPlayersPerClient` - Forbid clients from joining the server if they exceed this amount of local players (`4` by default).
   - `1` - Clients cannot join in split-screen mode at all.
+- `ser_iChatCommandColor` - Primary color and transparency (as `0xRRGGBBAA`) for output from various chat commands (`0xFFDF00FF` by default).
+- `ser_iChatCommandColor2` - Secondary color and transparency (as `0xRRGGBBAA`) for output from various chat commands (`0xFF5F3FFF` by default).
+
+## Client log
+- `ser_bAutoSaveClientLog` - Auto-save the client log on disk after the end of each game to preserve its data between the game sessions (OFF by default).
+- `ClientLog(INDEX, INDEX)` - Display log of clients that have ever joined the server by their client identity index. These indices are used in other commands.
+  - The first index is used for displaying information about a specific client identity (starting from `0`).
+  - The second index is used for displaying information about a specific character of a specific client identity (starting from `1`).
+- `ClientLogDelete(INDEX, INDEX)` - Delete client identity (starting from `0`) from the log altogether (if character index is `-1`) or only a specific character (starting from `1`).
+- `ClientLogSave()` - Manually resave client log into the file after modifying it (done automatically after stopping any launched game).
+- `ClientLogLoad()` - Manually reload client log from the file (for undoing any modifications since launching the game).
+- `ClientLogBan(INDEX, FLOAT)` - Ban all clients under a specific identity index (starting from `0`) for a specific amount of time (in seconds). If the time is set to less than `0`, then an indefinite time is set.
+- `ClientLogMute(INDEX, FLOAT)` - Mute all clients under a specific identity index (starting from `0`) for a specific amount of time (in seconds). If the time is set to less than `0`, then an indefinite time is set.
+- `ClientLogAddHost(INDEX, CTString)` - Add a new address to a specific identity index (host name or an IP address formatted as `1.2.3.4`).
+- `ClientLogRemoveHost(INDEX, CTString)` - Remove an existing address from a specific identity index (host name or an IP address formatted as `1.2.3.4`).

@@ -13,7 +13,7 @@
 - [What is the "custom mod"?](#what-is-the-custom-mod)
 - [What are "Gameplay extensions"?](#what-are-gameplay-extensions)
 - [Why are there no new weapons or other features from Revolution?](#why-are-there-no-new-weapons-or-other-features-from-revolution)
-- [How to allow players with other versions of the patch (or without the patch) to join my patched server?](#how-to-allow-players-with-other-versions-of-the-patch-or-without-the-patch-to-join-my-patched-server)
+- [How to make the patched server compatible with all clients?](#how-to-make-the-patched-server-compatible-with-all-clients)
 - [The blood is a different color now. Is this a bug?](#the-blood-is-a-different-color-now-is-this-a-bug)
 - [How to change player's field of view in multiplayer?](#how-to-change-players-field-of-view-in-multiplayer)
 - [Heads-up display is too big!](#heads-up-display-is-too-big)
@@ -121,6 +121,8 @@ If you keep getting errors on connection and somehow don't have this file in you
 *.mp3
 ```
 
+Another solution is to disable the `ser_bInitialCRCCheck` command on the server (`ser_bInitialCRCCheck = 0;`) to bypass the "Wrong CRC check" error entirely. But you should only do it when you are **absolutely sure** that the resources between the server and all of the clients are exactly the same to avoid potential desynchronizations during the game!
+
 ## Does it fix issues with VSync, refresh rate and other graphical wackiness?
 Unforunately, no. These issues arise from something deep inside the engine itself. And even if it's somehow possible to fix them from the outside, it will require too much effort. Plus, I'm no expert in this field.
 
@@ -172,16 +174,23 @@ Ideally, I would love to create another mod that comes with the patch that adds 
 
 Ultimately, this patch isn't meant to completely replace **Serious Sam Revolution** but rather simply improve the original classic versions.
 
-## How to allow players with other versions of the patch (or without the patch) to join my patched server?
-Go to "Server options" menu before starting your server and configure your server to be vanilla compatible:
-- "Server options" section -> set "Forbid vanilla clients" to "No"
-- "Gameplay extensions" section -> set "Enable extensions" to "No"
+## How to make the patched server compatible with all clients?
+If you wish to configure your server to be compatible with vanilla clients or clients on different versions of Classics Patch, follow the instructions here.
 
-Equivalent commands for a dedicated server config:
+### In-game servers
+Go to "Server options" menu before starting the game and change the following settings:
+- "**Server options**" section -> set "**Forbid vanilla clients**" to "**No**"
+- "**Gameplay extensions**" section -> set "**Enable extensions**" to "**No**"
+
+### Dedicated servers
+Add the following commands to your dedicated server config:
 ```
 ser_bForbidVanilla = 0;
 gex_bEnable = 0;
 ```
+
+> [!TIP]
+> These commands are also applicable to in-game servers if you enter them in the console instead of changing the server settings through the menus.
 
 ## The blood is a different color now. Is this a bug?
 No, it's not a bug. It's a feature that is triggered during specific "seasonal events". The game displays a one-time notification for any new event whenever it starts.
@@ -190,7 +199,7 @@ If you do not wish to partake in these events (which were mainly created for fun
 - Disable automatic colorization of blood and gibs during the events: `gam_iCustomBloodTheme = 1`
 - Disable seasonal events altogether (requires game restart): `cfg_iForceSeasonalEvent = 0`
 
-Both of these commands can be toggled using existing settings under the **Classics Patch** options menu.
+Both of these commands can be toggled using existing settings under the **CLASSICS PATCH** options menu.
 
 ## How to change player's field of view in multiplayer?
 If you wish to change player's FOV in any gamemode, you can use new `sam_fCustomFOV` and `sam_fThirdPersonFOV` commands instead of `plr_fFOV`.
@@ -201,11 +210,20 @@ These commands have a smaller FOV range than the vanilla command, so if you stil
 If HUD elements seem too big and overlap with other elements, consider scaling the HUD down using the `hud_fScaling` command. The value of `0.75` is usually good enough, even for 21:9 resolutions.
 
 ## Why are there so many settings and commands? It's confusing!
-I want to give players as much freedom to customize their game and experience as possible. You don't have to use every single command. If you don't need extended customization of the patch, you can use quick setup scripts under **Options** -> **Execute Addon** in-game.
+I want to give players as much freedom to customize their game and experience as possible. You don't have to use every single command. If you don't need extended customization of the patch, you can use quick setup scripts under **OPTIONS** -> **EXECUTE ADDON** in-game.
 
 This is what happens when a programmer does UI/UX design.
 
 ## The game displays an error instead of starting!
+
+### Steam error
+If you get an error related to Steam, this may be because you don't own the respective Serious Sam game on your account. For example, this may occur if you decide to install the patch on a CD version or a GOG version of the game while still having Steam installed without owning the game on it.
+
+There are two ways so solve this issue:
+1. Open the patch config located at `Data/ClassicsPatch/Config.ini` and set the following flag under the `[Steam]` section: `Enable = 0`
+2. Delete `steam_api.dll` from the Bin folder altogether to prevent the patch from attempting to hook up Steam.
+
+### Patcher error
 If you get an error that says something along the lines of *"Cannot set function patch..."* upon game start, first make sure that you've installed the patch for the right game version. You can see the engine version of the game in the top right corner in the main menu (typically `v1.05` or `v1.07`).
 
 There are a couple of things you can try to solve it:

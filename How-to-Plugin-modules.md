@@ -13,7 +13,7 @@ Plugins can be separated into two distinct categories:
 1. **Standalone plugins** - Smaller scale plugins that typically add new features that are managed by the plugin itself.  
 For example: new HUD interface or custom server gamemodes.
 2. **Classics Patch extensions** - Heavier plugins that work hand in hand with the patch or even the engine itself. These plugins may be explicitly used by the patch to extend certain functionality instead of letting the plugin do everything on its own.  
-For example: full support of modern controllers or a new sound API (if you're brave enough to code such a thing).
+For example: full support of modern controllers or a new sound API (if you're brave enough to code such a thing).
 
 # Plugin registration
 
@@ -49,13 +49,237 @@ CLASSICSPATCH_DEFINE_EXTENSION(
 If you're creating an extension, you may add extra features to it to allow other code to communicate or interact with it.
 
 ### Extension module handle
-\<placeholder\>
+In order for the extension to interact with itself, it should be aware of where it's located. This can be facilitated by defining a handle to itself that will be filled by Classics Patch upon loading the plugin.
+
+Simply add this line once anywhere in global scope (e.g. after metadata definition):
+```cpp
+CLASSICSPATCH_DEFINE_EXTENSION_HANDLE;
+```
+
+Then, whenever the extension needs to refer to itself, it can do so by utilizing the `EXTENSIONMODULE_LOCALHANDLE` macro to retrieve a handle to itself as `HPatchPlugin`.
+
+For example, this is how extension properties may be set or how extension signals may be called within any of the functions:
+```cpp
+// Set new value to an extension property
+ClassicsExtensions_SetFloat(EXTENSIONMODULE_LOCALHANDLE, "my_float_extension_property", 1.0f);
+
+// Execute an extension signal with no return value and no arguments
+ClassicsExtensions_CallSignal(EXTENSIONMODULE_LOCALHANDLE, "my_extension_signal", NULL, NULL);
+```
 
 ### Extension properties
-\<placeholder\>
+Extensions may define specific properties that can be modified by external code or used to retrieve certain information from the extension that it sets into them.
+
+To define extension properties, you need to create a list of values in global scope inside a special block. Each property is defined by the `ExtensionProp_t` structure that takes the name of the property and a default value that also determines its type.
+
+Supported C++ types are: `bool`, `int`, `float`, `double`, `const char *`, `void *`.
+
+```cpp
+// Define some extension properties
+CLASSICSPATCH_EXTENSION_PROPS_BEGIN {
+  ExtensionProp_t("flag", true), // Registers a 'bool' property
+  ExtensionProp_t("amount", 10), // Registers an 'int' property
+  ExtensionProp_t("fraction", 0.5f), // Registers a 'float' property
+  ExtensionProp_t("test", "Hello, world!"), // Registers a 'const char *' property
+} CLASSICSPATCH_EXTENSION_PROPS_END;
+```
+
+After that, the array of properties may be optionally accessed within the extension code by using the `EXTENSIONMODULE_PROPSARRAY` and `EXTENSIONMODULE_PROPSCOUNT` macros for the array of `ExtensionProp_t` and the amount of them, respectively:
+```cpp
+ExtensionProp_t *aProps = EXTENSIONMODULE_PROPSARRAY;
+size_t ctPropsInArray = EXTENSIONMODULE_PROPSCOUNT;
+```
+
+Then, after the properties are defined, they may be accessed by the extension itself or by any external code that interacts with the extension by using extension property references:
+```cpp
+// Using 'static' allows to define a permanent reference that only looks up the property once
+static ExtensionPropRef_t<bool> propref(hExtension, "flag");
+
+// Same reference that also looks up the extension in place by its identifier from metadata instead of using a direct handle to it
+static ExtensionPropRef_t<bool> propref("PATCH_EXT_example", "flag");
+```
+
+Additionally, the reference may be substituted with another property at any given moment by using the `SetupReference()` method, as long as the type of another property matches:
+```cpp
+static ExtensionPropRef_t<int> propref("PATCH_EXT_example", "amount");
+propref.SetupReference(hExtension, "different_amount"); // 'int' property must exist under this name
+```
+
+Finally, you can use there property references to retrieve values from properties or set new ones, like this:
+```cpp
+static ExtensionPropRef_t<const char *> propref("PATCH_EXT_example", "test");
+
+// Get existing string value from the property reference
+const char *strValue = NULL;
+bool bRetrieved = propref.GetValue(&strValue);
+
+// String value has been retrieved and it's not NULL
+if (bRetrieved && strValue != NULL) {
+  // ... use strValue ...
+}
+
+// Set new string value to the property reference
+if (propref.SetValue("Goodbye!")) {
+  // ... new value has been set ...
+}
+```
+
+Alternatively, you can use any of the following functions to quickly get and set property values without relying on property references:
+```cpp
+bool bRetrieved;
+
+// Get boolean value
+bool bValue;
+bRetrieved = ClassicsExtensions_GetBool(hExtension, "bool_property", &bValue);
+// Get integer value
+int iValue;
+bRetrieved = ClassicsExtensions_GetInt(hExtension, "int_property", &iValue);
+// Get float value
+float fValue;
+bRetrieved = ClassicsExtensions_GetFloat(hExtension, "float_property", &fValue);
+// Get double value
+double dValue;
+bRetrieved = ClassicsExtensions_GetDouble(hExtension, "double_property", &dValue);
+// Get string value (may be NULL)
+const char *strValue;
+bRetrieved = ClassicsExtensions_GetString(hExtension, "string_property", &strValue);
+// Get other data (may be NULL)
+void *pValue;
+bRetrieved = ClassicsExtensions_GetData(hExtension, "any_data_property", &pValue);
+
+
+bool bSet;
+
+// Set new boolean value
+bSet = ClassicsExtensions_SetBool(hExtension, "bool_property", true);
+// Set new integer value
+bSet = ClassicsExtensions_SetInt(hExtension, "int_property", 20);
+// Set new float value
+bSet = ClassicsExtensions_SetFloat(hExtension, "float_property", 0.5);
+// Set new double value
+bSet = ClassicsExtensions_SetDouble(hExtension, "double_property", 1e9);
+// Set new string value
+bSet = ClassicsExtensions_SetString(hExtension, "string_property", "Hello");
+// Set new data
+bSet = ClassicsExtensions_SetData(hExtension, "any_data_property", (void *)pMyData);
+```
 
 ### Extension signals
-\<placeholder\>
+Similarly to properties, extensions may also define specific signals that can be called by external code in order to execute specific extension functionality.
+
+This may include modification/retrieval of values of any type instead of relying on extension properties, albeit it might not be as straightforward.
+
+To define extension signals, you need to create a list of values in global scope inside a special block. Each signal is defined by the `ExtensionSignal_t` structure. But, unlike properties, it may use a simpler syntax of simply putting all field values inside the `{}` block. Signals are defined by a signal name followed by a pointer to the signal function with a function prototype defined by the `FExtensionSignal` type.
+
+```cpp
+// Custom data that may be passed through a void pointer
+struct MyData {
+  INDEX iNumber;
+  CTString str;
+};
+
+// Signal functions that may optionally return some integer value
+int PATCH_CALLTYPE SignalWithoutArgs(void *); // Argument value can be ignored
+int PATCH_CALLTYPE SignalWithInt(void *piNumber); // Argument should be cast to 'int *' inside
+int PATCH_CALLTYPE SignalWithCustomData(void *pMyData); // Argument should be cast to 'MyData *' inside
+
+// Define some extension signals
+CLASSICSPATCH_EXTENSION_SIGNALS_BEGIN {
+  { "Execute",  &SignalWithoutArgs },    // Arg ptr : NULL
+  { "PassInt",  &SignalWithInt },        // Arg ptr : int
+  { "PassData", &SignalWithCustomData }, // Arg ptr : MyData
+} CLASSICSPATCH_EXTENSION_SIGNALS_END;
+```
+
+After that, the array of signals may be optionally accessed within the extension code by using the `EXTENSIONMODULE_SIGNALARRAY` and `EXTENSIONMODULE_SIGNALCOUNT` macros for the array of `ExtensionSignal_t` and the amount of them, respectively:
+```cpp
+ExtensionSignal_t *aSignals = EXTENSIONMODULE_SIGNALARRAY;
+size_t ctSignalsInArray = EXTENSIONMODULE_SIGNALCOUNT;
+```
+
+Signal function examples:
+```cpp
+int SignalWithoutArgs(void *) {
+  // List existing signals
+  for (size_t i = 0; i < EXTENSIONMODULE_SIGNALCOUNT; i++) {
+    CPrintF("- %s\n", EXTENSIONMODULE_SIGNALARRAY[i].m_strSignal);
+  }
+  return 0;
+};
+
+
+int SignalWithInt(void *piNumber) {
+  // No number passed
+  if (piNumber == NULL) return 0;
+  // Cast to an integer and return it
+  return *(int *)piNumber;
+};
+
+
+int SignalWithCustomData(void *pMyData) {
+  // No data passed
+  if (pMyData == NULL) return FALSE;
+
+  // Modify passed data
+  MyData &data = *(MyData *)pMyData;
+  data.iNumber = 0;
+  data.str = "OFF";
+
+  return TRUE;
+};
+```
+
+There are two ways to call the extension signals:
+- Retrieving a pointer to the signal function and calling it manually using `ClassicsExtensions_FindSignal()`
+- Calling the signal directly with appropriate arguments using `ClassicsExtensions_CallSignal()`
+
+Finding and executing the signal function:
+```cpp
+static HPatchPlugin hExtension = ClassicsExtensions_GetExtensionByName("PATCH_EXT_example");
+
+// Find a signal in the specified extension
+FExtensionSignal pSignalWithoutArgs = ClassicsExtensions_FindSignal(hExtension, "Execute");
+
+if (pSignalWithoutArgs != NULL) {
+  // Execute it with no arguments and discard the return value
+  pSignalWithoutArgs(NULL);
+}
+
+// Find a different signal in the specified extension
+FExtensionSignal pSignalWithInt = ClassicsExtensions_FindSignal(hExtension, "PassInt");
+
+if (pSignalWithInt != NULL) {
+  // Execute it with an integer argument and remember the return value
+  int iArgument = -1;
+  int iReturn = pSignalWithInt(&iArgument);
+}
+```
+
+Calling the signal directly:
+```cpp
+static HPatchPlugin hExtension = ClassicsExtensions_GetExtensionByName("PATCH_EXT_example");
+int iReturnValue;
+bool bSignalCalled;
+
+// Call signal with 'int' argument and remember its return value
+int iArgument = 123;
+bSignalCalled = ClassicsExtensions_CallSignal(hExtension, "PassInt", &iReturnValue, &iArgument);
+
+if (bSignalCalled) {
+  // 'iReturnValue' should be equal to the same value as 'iArgument' as per the signal function example
+}
+
+// Call signal with 'MyData' argument and discard its return value
+MyData dataArgument;
+dataArgument.iNumber = 255;
+dataArgument.str = "ON";
+
+bSignalCalled = ClassicsExtensions_CallSignal(hExtension, "PassData", NULL, &dataArgument);
+
+if (bSignalCalled) {
+  // The contents of 'dataArgument' may be modified after calling the signal
+}
+```
 
 ## Plugin initialization and cleanup
 Plugin entry point and cleanup are defined using two macros that declare special functions with appropriate names and calling conventions: `CLASSICSPATCH_PLUGIN_STARTUP` and `CLASSICSPATCH_PLUGIN_SHUTDOWN`.

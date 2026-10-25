@@ -3,6 +3,35 @@
 - Releases since **1.2**: https://github.com/SamClassicPatch/SuperProject/releases
 - Releases before **1.2**: https://github.com/SamClassicPatch/GameExecutable/releases
 
+# 1.10 - "Squirrel Caught in 4K"
+Finished support of Squirrel scripts, reworked and improved observer camera, improved logging & chat commands, fixed various visual issues via custom mod.
+
+- Fully implemented all of the planned interfaces for Squirrel scripts that can now be used for implementing server-side gamemodes, plugins, chat commands, tools and other features.
+- Properly fixed texture wrapping on SKA models in fog/haze; fixed fog & light colors on SKA models ignoring hue shift & saturation.
+- Implemented timestamps for the messages in the console and the log file via `con_bLogTimestamps`.
+- Added a built-in `help` chat command for displaying a list of available commands; beautified the output of built-in chat commands.
+- Added support for colored text in the log of the dedicated server application via `ded_iColoredText`.
+- Made dedicated server application output all text with the correct encoding based on the current system locale.
+- Added `ser_bInitialCRCCheck` command bypassing the potential "Wrong CRC check" error on client connection.
+- Fixed environment particles (grass, rain, snow) and lens flares not appearing in screenshots made via photo mode.
+- Redesigned observer camera information screen to be more user-friendly.
+- Added toggleable "rule of thirds" grid with a crosshair in the middle to the photo mode.
+- Added "orbiting" mode to player focusing instead of simply locking the camera angle onto them while flying after them.
+- Added player posing mode to photo mode for customizing the pose of the current player with ability to define custom poses and held items.
+- Allowed customizing different menu fonts and the textures of the game logo in the main menu via game themes.
+- Fixed flare rendering on weapon viewmodels to be updated per game tick instead of per frame.
+- Made sharp turning work on the third person view and made third person view camera position be calculated in real time.
+- Fixed slight view bobbing disappearing while sharp turning is turned on, including wobbling while swimming.
+- Added "Customize game" button to the split screen setup menu akin to the one on the difficulty selection screen in singleplayer.
+- Added toggleable "Tip of the day" button to the main menu that displays one of the predefined tips and fun facts about Classics Patch every day.
+- Implemented an experimental workaround for enlarging text font in NETRICSA across any mod, similarly to the custom mod.
+- Added a string field for filtering demos, saves, controls and other entries by name similar to the existing level filtering.
+- Allowed pausing/unpausing demo playback on the same pause key as for the game.
+- Added extra scripts to the "Execute Addon" menu for quick setup of the game client for playing specific game content (game mounts and gameplay extensions).
+- Added `ahud_fTextScaling` command for resizing all HUD text in Advanced HUD.
+- Made player tags correctly follow player predictions instead of lagging behind them.
+- Forked [**Serious Editor EX / Serious Modeler EX**](https://github.com/SeriousAlexej/Serious-Engine) to make it compatible with Classics Patch starting from version 1.10.
+
 # 1.9 ~ 1.9.4 - "Taking Back Control"
 Improved support of game controllers using SDL, game controller input in menu & NETRICSA and some reworked game menu functionality.
 

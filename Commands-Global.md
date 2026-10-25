@@ -77,14 +77,6 @@ Commands that can be used in the dedicated server application from **Classics Pa
 
 - `ded_strForceLevelChange` - Forcefully changes level of the current round for a dedicated server to the specified world file. Similar to `RestartGame()` but without advancing the round.
 
-# Client log
-- `ClientLog(INDEX, INDEX)` - Display log of clients that have ever joined the server by their client identity index. These indices are used in other commands.
-  - The first index is used for displaying information about a specific client identity (starting from `0`).
-  - The second index is used for displaying information about a specific character of a specific client identity (starting from `1`).
-- `ClientLogDelete(INDEX, INDEX)` - Delete client identity (starting from `0`) from the log altogether (if character index is `-1`) or only a specific character (starting from `1`).
-- `ClientLogSave()` - Manually resave client log into the file after modifying it (done automatically after stopping any launched game).
-- `ClientLogLoad()` - Manually reload client log from the file (for undoing any modifications since launching the game).
-
 # Hidden commands
 These commands are not marked with a "user" flag, meaning that autocompletion will not work on them and they won't be publicly listed. To call them, you have to type them in full on your own.
 
@@ -98,3 +90,4 @@ The reason why they're hidden is so normal users don't accidentally call them be
   - Example: `DisablePatch(0)` - Removes patch under the first index.
 - `GetFuncPatch(CTString)` - Retrieves index of a function patch by its assigned name for use in `EnablePatch()` and `DisablePatch()`.
   - Example: `DisablePatch(GetFuncPatch("CDrawPort::BlendScreen()"))` - Disables patch that controls red screen on damage.
+- `sam_iCurrentTOTD` - Tip from the list to display when pressing "Tip of the day!" button in the main menu. Resets to a specific tip based on the current day when set to `-1`. "Next tip" button advances this value by 1 and wraps the value around using the amount of available tips.

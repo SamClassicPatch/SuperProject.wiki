@@ -22,6 +22,7 @@ Special commands for dynamically toggling Steam features. These can be found und
 - `axs_bRedScreenOnDamage` - Toggle screen reddening upon taking damage (ON by default).
 > [!IMPORTANT]
 > This functionality is part of the **Accessibility** plugin and will not work if the plugin isn't loaded.
+- `cmp_bBigFont` - Toggle bigger font in NETRICSA across any mod, including vanilla game without custom mod (ON by default).
 - `gam_bAutoUpdateShadows` - Automatically update shadow maps upon loading into games or playing demos (ON by default).
   - Useful for fixing broken shadows in certain cases but may introduce a momentary lag.
 

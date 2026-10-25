@@ -21,8 +21,9 @@ You need to export certain classes and functions from the engine in order to let
 The steps described here aren't the most clean or convenient ways of doing things, but they are the easiest.
 
 **Global symbols to export:**
-- Classes: `CActionBuffer`, `CPlayerTarget`, `CSessionSocketParams`, `CSessionSocket`
+- Classes: `CActionBuffer`, `CPlayerTarget`, `CRenderer`, `CSessionSocketParams`, `CSessionSocket`
 - Filesystem functionality: `InitStreams()`, `_azeFiles`, `_azhHandles`, `_afnmArchives`, `zip_csLock`
+- Console functionality: `con_bCapture`, `con_strCapture`
 
 **Class methods to export:**
 - `CNetworkMessage &CPlayerCharacter::operator<<(CNetworkMessage &, CPlayerCharacter &)`
@@ -61,6 +62,14 @@ CTCriticalSection zip_csLock;
 ```
 
 ---
+Insert `ENGINE_API` in the beginning of these lines.
+> [`Engine/Base/Console.cpp` @ line 32-33](https://github.com/Croteam-official/Serious-Engine/blob/b408e88a16fd01aa1cfd0e0a999c86c2c1437c9e/Sources/Engine/Base/Console.cpp#L32-L33)
+```cpp
+extern BOOL con_bCapture = FALSE;
+extern CTString con_strCapture = "";
+```
+
+---
 Insert `ENGINE_API` in the beginning of these lines inside the `CPlayerCharacter` class definition.
 > [`Engine/Entities/PlayerCharacter.h` @ line 73-74](https://github.com/Croteam-official/Serious-Engine/blob/b408e88a16fd01aa1cfd0e0a999c86c2c1437c9e/Sources/Engine/Entities/PlayerCharacter.h#L73-L74)
 ```cpp
@@ -80,7 +89,7 @@ friend CTStream &operator>>(CTStream &strm, CPlayerAction &pa);
 ```
 
 ---
-Export `CActionBuffer` class by adding `ENGINE_API` to its declaration.
+Export `CActionBuffer` class by adding `ENGINE_API` to its declaration.
 > [`Engine/Network/ActionBuffer.h` @ line 25](https://github.com/Croteam-official/Serious-Engine/blob/b408e88a16fd01aa1cfd0e0a999c86c2c1437c9e/Sources/Engine/Network/ActionBuffer.h#L25)
 ```cpp
 // buffer of player actions, sorted by time of arrival
@@ -95,6 +104,16 @@ Export `CPlayerTarget` class by adding `ENGINE_API` to its declaration.
  * Player target, located in each session state; receiving actions
  */
 class ENGINE_API CPlayerTarget {
+```
+
+---
+Export `CRenderer` class by adding `ENGINE_API` to its declaration.
+> [`Engine/Rendering/Render_internal.h` @ line 274](https://github.com/Croteam-official/Serious-Engine/blob/b408e88a16fd01aa1cfd0e0a999c86c2c1437c9e/Sources/Engine/Rendering/Render_internal.h#L274)
+```cpp
+/*
+ * Object that performs rendering of a scene as seen by an entity.
+ */
+class ENGINE_API CRenderer {
 ```
 
 ---

@@ -74,7 +74,7 @@ if (ClassicsPatchAPI_Verify(&strError) != k_EVerifyAPIResult_OK) {
 
 However, if you're using a virtual interface from the shell, it becomes a bit trickier, since `ClassicsPatchAPI_Verify()` cannot be called directly.
 
-This code should be added right after setting the `_pPatchAPI` pointer:
+This code should be added right after setting the `_pPatchAPI` pointer:
 
 ```cpp
 ClassicsPatchGlobalFunctions patchFunctions;

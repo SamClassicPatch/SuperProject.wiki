@@ -32,6 +32,7 @@ This includes patches for the game, dedicated servers, tool applications and eve
 - [Packet commands](Commands-Packets)
 - [Chat commands](Commands-Chat)
 - [Scripting](Scripting)
+  - [Custom script modules](Scripting-Modules)
 
 ### Classics Patch development
 - [Serious Engine fork compatibility](How-to-Engine-fork-compatibility)

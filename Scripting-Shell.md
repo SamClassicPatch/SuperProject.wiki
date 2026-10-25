@@ -1,110 +1,103 @@
 # Functions
-```
-Shell.Execute(shell_script_string)
-```
+### `Shell.Execute(script)`
+
+> Executes a Serious Engine 1 shell script. Equivalent to the engine's `CShell::Execute()` function.
+
 **Arguments:**
-- `shell_script_string` - String containing a Serious Engine 1 shell script to execute.
+- `script` - String with the shell script.
 
 **Return value:** `null`
 
-**Remarks:** Equivalent to the engine's `CShell::Execute()` function.
+---
+### `Shell.SymbolExists(symbol)`
+
+> Checks whether the specified symbol exists in the shell.
+
+**Arguments:**
+- `symbol` - String with the variable symbol.
+
+**Return value:** `bool`
 
 ---
+### `Shell.GetFloat(symbol)`
 
-```
-Shell.GetFloat(symbol_name_string)
-```
+> Returns float value of the specified shell symbol. May return an arbitrary erroneous value if the symbol doesn't exist or is not a float. Equivalent to the engine's `CShell::GetFLOAT()` function.
+
 **Arguments:**
-- `symbol_name_string` - String containing the name of a variable symbol.
+- `symbol` - String with the variable symbol.
 
-**Return value:** `float` with the current value of the specified variable.
-
-**Remarks:** Equivalent to the engine's `CShell::GetFLOAT()` function.
+**Return value:** `float`
 
 ---
+### `Shell.SetFloat(symbol, value)`
 
-```
-Shell.SetFloat(symbol_name_string, number_value)
-```
+> Equivalent to the engine's `CShell::SetFLOAT()` function.
+
 **Arguments:**
-- `symbol_name_string` - String containing the name of a variable symbol.
-- `number_value` - Integer or float containing the value to set.
+- `symbol` - String with the variable symbol.
+- `value` - `integer` or `float` with the value to set.
 
 **Return value:** `null`
 
-**Remarks:** Equivalent to the engine's `CShell::SetFLOAT()` function.
+---
+### `Shell.GetIndex(symbol)`
+
+> Returns integer value of the specified shell symbol. May return an arbitrary erroneous value if the symbol doesn't exist or is not an integer. Equivalent to the engine's `CShell::GetINDEX()` function.
+
+**Arguments:**
+- `symbol` - String with the variable symbol.
+
+**Return value:** `integer`
 
 ---
+### `Shell.SetIndex(symbol, value)`
 
-```
-Shell.GetIndex(symbol_name_string)
-```
+> Equivalent to the engine's `CShell::SetINDEX()` function.
+
 **Arguments:**
-- `symbol_name_string` - String containing the name of a variable symbol.
-
-**Return value:** `integer` with the current value of the specified variable.
-
-**Remarks:** Equivalent to the engine's `CShell::GetINDEX()` function.
-
----
-
-```
-Shell.SetIndex(symbol_name_string, number_value)
-```
-**Arguments:**
-- `symbol_name_string` - String containing the name of a variable symbol.
-- `number_value` - Integer or bool containing the value to set.
+- `symbol` - String with the variable symbol.
+- `value` - `integer` or `bool` with the value to set.
 
 **Return value:** `null`
 
-**Remarks:** Equivalent to the engine's `CShell::SetINDEX()` function.
+---
+### `Shell.GetString(symbol)`
+
+> Returns string value of the specified shell symbol. May return an arbitrary erroneous value if the symbol doesn't exist or is not a string. Equivalent to the engine's `CShell::GetString()` function.
+
+**Arguments:**
+- `symbol` - String with the variable symbol.
+
+**Return value:** `string`
 
 ---
+### `Shell.SetString(symbol, value)`
 
-```
-Shell.GetString(symbol_name_string)
-```
+> Equivalent to the engine's `CShell::SetString()` function.
+
 **Arguments:**
-- `symbol_name_string` - String containing the name of a variable symbol.
-
-**Return value:** `string` with the current value of the specified variable.
-
-**Remarks:** Equivalent to the engine's `CShell::GetString()` function.
-
----
-
-```
-Shell.SetString(symbol_name_string, string_value)
-```
-**Arguments:**
-- `symbol_name_string` - String containing the name of a variable symbol.
-- `string_value` - String containing the value to set.
+- `symbol` - String with the variable symbol.
+- `value` - String with the value to set.
 
 **Return value:** `null`
 
-**Remarks:** Equivalent to the engine's `CShell::SetString()` function.
+---
+### `Shell.GetValue(symbol)`
+
+> Returns current value of the specified shell symbol regardless of type converted to a string. Equivalent to the engine's `CShell::GetValue()` function.
+
+**Arguments:**
+- `symbol` - String with the variable symbol.
+
+**Return value:** `string`
 
 ---
+### `Shell.SetValue(symbol, value)`
 
-```
-Shell.GetValue(symbol_name_string)
-```
+> Equivalent to the engine's `CShell::SetValue()` function.
+
 **Arguments:**
-- `symbol_name_string` - String containing the name of a variable symbol.
-
-**Return value:** `string` with the current value of the specified variable.
-
-**Remarks:** Equivalent to the engine's `CShell::GetValue()` function.
-
----
-
-```
-Shell.SetValue(symbol_name_string, string_value)
-```
-**Arguments:**
-- `symbol_name_string` - String containing the name of a variable symbol.
-- `string_value` - String containing the value to set, e.g. a number if the variable is of `INDEX`/`FLOAT` type.
+- `symbol` - String with the variable symbol.
+- `value` - String with the value to set, e.g. a number if the variable is of `INDEX`/`FLOAT` type.
 
 **Return value:** `null`
-
-**Remarks:** Equivalent to the engine's `CShell::SetValue()` function.
